@@ -142,7 +142,7 @@ jobs:
         # تظل نتيجة التحليل منشورة حتى إذا منعت سياسة المستودع إنشاء التذاكر.
         if: steps.analyze.outputs.errors_count > 0
         continue-on-error: true
-        uses: actions/github-script@d746ffe35508b1917358783b479e04febd2b8f71 # v7.0.1
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v7.0.1
         with:
           script: |
             const errorsCount = Number('${{ steps.analyze.outputs.errors_count }}' || '0');
@@ -192,7 +192,7 @@ jobs:
         # يبقى تقرير الجودة مرئيًا في السجل إذا كانت التعليقات محظورة.
         if: github.event_name == 'pull_request'
         continue-on-error: true
-        uses: actions/github-script@d746ffe35508b1917358783b479e04febd2b8f71 # v7.0.1
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v7.0.1
         with:
           script: |
             const errorsCount = Number('${{ steps.analyze.outputs.errors_count }}' || '0');

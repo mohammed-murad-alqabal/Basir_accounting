@@ -36,7 +36,7 @@ jobs:
 
       - name: Download Analysis Results
         if: github.event_name == 'workflow_run'
-        uses: actions/github-script@d746ffe35508b1917358783b479e04febd2b8f71 # v7
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v7
         with:
           script: |
             const artifacts = await github.rest.actions.listWorkflowRunArtifacts({
@@ -107,7 +107,7 @@ jobs:
 
       - name: Create Issue for Critical Errors
         if: steps.check.outputs.create_issue == 'true'
-        uses: actions/github-script@d746ffe35508b1917358783b479e04febd2b8f71 # v7
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v7
         with:
           script: |
             const fs = require('fs');
