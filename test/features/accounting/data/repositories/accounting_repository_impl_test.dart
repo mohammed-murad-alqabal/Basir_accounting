@@ -144,6 +144,11 @@ void main() {
             .findFirst();
         expect(postedModel?.userId, userId);
         expect(postedModel?.warehouseId, warehouseId);
+        final userModels = await isar.journalEntryModels
+            .filter()
+            .userIdEqualTo(userId)
+            .findAll();
+        expect(userModels.map((model) => model.id), contains('posted-entry'));
 
         final sharedRepository = IsarAccountingRepository(
           isar: isar,
@@ -155,6 +160,20 @@ void main() {
             date: transactionDate.add(const Duration(days: 1)),
             status: JournalEntryStatus.draft,
             lines: _balancedLines(),
+          ),
+        );
+        final otherWarehouseRepository = IsarAccountingRepository(
+          isar: isar,
+          userId: userId,
+          warehouseId: 'warehouse-jeddah',
+        );
+        await otherWarehouseRepository.addJournalEntry(
+          _entry(
+            id: 'other-warehouse',
+            date: transactionDate.add(const Duration(days: 2)),
+            status: JournalEntryStatus.draft,
+            lines: _balancedLines(),
+            warehouseId: 'warehouse-jeddah',
           ),
         );
 
@@ -225,6 +244,7 @@ JournalEntry _entry({
   required DateTime date,
   required JournalEntryStatus status,
   required List<JournalEntryLine> lines,
+  String? warehouseId,
 }) => JournalEntry(
   id: id,
   referenceNumber: 'JE-$id',
@@ -243,6 +263,7 @@ JournalEntry _entry({
   createdBy: 'accounting-user',
   createdAt: date,
   updatedAt: date,
+  warehouseId: warehouseId,
 );
 
 List<JournalEntryLine> _balancedLines() => [

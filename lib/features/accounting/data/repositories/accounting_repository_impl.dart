@@ -76,28 +76,20 @@ class IsarAccountingRepository implements AccountingRepository {
 
   @override
   Future<List<JournalEntry>> getJournalEntries() async {
-    final unassignedModels = await isar.journalEntryModels
+    // Isar 3.1 can omit non-null matches in nullable warehouse filters.
+    final userModels = await isar.journalEntryModels
         .filter()
         .userIdEqualTo(userId)
-        .and()
-        .warehouseIdIsNull()
         .findAll();
-    final models = <JournalEntryModel>[...unassignedModels];
-    if (warehouseId != null) {
-      models.addAll(
-        await isar.journalEntryModels
-            .filter()
-            .userIdEqualTo(userId)
-            .and()
-            .warehouseIdEqualTo(warehouseId)
-            .findAll(),
-      );
-    }
-
-    final uniqueModels = <String, JournalEntryModel>{
-      for (final model in models) model.id: model,
-    }.values.toList()..sort((a, b) => b.date.compareTo(a.date));
-    return uniqueModels.map((m) => m.toEntity()).toList();
+    final scopedModels =
+        userModels
+            .where(
+              (model) =>
+                  model.warehouseId == null || model.warehouseId == warehouseId,
+            )
+            .toList()
+          ..sort((a, b) => b.date.compareTo(a.date));
+    return scopedModels.map((m) => m.toEntity()).toList();
   }
 
   @override
