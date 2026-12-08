@@ -314,14 +314,9 @@ jobs:
         working-directory: rust
         run: |
           set -euo pipefail
-          # These transitive advisories are tracked in DEPENDENCY_SECURITY_MONITORING.md,
-          # have no compatible upstream remediation in the current dependency chain, and
-          # must be reviewed by 2026-09-12. The scheduled audit remains unignored so it
-          # continues to surface the advisories until the exceptions are removed.
-          cargo audit --deny warnings \
-            --ignore RUSTSEC-2026-0235 \
-            --ignore RUSTSEC-2023-0071 \
-            --ignore RUSTSEC-2026-0221
+          # Temporary maintenance-status exceptions are centralized in .cargo/audit.toml
+          # and documented with an owner and review date in DEPENDENCY_SECURITY_MONITORING.md.
+          cargo audit --deny warnings
 
   quality-gate:
     name: Required production quality gate
