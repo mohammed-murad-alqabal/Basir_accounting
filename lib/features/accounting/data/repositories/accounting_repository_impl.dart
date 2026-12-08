@@ -148,6 +148,8 @@ class IsarAccountingRepository implements AccountingRepository {
         warehouseId: entry.warehouseId ?? warehouseId,
       ),
     );
+    model.userId = userId;
+    model.warehouseId = entry.warehouseId ?? warehouseId;
     if (existing != null) {
       model.isarId = existing.isarId;
     }

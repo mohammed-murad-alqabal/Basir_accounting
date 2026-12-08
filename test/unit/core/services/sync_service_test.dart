@@ -120,7 +120,8 @@ void main() {
     expect(replaced?.nameAr, 'العميل المحدّث من الخادم');
     expect(imported?.nameAr, 'عميل وصل من الخادم');
     expect(httpClient.wasRequested('POST', 'customers'), isTrue);
-    expect(httpClient.getRequestCount, 9);
+    // Journal entries use the authoritative ledger outbox, not generic table sync.
+    expect(httpClient.getRequestCount, 8);
   });
 
   test('يقبل نسخة الخادم الأحدث بعد فشل دفع تغيير محلي متعارض', () async {

@@ -50,21 +50,6 @@ android.enableJetifier=true
 # تفعيل R8 Full Mode للتحسين
 android.enableR8.fullMode=true
 
-# تعطيل BuildConfig generation غير الضروري
-android.defaults.buildfeatures.buildconfig=false
-
-# تعطيل AIDL generation غير الضروري
-android.defaults.buildfeatures.aidl=false
-
-# تعطيل RenderScript generation غير الضروري
-android.defaults.buildfeatures.renderscript=false
-
-# تعطيل ResValues generation غير الضروري
-android.defaults.buildfeatures.resvalues=false
-
-# تعطيل Shaders generation غير الضروري
-android.defaults.buildfeatures.shaders=false
-
 # ========================================
 # إعدادات Kotlin
 # ========================================

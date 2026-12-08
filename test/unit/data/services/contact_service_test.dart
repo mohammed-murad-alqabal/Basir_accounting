@@ -26,7 +26,10 @@ void main() {
                 'isStarred': false,
                 'name': {'first': 'Ahmed', 'last': 'Mohamed'},
                 'phones': [
-                  {'number': '0555555555', 'label': 'mobile'},
+                  {
+                    'number': '0555555555',
+                    'label': {'label': 'mobile'},
+                  },
                 ],
                 'emails': <dynamic>[],
                 'addresses': <dynamic>[],
@@ -45,7 +48,10 @@ void main() {
                 'isStarred': false,
                 'name': {'first': 'Sara', 'last': 'Ali'},
                 'phones': [
-                  {'number': '0566666666', 'label': 'mobile'},
+                  {
+                    'number': '0566666666',
+                    'label': {'label': 'mobile'},
+                  },
                 ],
                 'emails': <dynamic>[],
                 'addresses': <dynamic>[],

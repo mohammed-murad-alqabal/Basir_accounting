@@ -286,7 +286,8 @@ void main() {
         await tester.ensureVisible(loginButton);
         await tester.tap(loginButton);
         await tester.pump();
-        expect(find.text(l10n.errEmptyField), findsNWidgets(2));
+        expect(find.text('الرجاء إدخال رقم الموبايل'), findsOneWidget);
+        expect(find.text(l10n.errEmptyField), findsOneWidget);
       });
 
       testWidgets('should have Remember Me Checkbox with Text beside it', (
@@ -319,7 +320,9 @@ void main() {
       ) async {
         await setUpWidgets(tester);
 
-        await tester.tap(find.byType(Checkbox));
+        final checkboxFinder = find.byType(Checkbox);
+        await tester.ensureVisible(checkboxFinder);
+        await tester.tap(checkboxFinder);
         await tester.pump();
         await tester.enterText(find.byType(AppTextField).first, '123456');
         await tester.enterText(find.byType(AppTextField).last, 'password123');

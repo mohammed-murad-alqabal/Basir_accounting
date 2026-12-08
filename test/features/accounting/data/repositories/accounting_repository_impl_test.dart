@@ -138,6 +138,13 @@ void main() {
           ),
         );
 
+        final postedModel = await isar.journalEntryModels
+            .filter()
+            .idEqualTo('posted-entry')
+            .findFirst();
+        expect(postedModel?.userId, userId);
+        expect(postedModel?.warehouseId, warehouseId);
+
         final sharedRepository = IsarAccountingRepository(
           isar: isar,
           userId: userId,
