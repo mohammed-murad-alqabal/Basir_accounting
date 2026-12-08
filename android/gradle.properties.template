@@ -47,6 +47,9 @@ android.useAndroidX=true
 # تفعيل Jetifier للمكتبات القديمة
 android.enableJetifier=true
 
+# يتطلبه تقليص الموارد المحسّن في R8 مع AGP الحديث
+android.nonFinalResIds=true
+
 # تفعيل R8 Full Mode للتحسين
 android.enableR8.fullMode=true
 

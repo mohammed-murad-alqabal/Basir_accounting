@@ -1,15 +1,18 @@
-// Fix for isar_flutter_libs namespace and compileSdk issues
+// Fix legacy compileSdk settings for Android plugin modules.
 subprojects { subproject ->
-    if (subproject.name == 'isar_flutter_libs') {
+    if (subproject.name == 'isar_flutter_libs' || subproject.name == 'flutter_native_splash') {
         subproject.afterEvaluate {
             if (subproject.hasProperty('android')) {
                 subproject.android {
-                    namespace = 'dev.isar.isar_flutter_libs'
-                    compileSdk = 36
-                    
-                    defaultConfig {
-                        minSdkVersion = 21
-                        targetSdkVersion = 36
+                    compileSdk = 37
+
+                    if (subproject.name == 'isar_flutter_libs') {
+                        namespace = 'dev.isar.isar_flutter_libs'
+
+                        defaultConfig {
+                            minSdkVersion = 21
+                            targetSdkVersion = 36
+                        }
                     }
                 }
             }

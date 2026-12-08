@@ -76,16 +76,28 @@ class IsarAccountingRepository implements AccountingRepository {
 
   @override
   Future<List<JournalEntry>> getJournalEntries() async {
-    final models = await isar.journalEntryModels
+    final unassignedModels = await isar.journalEntryModels
         .filter()
         .userIdEqualTo(userId)
         .and()
-        .group(
-          (q) => q.warehouseIdIsNull().or().warehouseIdEqualTo(warehouseId),
-        )
-        .sortByDateDesc()
+        .warehouseIdIsNull()
         .findAll();
-    return models.map((m) => m.toEntity()).toList();
+    final models = <JournalEntryModel>[...unassignedModels];
+    if (warehouseId != null) {
+      models.addAll(
+        await isar.journalEntryModels
+            .filter()
+            .userIdEqualTo(userId)
+            .and()
+            .warehouseIdEqualTo(warehouseId)
+            .findAll(),
+      );
+    }
+
+    final uniqueModels = <String, JournalEntryModel>{
+      for (final model in models) model.id: model,
+    }.values.toList()..sort((a, b) => b.date.compareTo(a.date));
+    return uniqueModels.map((m) => m.toEntity()).toList();
   }
 
   @override
