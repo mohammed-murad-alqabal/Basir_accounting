@@ -24,7 +24,7 @@ import 'package:basir_accounting_system/shared/widgets/overflow_detector.dart';
 import 'package:flutter/material.dart' hide Durations;
 import 'package:flutter/services.dart';
 
-/// نوع الزر
+/// يحدد مظهر الزر بين الأنواع الأساسية والثانوية والمحددة والنصية والخطرة، وتُستخدم القيمة لاختيار ألوان الخلفية والنص والحدود عند بناء الزر.
 enum AppButtonType {
   /// زر أساسي - للإجراءات الرئيسية
   primary,
@@ -42,7 +42,7 @@ enum AppButtonType {
   danger,
 }
 
-/// حجم الزر
+/// يحدد المقاس المرئي للزر عبر الخيارات الصغيرة والمتوسطة والكبيرة، وتُستخدم القيمة لاختيار ارتفاعه وحجم خطه وأيقونته وحشوه الداخلي.
 enum AppButtonSize {
   /// صغير - 36px height
   small,

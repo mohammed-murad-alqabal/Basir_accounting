@@ -4,7 +4,7 @@ import 'package:basir_accounting_system/features/expenses/domain/entities/expens
 ///
 /// Follows FORENSIC_ATLAS specifications for data access patterns.
 abstract class ExpenseRepository {
-  /// Get all expenses with optional filtering.
+  /// Returns expenses matching the optional inclusive date range, category, and status filters, ordered by expense date from newest to oldest.
   Future<List<Expense>> getExpenses({
     DateTime? startDate,
     DateTime? endDate,
@@ -15,22 +15,22 @@ abstract class ExpenseRepository {
   /// Get expense by ID.
   Future<Expense?> getExpenseById(String id);
 
-  /// Create a new expense.
+  /// Adds the supplied expense with a generated identifier when needed and current creation and update timestamps.
   Future<Expense> createExpense(Expense expense);
 
-  /// Update an existing expense.
+  /// Replaces the stored expense with the same identifier and refreshes its update timestamp.
   Future<Expense> updateExpense(Expense expense);
 
   /// Delete an expense by ID (only if not posted).
   Future<bool> deleteExpense(String id);
 
-  /// Get all expense categories.
+  /// Returns the repository's active expense categories for callers that need available classification options.
   Future<List<ExpenseCategory>> getCategories();
 
-  /// Get expenses filtered by category ID.
+  /// Returns stored expenses whose category identifier matches the supplied category ID.
   Future<List<Expense>> getExpensesByCategory(String categoryId);
 
-  /// Get expenses summary for a specific period.
+  /// Summarizes expenses within the inclusive date range with total, count, average, and category and month totals.
   Future<ExpenseSummary> getExpenseSummary({
     required DateTime startDate,
     required DateTime endDate,
@@ -46,7 +46,7 @@ abstract class ExpenseRepository {
   Future<Expense> postToLedger(String expenseId);
 }
 
-/// Summary of expenses for dashboard display
+/// Holds aggregate expense amounts and counts, including average amount and totals grouped by category and month.
 class ExpenseSummary {
   /// Creates an [ExpenseSummary].
   const ExpenseSummary({

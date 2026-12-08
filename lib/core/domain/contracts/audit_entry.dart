@@ -8,7 +8,8 @@ import 'package:basir_accounting_system/core/theme/tokens/app_colors.dart';
 import 'package:basir_accounting_system/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// أنواع أحداث التدقيق المدعومة في السجل الزمني.
+/// يحدد أحداث التدقيق المسجلة، من إنشاء الوثيقة وتعديلها
+/// إلى الاعتماد والترحيل والإجراءات الإدارية.
 enum AuditEventType {
   /// إنشاء الوثيقة أو الكيان.
   created,
@@ -123,7 +124,8 @@ enum AuditEventType {
   }
 }
 
-/// حدث تدقيق واحد: من، ماذا، متى، ولماذا.
+/// يمثل حدثاً واحداً في سجل التدقيق ويجمع نوعه ومنفذه
+/// ووقته مع سبب أو مرجع اختياريين.
 @immutable
 class AuditEntry {
   /// يبني حدث تدقيق إلزامي [operatorName] و[type] مع [occurredAt] وتفسير اختياري.

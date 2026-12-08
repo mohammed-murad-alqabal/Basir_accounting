@@ -32,6 +32,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   String? _selectedCompany;
 
   bool _isLoading = false;
+  bool _keepLoggedIn = true;
   AutovalidateMode _autovalidateMode = AutovalidateMode.disabled;
 
   // البيانات الوهمية للقوائم (سيتم ربطها بقواعد البيانات لاحقاً)
@@ -78,14 +79,18 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
     try {
       // إرسال رقم الموبايل كاسم مستخدم لخدمة المصادقة
-      final success = await ref
-          .read(authServiceProvider)
-          .login(_phoneController.text, _passwordController.text);
+      final authService = ref.read(authServiceProvider);
+      final success = await authService.login(
+        _phoneController.text,
+        _passwordController.text,
+      );
 
       if (!success) {
         if (!mounted) return;
         throw Exception(context.l10n.errLoginFailed);
       }
+
+      await authService.setKeepLoggedIn(keepLoggedIn: _keepLoggedIn);
 
       if (!mounted) return;
       AppSnackbar.showSuccess(context, context.l10n.msgLoginSuccess);
@@ -94,7 +99,26 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       await Navigator.of(context).pushReplacementNamed('/dashboard');
     } on Exception {
       if (!mounted) return;
-      AppSnackbar.showError(context, 'رقم الموبايل أو كلمة المرور غير صحيحة');
+      AppSnackbar.showError(context, context.l10n.errLoginFailed);
+    } finally {
+      if (mounted) {
+        setState(() => _isLoading = false);
+      }
+    }
+  }
+
+  Future<void> _handleGuestLogin() async {
+    if (_isLoading) return;
+
+    setState(() => _isLoading = true);
+    try {
+      await ref.read(authServiceProvider).loginAsGuest();
+
+      if (!mounted) return;
+      await Navigator.of(context).pushReplacementNamed('/dashboard');
+    } on Exception {
+      if (!mounted) return;
+      AppSnackbar.showError(context, context.l10n.errLoginFailed);
     } finally {
       if (mounted) {
         setState(() => _isLoading = false);
@@ -107,7 +131,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final colorScheme = Theme.of(context).colorScheme;
     final appIcons = ref.watch(appIconsProvider);
 
-    return Scaffold(
+    return GlassScaffold(
       body: Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(
@@ -275,6 +299,18 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       },
                     ),
 
+                    CheckboxListTile(
+                      contentPadding: EdgeInsets.zero,
+                      controlAffinity: ListTileControlAffinity.leading,
+                      value: _keepLoggedIn,
+                      onChanged: _isLoading
+                          ? null
+                          : (value) {
+                              setState(() => _keepLoggedIn = value ?? false);
+                            },
+                      title: Text(context.l10n.labelRememberMe),
+                    ),
+
                     // 5. رابط "نسيت كلمة المرور؟"
                     Align(
                       alignment: AlignmentDirectional.centerStart,
@@ -289,7 +325,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           ),
                         ),
                         child: Text(
-                          'نسيت كلمة المرور؟',
+                          context.l10n.forgotPassword,
                           style: TextStyle(
                             color: colorScheme.primary,
                             fontWeight: FontWeight.bold,
@@ -306,6 +342,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       onPressed: _handleLogin,
                       isLoading: _isLoading,
                       icon: appIcons.login,
+                    ),
+                    const SizedBox(height: Spacing.md),
+                    AppEnhancedButton(
+                      width: double.infinity,
+                      type: AppEnhancedButtonType.secondary,
+                      label: context.l10n.loginGuest,
+                      onPressed: _isLoading ? null : _handleGuestLogin,
+                      isLoading: _isLoading,
                     ),
                     const SizedBox(height: Spacing.xl),
                   ],

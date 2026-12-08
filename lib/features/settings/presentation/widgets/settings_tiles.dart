@@ -8,7 +8,7 @@ import 'package:basir_accounting_system/features/settings/presentation/widgets/c
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// بلاطة إعدادات الشركة
+/// تقرأ إعدادات الشركة من المزود، وتعرض اسمها أو عنوان الشاشة بديلاً، ثم تفتح ورقة تعديل الشركة عند النقر.
 class CompanySettingsTile extends ConsumerWidget {
   /// إنشاء بلاطة إعدادات الشركة
   const CompanySettingsTile({super.key});
@@ -32,7 +32,7 @@ class CompanySettingsTile extends ConsumerWidget {
   }
 }
 
-/// بلاطة إعدادات الحساب
+/// تعرض اسم المستخدم من المزود أو عنوان الحساب عند غيابه، وتفتح ورقة إعدادات الحساب عند النقر.
 class AccountSettingsTile extends ConsumerWidget {
   /// إنشاء بلاطة إعدادات الحساب
   const AccountSettingsTile({super.key});
@@ -53,7 +53,7 @@ class AccountSettingsTile extends ConsumerWidget {
   }
 }
 
-/// بلاطة إعدادات الإشعارات
+/// تعرض حالة تفعيل الإشعارات الحالية بمفتاح تبديل، وترسل التغيير إلى متحكم الإعدادات لحفظه.
 class NotificationSettingsTile extends ConsumerWidget {
   /// إنشاء بلاطة إعدادات الإشعارات
   const NotificationSettingsTile({super.key});
@@ -87,7 +87,7 @@ class NotificationSettingsTile extends ConsumerWidget {
   }
 }
 
-/// بلاطة إعدادات اللغة
+/// تعرض اللغة الحالية بالعربية أو الإنجليزية استناداً إلى رمزها، وتفتح نافذة تتيح الاختيار بين اللغتين عند النقر.
 class LanguageSettingsTile extends ConsumerWidget {
   /// إنشاء بلاطة إعدادات اللغة
   const LanguageSettingsTile({super.key});
@@ -172,7 +172,7 @@ class LanguageSettingsTile extends ConsumerWidget {
   }
 }
 
-/// بلاطة إعدادات التقويم
+/// تعرض التقويم الهجري أو الميلادي وفق القيمة الحالية، وتفتح نافذة اختيار لتغيير نوع التقويم عند النقر.
 class CalendarSettingsTile extends ConsumerWidget {
   /// إنشاء بلاطة إعدادات التقويم
   const CalendarSettingsTile({super.key});

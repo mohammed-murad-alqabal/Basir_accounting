@@ -63,7 +63,8 @@ class Report {
   /// التوصيات للتحسين.
   final List<Recommendation> recommendations;
 
-  /// يحول التقرير إلى نص Markdown.
+  /// يصوغ بيانات التقرير في Markdown مع العنوان والتاريخ والإحصاءات
+  /// والأخطاء ونتائج الاختبارات والتوصيات المتاحة.
   String toMarkdown() {
     final buffer = StringBuffer();
 
@@ -340,7 +341,8 @@ class Recommendation {
   };
 }
 
-/// أولويات التوصيات.
+/// يصنف درجة استعجال توصية التحسين من الحرج والعالي
+/// إلى المتوسط والمنخفض.
 enum RecommendationPriority {
   /// حرج - يتطلب إصلاح فوري.
   critical,

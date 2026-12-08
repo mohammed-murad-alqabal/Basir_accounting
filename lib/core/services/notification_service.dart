@@ -20,7 +20,8 @@ import 'package:timezone/timezone.dart' as tz;
 /// );
 /// ```
 class NotificationService {
-  final FlutterLocalNotificationsPlugin _notificationsPlugin = FlutterLocalNotificationsPlugin();
+  final FlutterLocalNotificationsPlugin _notificationsPlugin =
+      FlutterLocalNotificationsPlugin();
 
   bool _isInitialized = false;
 
@@ -33,7 +34,9 @@ class NotificationService {
 
     tz.initializeTimeZones();
 
-    const initializationSettingsAndroid = AndroidInitializationSettings('@mipmap/ic_launcher');
+    const initializationSettingsAndroid = AndroidInitializationSettings(
+      '@mipmap/ic_launcher',
+    );
     const initializationSettingsDarwin = DarwinInitializationSettings();
     const initializationSettings = InitializationSettings(
       android: initializationSettingsAndroid,
@@ -45,7 +48,8 @@ class NotificationService {
     _isInitialized = true;
   }
 
-  /// Shows an instant notification.
+  /// Displays the supplied title and body immediately using
+  /// the configured Android, iOS, and macOS notification details.
   Future<void> showNotification({
     required int id,
     required String title,
@@ -72,7 +76,8 @@ class NotificationService {
     );
   }
 
-  /// Schedules a notification for a future date.
+  /// Schedules a titled notification for the supplied date,
+  /// converting that time to the local time zone.
   Future<void> scheduleNotification({
     required int id,
     required String title,
@@ -102,16 +107,20 @@ class NotificationService {
     );
   }
 
-  /// Cancels a specific notification by ID.
+  /// Cancels the active or scheduled notification associated
+  /// with the supplied identifier.
   Future<void> cancelNotification(int id) async {
     await _notificationsPlugin.cancel(id: id);
   }
 
-  /// Cancels all pending notifications.
+  /// Cancels all notifications managed by the plugin,
+  /// including scheduled notifications and visible alerts.
   Future<void> cancelAll() async {
     await _notificationsPlugin.cancelAll();
   }
 }
 
 /// Provider for the [NotificationService].
-final notificationServiceProvider = Provider<NotificationService>((ref) => NotificationService());
+final notificationServiceProvider = Provider<NotificationService>(
+  (ref) => NotificationService(),
+);

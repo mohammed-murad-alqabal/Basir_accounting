@@ -6,7 +6,7 @@ import 'package:isar/isar.dart';
 
 part 'account_model.g.dart';
 
-/// نموذج بيانات الحساب للتخزين في Isar.
+/// يمثل نموذج الحساب المخزن في Isar، ويحتفظ ببيانات الحساب وحقول المزامنة والحذف الناعم.
 @collection
 class AccountModel {
   /// مُنشئ افتراضي.
@@ -94,7 +94,7 @@ class AccountModel {
   /// هل الحساب محذوف (حذف ناعم)
   late bool isDeleted;
 
-  /// تحويل النموذج إلى كيان.
+  /// يحول حقول نموذج الحساب إلى كيان النطاق، مع تحليل الرصيد وتحويل تصنيف IFRS 18 غير المحدد إلى null.
   Account toEntity() => Account(
     id: id,
     code: code,

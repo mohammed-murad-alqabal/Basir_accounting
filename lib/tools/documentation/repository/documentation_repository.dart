@@ -322,7 +322,7 @@ class CoverageReport {
   };
 }
 
-/// صيغة التقرير
+/// تحدد هذه القيم تنسيقات المحتوى التي ينتجها تصدير تقرير التغطية: JSON وMarkdown وHTML وCSV أو نص عادي.
 enum ReportFormat {
   /// JSON format
   json,
@@ -378,7 +378,7 @@ class CoverageTrend {
   bool get isStable => direction == TrendDirection.stable;
 }
 
-/// اتجاه الاتجاه
+/// تصنف تغير تغطية التوثيق الذي يحسبه المستودع إلى تحسن أو تراجع أو ثبات، اعتماداً على الفرق بين التقريرين المقارنين.
 enum TrendDirection {
   /// تحسن
   improving,

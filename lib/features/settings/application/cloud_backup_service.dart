@@ -107,7 +107,7 @@ class CloudBackupService extends _$CloudBackupService {
     }
   }
 
-  /// تسجيل الخروج
+  /// ينهي جلسة تسجيل الدخول الحالية إلى Google Drive ثم يزيل الحساب المحفوظ داخل خدمة النسخ الاحتياطي.
   Future<void> signOut() async {
     await _googleSignIn.signOut();
     _currentUser = null;

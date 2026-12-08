@@ -17,7 +17,7 @@
 
 هذا السجل هو **فهرس حاكم مسود** لمسارات الوثائق التي تصف سلوك المشروع أو متطلباته أو قراراته. لا يحذف هذا السجل أي فهرس أو تقرير تاريخي، ولا يحول وجود الرابط إلى دليل صحة أو اكتمال. كل حالة `APPROVED` أو `VERIFIED` تحتاج مرجعًا مباشرًا إلى متطلب أو ADR أو اختبار أو تشغيل CI وفق مصفوفة التتبع.
 
-ظل `docs/INDEX.md` وفهارس `.kiro/` التاريخية محفوظة بوصفها مراجع legacy إلى أن تتم مراجعة الروابط واعتماد خطة نقل أو إعادة تصنيف مستقلة. هذا السجل لا يكرر محتواها؛ بل يحدد أين يجب أن تكون **الحقيقة الحالية** بعد اعتماد المالك.
+ظل `docs/INDEX.md` وفهارس المواصفات التاريخية المحفوظة في `docs/specs/` مراجع legacy إلى أن تتم مراجعة الروابط واعتماد خطة نقل أو إعادة تصنيف مستقلة. هذا السجل لا يكرر محتواها؛ بل يحدد أين يجب أن تكون **الحقيقة الحالية** بعد اعتماد المالك.
 
 ## مصادر الحقيقة حسب المجال
 
@@ -30,9 +30,9 @@
 | القرارات المعمارية | [adrs/](../03-architecture/adrs/) | Engineering Lead | 2 | كل ADR يحمل حالة وSHA؛ المسودات لا تعامل كاعتماد |
 | عقد قيد اليومية | [JOURNAL_ENTRY_DATA_CONTRACT](../04-data/JOURNAL_ENTRY_DATA_CONTRACT.md) | Data Owner | 1 | round-trip Isar موثق؛ حدود PostgreSQL الجزئية معلنة |
 | سجل Atlas | [ATLAS_FEATURE_REGISTER](../02-domain/ATLAS_FEATURE_REGISTER.md) | Product + QA | 1 | `FR-ATLAS-001…099` مع evidence وREQ-UX-004 |
-| بوابات الجودة والأدلة | [bkip-2026-08/](../audits/bkip-2026-08/) | QA Owner | 3 | سجلات تشغيل SHA/Run ID؛ ليست بديلًا عن متطلبات أو ADR |
-| التقارير التاريخية | [docs/archive/](../archive/) و[.kiro/specs/archived/](../../.kiro/specs/archived/) | Documentation Steward | 4 | banner تاريخي؛ لا تستخدم كمصدر حالي |
-| مواصفات legacy | [.kiro/specs/](../../.kiro/specs/) | Product + QA | 4 | تعاد تصنيفها حسب evidence؛ لا تفترض الحالة من اسم المجلد |
+| بوابات الجودة والأدلة | [bkip-2026-08/](../reports/audits/bkip-2026-08/) | QA Owner | 3 | سجلات تشغيل SHA/Run ID؛ ليست بديلًا عن متطلبات أو ADR |
+| التقارير التاريخية | [docs/archive/](../archive/) و[docs/archive/specs/](../archive/specs/) | Documentation Steward | 4 | banner تاريخي؛ لا تستخدم كمصدر حالي |
+| مواصفات legacy | [docs/specs/](../specs/) | Product + QA | 4 | تعاد تصنيفها حسب evidence؛ لا تفترض الحالة من اسم المجلد |
 
 ## قواعد تحديد المصدر الحاكم
 
@@ -52,15 +52,15 @@
 
 ## نطاق هذه المسودة
 
-لا تعتمد هذه المسودة دمجًا أو حذفًا لأي من مرشحات التكرار التي حددها تدقيق BKIP. تفاصيل المرشحات وخطة الموافقات والتسلسل المرحلي موجودة في [خطة هجرة P4](../audits/bkip-2026-08/P4_DOCUMENTATION_MIGRATION_PLAN_2026-08.md). بعد موافقة Repository Owner وEngineering Lead، يحدث هذا السجل بمرجع PR وSHA، ثم تتحول الحالة من `DRAFT` إلى `ACTIVE` فقط إذا اكتملت الأدلة المطلوبة.
+لا تعتمد هذه المسودة دمجًا أو حذفًا لأي من مرشحات التكرار التي حددها تدقيق BKIP. تفاصيل المرشحات وخطة الموافقات والتسلسل المرحلي موجودة في [خطة هجرة P4](../reports/audits/bkip-2026-08/P4_DOCUMENTATION_MIGRATION_PLAN_2026-08.md). بعد موافقة Repository Owner وEngineering Lead، يحدث هذا السجل بمرجع PR وSHA، ثم تتحول الحالة من `DRAFT` إلى `ACTIVE` فقط إذا اكتملت الأدلة المطلوبة.
 
 ## المراجع
 
 [1]: DOCUMENT_OWNERSHIP.md "ملكية الوثائق والمجالات"
 [2]: DOCUMENT_METADATA_TEMPLATE.md "قالب metadata للوثائق الحاكمة"
-[3]: ../audits/bkip-2026-08/EXECUTION_ROADMAP.md "خارطة تنفيذ BKIP — P4"
-[4]: ../audits/bkip-2026-08/appendices/DUPLICATION_CANDIDATES.csv "مرشحات التكرار"
-[5]: ../audits/bkip-2026-08/REQUIREMENTS_TRACEABILITY_MATRIX.md "مصفوفة التتبع"
+[3]: ../reports/audits/bkip-2026-08/EXECUTION_ROADMAP.md "خارطة تنفيذ BKIP — P4"
+[4]: ../reports/audits/bkip-2026-08/appendices/DUPLICATION_CANDIDATES.csv "مرشحات التكرار"
+[5]: ../reports/audits/bkip-2026-08/REQUIREMENTS_TRACEABILITY_MATRIX.md "مصفوفة التتبع"
 
 
 ## قرارات المراجعة التشغيلية — 2026-08-15

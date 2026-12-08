@@ -198,7 +198,8 @@ class AppFontMetrics {
       Object.hash(fontFamily, fontSize, lineHeight, ascent, descent);
 }
 
-/// مساعدات لمقاييس الخطوط الشائعة.
+/// يوفر مقاييس Cairo المحفوظة للأحجام الشائعة ودوالاً
+/// لحساب ارتفاع النص والهوامش المطلوبة.
 class FontMetricsHelper {
   FontMetricsHelper._();
 

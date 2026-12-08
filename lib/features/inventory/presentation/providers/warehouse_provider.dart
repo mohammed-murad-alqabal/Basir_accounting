@@ -18,7 +18,7 @@ final warehouseTransfersProvider = FutureProvider<List<WarehouseTransfer>>((
   return repository.getAllTransfers();
 });
 
-/// نوتيفاير إجراءات التحويل
+/// يدير تنفيذ تحويلات المستودعات، ويحدّث حالة الإجراء ويجدد القوائم بعد النجاح، ويحفظ الخطأ عند الإخفاق.
 class TransferNotifier extends StateNotifier<AsyncValue<void>> {
   /// إنشاء نوتيفاير التحويل
   TransferNotifier({required this.ref}) : super(const AsyncValue.data(null));
@@ -26,7 +26,7 @@ class TransferNotifier extends StateNotifier<AsyncValue<void>> {
   /// مرجع لمزودي الخدمة
   final Ref ref;
 
-  /// تنفيذ عملية التحويل
+  /// ينفذ التحويل عبر خدمة المخزون، ويبطل مزودي بيانات قائمتي التحويلات والأصناف عند النجاح، ويعيد true؛ وعند الإخفاق يحفظ الخطأ ويعيد false.
   Future<bool> executeTransfer(WarehouseTransfer transfer) async {
     state = const AsyncValue.loading();
     try {

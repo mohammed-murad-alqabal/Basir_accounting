@@ -65,7 +65,7 @@ class FinancialYearModel {
         ..serverUpdatedAt = entity.serverUpdatedAt
         ..isDeleted = entity.isDeleted;
 
-  /// تحويل من Model إلى Entity
+  /// ينشئ كيان السنة المالية من حقول النموذج، وينسخ قائمة الفترات المقفلة لتبقى مستقلة عن القائمة المخزنة.
   FinancialYear toEntity() => FinancialYear(
     id: id,
     name: name,

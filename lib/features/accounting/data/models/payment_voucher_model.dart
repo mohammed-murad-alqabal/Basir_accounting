@@ -124,7 +124,7 @@ class PaymentVoucherModel {
   /// Soft deletion flag.
   late bool isDeleted;
 
-  /// Converts the model to a domain entity.
+  /// Converts stored voucher fields into a domain entity, restoring enum values and parsing the amount as a decimal.
   PaymentVoucher toEntity() => PaymentVoucher(
     id: paymentVoucherId,
     voucherNumber: voucherNumber,

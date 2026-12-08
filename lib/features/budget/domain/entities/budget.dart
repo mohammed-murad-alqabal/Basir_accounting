@@ -5,7 +5,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'budget.freezed.dart';
 part 'budget.g.dart';
 
-/// تمثيل الميزانية الشخصية في النظام (PRD BUD-*)
+/// يجمع بيانات الميزانية الشخصية، مثل التصنيف والحد والمبالغ والتواريخ وإعدادات التنبيه والترحيل والتفعيل.
 @freezed
 class Budget with _$Budget {
   /// إنشاء ميزانية جديدة

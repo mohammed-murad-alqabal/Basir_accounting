@@ -8,7 +8,7 @@ part of 'user_service.dart';
 
 String _$userServiceHash() => r'ef994b40193b0091e72ba6d01d381ebf11ac63bc';
 
-/// خدمة إدارة المستخدمين
+/// تنسق تحميل بيانات المستخدمين وتنفيذ عملياتهم عبر المستودع وتعرض الحالة غير المتزامنة الناتجة عنها
 ///
 /// Copied from [UserService].
 @ProviderFor(UserService)

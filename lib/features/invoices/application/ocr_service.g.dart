@@ -8,7 +8,8 @@ part of 'ocr_service.dart';
 
 String _$ocrServiceHash() => r'162f9ccd9060134c50ac12909068b59d52ae7ab9';
 
-/// [OcrService]
+/// Processes receipt images with ML Kit and returns recognized text, plus
+/// any total and date the service can extract from that text.
 ///
 /// Copied from [OcrService].
 @ProviderFor(OcrService)

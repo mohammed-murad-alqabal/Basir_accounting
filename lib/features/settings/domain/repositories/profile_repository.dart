@@ -5,9 +5,9 @@ abstract class ProfileRepository {
   /// الحصول على الملف الشخصي
   Future<Profile?> getProfile();
 
-  /// حفظ الملف الشخصي
+  /// يحفظ بيانات الملف الشخصي الممررة إلى المستودع ضمن واجهته المخصصة لإدارة ملف المستخدم.
   Future<void> saveProfile(Profile profile);
 
-  /// حذف الملف الشخصي
+  /// يحذف بيانات الملف الشخصي من خلال واجهة المستودع المخصصة لإدارة ملف المستخدم.
   Future<void> deleteProfile();
 }

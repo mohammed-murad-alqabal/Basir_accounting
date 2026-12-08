@@ -12,7 +12,8 @@ library;
 
 import 'package:flutter/material.dart';
 
-/// حزم الأيقونات المتاحة
+/// يحدد حزم الأيقونات التي يوفرها التطبيق للاختيار
+/// بين نمطي Material وCupertino.
 enum IconPack {
   /// حزمة Material Design
   material,
@@ -704,7 +705,8 @@ abstract final class AppIcons {
   static IconData get percent => const MaterialAppIcons().percent;
 }
 
-/// حزمة أيقونات Material Design
+/// ينفذ واجهة الأيقونات المشتركة باستخدام رموز Material
+/// لتمثيل عناصر التطبيق في الواجهة.
 class MaterialAppIcons extends AppIconsBase {
   const MaterialAppIcons();
 
@@ -1126,7 +1128,8 @@ class MaterialAppIcons extends AppIconsBase {
   IconData get percent => Icons.percent_outlined;
 }
 
-/// حزمة أيقونات Cupertino (iOS)
+/// يوفر مجموعة بديلة باسم Cupertino ويربط أسماء الأيقونات
+/// المشتركة بثوابت الأيقونات المستخدمة في الواجهة.
 class CupertinoAppIcons extends AppIconsBase {
   const CupertinoAppIcons();
 

@@ -3,7 +3,7 @@ import 'package:isar/isar.dart';
 
 part 'asset_category_model.g.dart';
 
-/// نموذج فئة الأصل لقاعدة بيانات Isar
+/// يمثّل فئة الأصل كسجل محفوظ في مجموعة Isar، ويتيح تحويلها بين النموذج وكيان النطاق.
 @Collection()
 class AssetCategoryModel {
   /// إنشاء نموذج فئة الأصل
@@ -42,7 +42,7 @@ class AssetCategoryModel {
   /// معرف المستخدم المرتبط
   String? userId;
 
-  /// تحويل النموذج إلى كيان
+  /// ينشئ كيان فئة الأصل من المعرّف والأسماء وخصائص الإهلاك المسجلة في هذا النموذج.
   AssetCategory toEntity() => AssetCategory(
     id: id,
     nameAr: nameAr,

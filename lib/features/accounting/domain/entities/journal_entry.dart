@@ -19,7 +19,7 @@ class DecimalJsonConverter implements JsonConverter<Decimal, String> {
   String toJson(Decimal object) => object.toString();
 }
 
-/// Operational lifecycle states of a Journal Entry.
+/// Defines the draft, posted, and voided lifecycle states for a journal entry.
 enum JournalEntryStatus {
   /// Initial editable state for preparation.
   draft,

@@ -4,7 +4,8 @@ import 'package:basir_accounting_system/core/persistence/drift_settings_migratio
 import 'package:basir_accounting_system/core/persistence/drift_settings_parity.dart';
 import 'package:basir_drift_storage/basir_drift_storage.dart';
 
-/// لقطة معقمة لا ترتبط بقاعدة Isar التشغيلية.
+/// تمثل لقطة منظفة لسجلات الملفات الشخصية وإعدادات الأعمال
+/// ضمن مخطط البيانات المدعوم.
 class DriftSettingsSnapshot {
   const DriftSettingsSnapshot({
     required this.schemaVersion,

@@ -20,33 +20,33 @@ void main() {
   });
 
   Widget createSubject() => ProviderScope(
-        overrides: [
-          appIconsProvider.overrideWithValue(const MaterialAppIcons()),
-          currentUserProfileProvider.overrideWith(
-            (ref) => const BasirUser(
-              id: 'test-user',
-              email: 'test@example.com',
-              displayName: 'Test User',
-              role: UserRole.admin,
-            ),
-          ),
-          authServiceProvider.overrideWithValue(mockAuthService),
-        ],
-        child: MaterialApp(
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          locale: const Locale('ar'),
-          home: const Scaffold(body: Text('Home')),
-          onGenerateRoute: (settings) {
-            if (settings.name == '/upgrade') {
-              return MaterialPageRoute(
-                builder: (context) => const GuestUpgradeScreen(),
-              );
-            }
-            return null;
-          },
+    overrides: [
+      appIconsProvider.overrideWithValue(const MaterialAppIcons()),
+      currentUserProfileProvider.overrideWith(
+        (ref) => const BasirUser(
+          id: 'test-user',
+          email: 'test@example.com',
+          displayName: 'Test User',
+          role: UserRole.admin,
         ),
-      );
+      ),
+      authServiceProvider.overrideWithValue(mockAuthService),
+    ],
+    child: MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      locale: const Locale('ar'),
+      home: const Scaffold(body: Text('Home')),
+      onGenerateRoute: (settings) {
+        if (settings.name == '/upgrade') {
+          return MaterialPageRoute(
+            builder: (context) => const GuestUpgradeScreen(),
+          );
+        }
+        return null;
+      },
+    ),
+  );
 
   group('GuestUpgradeScreen', () {
     testWidgets('renders all form fields and button', (tester) async {
@@ -80,6 +80,7 @@ void main() {
         ),
         matching: find.text(l10n.actionUpgradeAccount),
       );
+      await tester.ensureVisible(buttonFinder);
       await tester.tap(buttonFinder);
       await tester.pump();
 
@@ -93,7 +94,7 @@ void main() {
       await tester.pumpAndSettle();
 
       await tester.enterText(find.byType(TextFormField).at(0), 'newuser');
-      await tester.enterText(find.byType(TextFormField).at(1), 'password123');
+      await tester.enterText(find.byType(TextFormField).at(1), 'Password123!');
 
       // Use localized text - find button specifically (not AppBar title)
       final l10n = AppLocalizations.of(context);
@@ -105,13 +106,14 @@ void main() {
         ),
         matching: find.text(l10n.actionUpgradeAccount),
       );
+      await tester.ensureVisible(buttonFinder);
       await tester.tap(buttonFinder);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
 
       expect(mockAuthService.convertCalled, isTrue);
       expect(mockAuthService.lastUsername, 'newuser');
-      expect(mockAuthService.lastPassword, 'password123');
+      expect(mockAuthService.lastPassword, 'Password123!');
     });
   });
 }

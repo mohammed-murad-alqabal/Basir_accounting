@@ -62,6 +62,6 @@ class FixedAsset with _$FixedAsset {
       _$FixedAssetFromJson(json);
   const FixedAsset._();
 
-  /// الحصول على الاسم حسب اللغة
+  /// يعيد الاسم العربي إذا كانت قيمة isArabic صحيحة، وإلا يعيد الاسم الإنجليزي للأصل.
   String name({required bool isArabic}) => isArabic ? nameAr : nameEn;
 }

@@ -93,7 +93,7 @@ class ReportExportService extends _$ReportExportService {
     return doc.save();
   }
 
-  /// مشاركة تقرير PDF
+  /// ينشئ تقريراً جدولياً بصيغة PDF من العنوان والعناوين والصفوف، ثم يرسل الملف إلى واجهة المشاركة بالاسم المحدد.
   Future<void> shareTablePdf({
     required String title,
     required List<String> headers,
@@ -110,7 +110,7 @@ class ReportExportService extends _$ReportExportService {
     await Printing.sharePdf(bytes: bytes, filename: filename);
   }
 
-  /// توليد تقرير CSV
+  /// ينشئ نص CSV من صف العناوين والبيانات، ويضيف علامة UTF-8 أولية ويهرب الفواصل والاقتباسات والأسطر الجديدة.
   String generateTableCsv({
     required List<String> headers,
     required List<List<String>> data,

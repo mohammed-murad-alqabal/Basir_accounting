@@ -5,7 +5,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// رسم بياني يوضح توزيع المصروفات (Pie Chart)
+/// يعرض تركيب المصروفات في مخطط دائري اعتماداً على بيانات الخدمة، مع إظهار نسبة كل فئة وتمييز القسم المحدد عند التفاعل.
 class ExpenseCompositionChart extends ConsumerStatefulWidget {
   /// إنشاء الرسم البياني
   const ExpenseCompositionChart({super.key});

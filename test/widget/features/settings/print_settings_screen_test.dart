@@ -1,15 +1,23 @@
 import 'package:basir_accounting_system/features/settings/presentation/screens/print_settings_screen.dart';
 import 'package:basir_accounting_system/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  Widget buildScreen() => const MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        locale: Locale('ar'),
-        home: PrintSettingsScreen(),
-      );
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
+
+  Widget buildScreen() => const ProviderScope(
+    child: MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      locale: Locale('ar'),
+      home: PrintSettingsScreen(),
+    ),
+  );
 
   group('PrintSettingsScreen', () {
     testWidgets('يحدث خيارات الطباعة ثم يحفظ الإعدادات', (tester) async {

@@ -17,7 +17,8 @@ import 'package:basir_accounting_system/features/invoices/domain/entities/invoic
 import 'package:basir_accounting_system/src/rust/api/zatca.dart';
 import 'package:decimal/decimal.dart';
 
-/// [ZatcaService]
+/// Provides ZATCA utilities for encoding invoice data as TLV, validating
+/// invoice fields, and generating signed UBL XML through the Rust bridge.
 class ZatcaService {
   /// Encodes institutional invoice data into a Base64 TLV string for QR codes.
   ///

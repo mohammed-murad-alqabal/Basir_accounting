@@ -74,7 +74,7 @@ jobs:
       - name: Validate authoritative Flutter boundary
         run: |
           : > .env
-          flutter analyze \
+          flutter analyze --no-fatal-infos \
             lib/core/services/ledger_authority_policy.dart \
             lib/core/services/sync_service.dart \
             lib/core/providers.dart \

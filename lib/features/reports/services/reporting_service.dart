@@ -51,7 +51,7 @@ class NativeReportingApi {
     required String asOfDate,
   }) => rust.getPayablesAging(asOfDate: asOfDate);
 
-  /// Generate Zakah Statement.
+  /// Requests a Zakah statement from the native reporting API using the supplied date and calendar.
   Future<rust.FinancialReportDto> generateZakahStatement({
     required String asOfDate,
     required rust.ZakahCalendarDto calendar,
@@ -179,7 +179,7 @@ class ReportingService {
     }
   }
 
-  /// Generate Zakah Statement.
+  /// Generates a Zakah statement through the native API and converts failures into contextual exceptions.
   Future<rust.FinancialReportDto> generateZakahStatement({
     required String asOfDate,
     required rust.ZakahCalendarDto calendar,

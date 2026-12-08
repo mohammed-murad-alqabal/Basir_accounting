@@ -8,16 +8,16 @@ abstract class InventoryRepository {
   /// الحصول على صنف بواسطة المعرف.
   Future<InventoryItem?> getItemById(String id);
 
-  /// إضافة صنف جديد.
+  /// يتيح إضافة صنف المخزون عبر واجهة المستودع، مع تمرير بيانات الصنف ككيان إلى العملية.
   Future<void> addItem(InventoryItem item);
 
-  /// تحديث بيانات صنف.
+  /// يتيح تحديث بيانات صنف المخزون عبر واجهة المستودع، باستخدام كيان الصنف الممرر إلى العملية.
   Future<void> updateItem(InventoryItem item);
 
-  /// حذف صنف.
+  /// يتيح حذف صنف المخزون المحدد بمعرّفه عبر واجهة المستودع، ضمن عمليات إدارة الأصناف.
   Future<void> deleteItem(String id);
 
-  /// البحث عن أصناف.
+  /// يبحث عن أصناف المخزون باستخدام نص الاستعلام، ويعيد قائمة النتائج التي يوفرها تنفيذ المستودع.
   Future<List<InventoryItem>> searchItems(String query);
 
   /// الحصول على صنف بواسطة الكود (SKU/Barcode).

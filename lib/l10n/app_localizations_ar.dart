@@ -45,10 +45,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get labelTotalAmount => 'الإجمالي';
 
   @override
-  String get msgBalanceBalancedTB => 'الميزان متطابق (Balanced)';
+  String get msgBalanceBalancedTB => 'الميزان متوازن (Balanced)';
 
   @override
-  String get msgBalanceUnbalancedTB => 'الميزان غير متطابق! يرجى المراجعة.';
+  String get msgBalanceUnbalancedTB => 'الميزان غير متوازن! يرجى المراجعة.';
 
   @override
   String get sectionBasicReports => 'التقارير الأساسية';
@@ -1286,7 +1286,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errUnbalancedEntry =>
-      'العملية غير متطابق! يجب أن يتساوى العليه والله';
+      'القيد غير متوازن! يجب أن يتساوى مجموع المدين والدائن.';
 
   @override
   String get btnSaveEntry => 'حفظ كمسودة';
@@ -1463,10 +1463,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get msgReverseSuccess => 'تم عكس العملية بنجاح';
 
   @override
-  String get labelBalanced => 'متطابق';
+  String get labelBalanced => 'متوازن';
 
   @override
-  String get labelUnbalanced => 'غير متطابق';
+  String get labelUnbalanced => 'غير متوازن';
 
   @override
   String get labelDiff => 'الفرق';
@@ -1618,7 +1618,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get msgNoActivity => 'لا يوجد نشاط حديث حتى الآن.';
 
   @override
-  String get labelJournalEntries => 'العمليات اليومية';
+  String get labelJournalEntries => 'القيود اليومية';
 
   @override
   String get labelExchangeRate => 'سعر الصرف';

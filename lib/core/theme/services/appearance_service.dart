@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// حالة إعدادات المظهر المتقدمة
+/// تحتفظ بحالتي التباين العالي وتقليل الحركة اللتين
+/// تديرهما خدمة إعدادات المظهر.
 class AppearanceState {
   /// إنشاء حالة إعدادات المظهر
   const AppearanceState({
@@ -16,7 +17,8 @@ class AppearanceState {
   /// تفعيل تقليل الحركة
   final bool reduceMotion;
 
-  /// نسخ الحالة مع تعديلات محددة
+  /// ينشئ نسخة من الحالة مع استبدال الخيارات المحددة
+  /// والإبقاء على القيم الحالية للخيارات الأخرى.
   AppearanceState copyWith({bool? highContrast, bool? reduceMotion}) =>
       AppearanceState(
         highContrast: highContrast ?? this.highContrast,
@@ -48,7 +50,8 @@ class AppearanceService extends AsyncNotifier<AppearanceState> {
     }
   }
 
-  /// تفعيل/تعطيل التباين العالي
+  /// يحدّث خيار التباين العالي في الحالة ويحفظ القيمة
+  /// المحددة ضمن التفضيلات المحلية.
   Future<void> setHighContrast({required bool enabled}) async {
     final currentState = state.value;
     if (currentState == null) return;
@@ -62,7 +65,8 @@ class AppearanceService extends AsyncNotifier<AppearanceState> {
     }
   }
 
-  /// تفعيل/تعطيل تقليل الحركة
+  /// يحدّث خيار تقليل الحركة في الحالة ويحفظ القيمة
+  /// المحددة ضمن التفضيلات المحلية.
   Future<void> setReduceMotion({required bool enabled}) async {
     final currentState = state.value;
     if (currentState == null) return;
@@ -76,7 +80,8 @@ class AppearanceService extends AsyncNotifier<AppearanceState> {
     }
   }
 
-  /// استعادة الإعدادات الافتراضية
+  /// يعيد خياري التباين العالي وتقليل الحركة إلى الإيقاف،
+  /// ثم يزيل القيم المحفوظة لهما من التفضيلات.
   Future<void> resetToDefault() async {
     state = const AsyncValue.data(
       AppearanceState(highContrast: false, reduceMotion: false),

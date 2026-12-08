@@ -20,7 +20,7 @@ class GoalService {
     await _repository.saveGoal(goal);
   }
 
-  /// حذف هدف
+  /// يرسل معرّف الهدف إلى المستودع لتنفيذ حذفه ضمن عمليات خدمة الأهداف المالية.
   Future<void> deleteGoal(String id) async {
     await _repository.deleteGoal(id);
   }

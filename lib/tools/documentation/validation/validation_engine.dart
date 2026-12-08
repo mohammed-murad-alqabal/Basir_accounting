@@ -14,12 +14,13 @@ class ValidationEngine {
   /// Returns: نتيجة التحقق مع قائمة المشاكل إن وجدت
   ValidationResult validateElement(String documentation) {
     final issues = _detectIssues(documentation);
-    final score = _calculateQualityScore(documentation);
+    final assessment = _calculateQualityScore(documentation);
 
     return ValidationResult(
       isValid: issues.where((i) => i.severity == IssueSeverity.error).isEmpty,
       issues: issues,
-      qualityScore: score,
+      qualityScore: assessment.score,
+      scoreDiagnostics: assessment.diagnostics,
     );
   }
 
@@ -88,17 +89,17 @@ class ValidationEngine {
     }
 
     final hasErrors = elementResults.any((r) => !r.isValid);
-    final avgScore =
-        elementResults
-            .map((r) => r.qualityScore.score)
-            .reduce((a, b) => a + b) ~/
-        elementResults.length;
+    final totalScore = elementResults.fold<int>(
+      0,
+      (total, result) => total + result.qualityScore.score,
+    );
+    final avgScore = (totalScore / elementResults.length).round();
 
     return FileValidationResult(
       filePath: filePath,
       elementResults: elementResults,
       isValid: !hasErrors,
-      overallScore: QualityScore.fromScore(avgScore),
+      overallScore: QualityScore.measured(avgScore),
     );
   }
 
@@ -111,7 +112,7 @@ class ValidationEngine {
     var totalIssues = 0;
     var allValid = true;
     var totalScore = 0;
-    var fileCount = 0;
+    var assessedElementCount = 0;
 
     try {
       if (libDir.existsSync()) {
@@ -129,10 +130,10 @@ class ValidationEngine {
           final result = validateFile(entity.path);
           fileResults.add(result);
           if (!result.isValid) allValid = false;
-          totalScore += result.overallScore.score;
-          fileCount++;
           for (final er in result.elementResults) {
             totalIssues += er.issues.length;
+            totalScore += er.qualityScore.score;
+            assessedElementCount++;
           }
         }
       }
@@ -140,12 +141,14 @@ class ValidationEngine {
       // في حال فشل المسح الكلي، نعيد نتيجة افتراضية آمنة
     }
 
-    final avgScore = fileCount > 0 ? (totalScore / fileCount).round() : 100;
+    final avgScore = assessedElementCount > 0
+        ? (totalScore / assessedElementCount).round()
+        : 0;
 
     return ProjectValidationResult(
       fileResults: fileResults,
       isValid: allValid,
-      overallScore: QualityScore.fromScore(avgScore),
+      overallScore: QualityScore.measured(avgScore),
       totalIssues: totalIssues,
     );
   }
@@ -157,26 +160,53 @@ class ValidationEngine {
         (doc.startsWith('/**') && doc.endsWith('*/'));
   }
 
-  /// حساب درجة الجودة (Heuristic)
-  QualityScore _calculateQualityScore(String documentation) {
-    if (documentation.isEmpty) return QualityScore.poor;
+  /// قياس صيغة الوصف وطوله ومستوى تفصيله دون افتراض وسوم API عامة.
+  ({QualityScore score, List<String> diagnostics}) _calculateQualityScore(
+    String documentation,
+  ) {
+    final body = _extractDocumentationBody(documentation);
+    final formatPoints = _validateDartDocFormat(documentation) ? 30 : 0;
+    final lengthPoints = body.length >= 50
+        ? 40
+        : body.length >= 15
+        ? 20
+        : 0;
+    final wordCount = RegExp(r'\S+').allMatches(body).length;
+    final detailPoints = wordCount >= 8
+        ? 30
+        : wordCount >= 4
+        ? 15
+        : 0;
+    final diagnostics = <String>[
+      'DartDoc format: $formatPoints/30',
+      'Description length (${body.length} chars): $lengthPoints/40',
+      'Description detail ($wordCount words): $detailPoints/30',
+    ];
 
-    var score = 0;
-    final doc = documentation.toLowerCase();
+    return (
+      score: QualityScore.measured(formatPoints + lengthPoints + detailPoints),
+      diagnostics: diagnostics,
+    );
+  }
 
-    // 1. الطول (الكمية قد تشير للجودة)
-    if (doc.length > 50) {
-      score += 40;
-    } else if (doc.length > 20) {
-      score += 20;
+  String _extractDocumentationBody(String documentation) {
+    final doc = documentation.trim();
+    if (doc.startsWith('///')) {
+      return doc
+          .split('\n')
+          .map((line) => line.trim().replaceFirst(RegExp(r'^///\s?'), ''))
+          .join(' ')
+          .trim();
     }
-
-    // 2. وجود كلمات دلالية احترافية
-    if (doc.contains('parameters:')) score += 20;
-    if (doc.contains('returns:')) score += 20;
-    if (doc.contains('example:')) score += 20;
-
-    return QualityScore.fromScore(score);
+    if (doc.startsWith('/**') && doc.endsWith('*/')) {
+      return doc
+          .substring(3, doc.length - 2)
+          .split('\n')
+          .map((line) => line.trim().replaceFirst(RegExp(r'^\*\s?'), ''))
+          .join(' ')
+          .trim();
+    }
+    return doc;
   }
 
   /// اكتشاف المشاكل
@@ -230,6 +260,7 @@ class ValidationResult {
     required this.isValid,
     required this.issues,
     required this.qualityScore,
+    this.scoreDiagnostics = const [],
   });
 
   /// هل التوثيق صحيح
@@ -240,6 +271,9 @@ class ValidationResult {
 
   /// درجة الجودة
   final QualityScore qualityScore;
+
+  /// العوامل الرقمية التي كوّنت درجة الجودة
+  final List<String> scoreDiagnostics;
 
   /// نتيجة صحيحة بدون مشاكل
   static const ValidationResult valid = ValidationResult(
@@ -361,6 +395,19 @@ enum IssueSeverity {
 class QualityScore {
   /// إنشاء درجة جودة
   const QualityScore({required this.score, required this.rating});
+
+  /// إنشاء درجة محسوبة مع الاحتفاظ بالقيمة الدقيقة بدل استبدالها بحد الفئة.
+  QualityScore.measured(int score)
+    : score = score,
+      rating = score >= 95
+          ? 'Perfect'
+          : score >= 85
+          ? 'Excellent'
+          : score >= 70
+          ? 'Good'
+          : score >= 55
+          ? 'Fair'
+          : 'Poor';
 
   /// الدرجة (0-100)
   final int score;

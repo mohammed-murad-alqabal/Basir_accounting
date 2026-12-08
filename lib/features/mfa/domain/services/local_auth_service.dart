@@ -49,7 +49,7 @@ class LocalAuthService {
     }
   }
 
-  /// Authenticate with biometric
+  /// Requests biometric authentication from the device using the configured prompt and reports whether authentication succeeds.
   Future<bool> authenticateWithBiometric() async {
     try {
       return await _localAuth.authenticate(
@@ -76,7 +76,7 @@ class LocalAuthService {
 
   String _hashSecret(String secret, String salt) => _hashPin(secret, salt);
 
-  /// Set PIN code
+  /// Stores a salted hash of the supplied PIN and its salt in secure storage.
   Future<void> setPinCode(String pin) async {
     final salt = _generateSalt();
     final hash = _hashPin(pin, salt);
@@ -85,7 +85,7 @@ class LocalAuthService {
     debugPrint('PIN code set successfully');
   }
 
-  /// Verify PIN code
+  /// Checks a supplied PIN against its salted hash stored in secure storage and returns whether the values match.
   Future<bool> verifyPinCode(String pin) async {
     final storedHash = await secureStorage.read(key: StorageKeys.pinCode);
     final salt = await secureStorage.read(key: StorageKeys.pinSalt);
@@ -97,7 +97,7 @@ class LocalAuthService {
   Future<bool> hasPinCode() async =>
       await secureStorage.read(key: StorageKeys.pinCode) != null;
 
-  /// Clear PIN code
+  /// Removes the stored PIN hash and salt from secure storage.
   Future<void> clearPinCode() async {
     await secureStorage.delete(key: StorageKeys.pinCode);
     await secureStorage.delete(key: StorageKeys.pinSalt);
@@ -162,7 +162,7 @@ class LocalAuthService {
       await secureStorage.read(key: StorageKeys.patternLock) != null ||
       await secureStorage.read(key: StorageKeys.patternString) != null;
 
-  /// Clear pattern lock
+  /// Removes the saved pattern hash, salt, legacy value, and plain pattern string from secure storage.
   Future<void> clearPatternLock() async {
     await secureStorage.delete(key: StorageKeys.patternHash);
     await secureStorage.delete(key: StorageKeys.patternSalt);
@@ -214,7 +214,7 @@ class LocalAuthService {
     return DateTime.fromMillisecondsSinceEpoch(ms);
   }
 
-  /// Enable/disable biometric login
+  /// Saves whether biometric login is enabled as a string value in secure storage.
   Future<void> setBiometricEnabled({required bool enabled}) async {
     await secureStorage.write(
       key: StorageKeys.biometricEnabled,
@@ -227,7 +227,7 @@ class LocalAuthService {
   Future<bool> isBiometricEnabled() async =>
       await secureStorage.read(key: StorageKeys.biometricEnabled) == 'true';
 
-  /// Login with biometric
+  /// Checks the biometric login setting, authenticates with the device, and publishes the stored username after success.
   Future<bool> loginWithBiometric() async {
     final enabled = await isBiometricEnabled();
     if (!enabled) return false;
@@ -241,7 +241,7 @@ class LocalAuthService {
     return authenticated;
   }
 
-  /// Login with PIN
+  /// Verifies the supplied PIN and publishes the stored username when it matches.
   Future<bool> loginWithPin(String pin) async {
     final verified = await verifyPinCode(pin);
     if (verified) {

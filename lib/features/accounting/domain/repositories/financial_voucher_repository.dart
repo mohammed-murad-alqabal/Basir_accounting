@@ -8,7 +8,7 @@ abstract class FinancialVoucherRepository {
   /// Retrieves a specific voucher by its internal ID.
   Future<FinancialVoucher?> getVoucherById(String id);
 
-  /// Persists a new financial voucher.
+  /// Stores a newly created financial voucher through the repository's persistence interface.
   Future<void> addVoucher(FinancialVoucher voucher);
 
   /// Updates metadata for an existing unposted voucher.

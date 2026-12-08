@@ -4,7 +4,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'stock_movement.freezed.dart';
 part 'stock_movement.g.dart';
 
-/// أنواع حركة المخزون
+/// يصنف أنواع حركة المخزون بحسب طبيعتها إلى وارد وصادر وتحويل بين المستودعات أو تسوية للمخزون.
 enum StockMovementType {
   /// وارد (مشتريات، مرتجع مبيعات)
   inbound,

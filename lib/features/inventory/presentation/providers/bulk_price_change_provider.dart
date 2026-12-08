@@ -295,7 +295,7 @@ class BulkChangeWizardNotifier extends StateNotifier<BulkChangeWizardState> {
     }
   }
 
-  /// يحدّث السعر المستهدف.
+  /// يغيّر السعر المستهدف في حالة المعالج، ويطلب تحديث المعاينة دون انتظارها إذا كانت محمّلة.
   void updateTarget(BulkPriceTarget target) {
     state = state.copyWithTarget(target);
     if (state.previewLoaded) {
@@ -303,12 +303,12 @@ class BulkChangeWizardNotifier extends StateNotifier<BulkChangeWizardState> {
     }
   }
 
-  /// يحدّث نوع القاعدة.
+  /// يحدّث نوع قاعدة تغيير السعر في الحالة، ويعيد ضبط علامة تحميل المعاينة لتشير إلى أنها غير محمّلة.
   void updateRuleType(BulkPriceChangeRuleType ruleType) {
     state = state.copyWithRule(ruleType: ruleType);
   }
 
-  /// يحدّث قيمة القاعدة.
+  /// يحدّث قيمة قاعدة تغيير السعر في الحالة، ويعيد ضبط علامة تحميل المعاينة لتشير إلى أنها غير محمّلة.
   void updateRuleValue(double value) {
     state = state.copyWithRule(ruleValue: value);
   }

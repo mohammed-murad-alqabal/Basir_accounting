@@ -30,7 +30,7 @@ class SettingsService {
     return settings?.defaultTaxRate ?? AppConfig.defaultTaxRate;
   }
 
-  /// تعيين نسبة الضريبة
+  /// تحدّث نسبة الضريبة الافتراضية في إعدادات العمل، وتحفظ التغيير مع تعيين حالة المزامنة إلى انتظار الإرسال.
   Future<void> setTaxRate(double taxRate) async {
     final settings =
         await businessSettingsRepository.getSettings() ??
@@ -49,7 +49,7 @@ class SettingsService {
     return settings?.companyName;
   }
 
-  /// تعيين اسم الشركة
+  /// تحدّث اسم الشركة في إعدادات العمل، وتنشئ إعداداً افتراضياً عند غياب الإعدادات المحفوظة، ثم تحفظه بحالة مزامنة معلّقة.
   Future<void> setCompanyName(String companyName) async {
     final settings =
         await businessSettingsRepository.getSettings() ??
@@ -87,7 +87,7 @@ class SettingsService {
     return settings?.currencySymbol ?? AppConfig.defaultCurrencySymbol;
   }
 
-  /// تعيين رمز العملة
+  /// تحدّث رمز العملة ضمن إعدادات العمل، ثم تحفظ الإعدادات مع تعيين حالة المزامنة إلى انتظار الإرسال.
   Future<void> setCurrencySymbol(String symbol) async {
     final settings =
         await businessSettingsRepository.getSettings() ??
@@ -106,7 +106,7 @@ class SettingsService {
     return settings?.currencyCode ?? AppConfig.defaultCurrencyCode;
   }
 
-  /// تعيين كود العملة
+  /// تحدّث كود العملة ضمن إعدادات العمل، ثم تحفظ الإعدادات مع تعيين حالة المزامنة إلى انتظار الإرسال.
   Future<void> setCurrencyCode(String code) async {
     final settings =
         await businessSettingsRepository.getSettings() ??
@@ -150,7 +150,7 @@ class SettingsService {
     }
   }
 
-  /// تعيين شكل الفاتورة
+  /// تحفظ نمط الفاتورة في التخزين الآمن باستخدام مفتاح إعداد النمط، وتطرح استثناءً جديداً عند فشل الحفظ يتضمن تفاصيل الخطأ.
   Future<void> setInvoiceStyle(String style) async {
     try {
       await secureStorage.write(key: StorageKeys.invoiceStyle, value: style);

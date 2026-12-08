@@ -106,7 +106,7 @@ class FinancialVoucherModel {
   /// هل السجل محذوف
   late bool isDeleted;
 
-  /// تحويل النموذج إلى كيان سند مالي.
+  /// يحول حقول السند المخزنة إلى كيان نطاق، مع تحليل المبالغ وأسعار الصرف النصية إلى قيم Decimal.
   FinancialVoucher toEntity() => FinancialVoucher(
     id: id,
     referenceNumber: referenceNumber,

@@ -31,41 +31,40 @@ void main() {
       InvoiceStatus status,
       int amount,
       DateTime now,
-    ) =>
-        Invoice(
-          id: id,
-          invoiceNumber: id,
-          customerId: 'c1',
-          customerName: customerName,
-          items: [
-            InvoiceItem(
-              id: 'i1',
-              name: 'Test Item',
-              quantity: Decimal.one,
-              price: Decimal.fromInt(amount),
-              total: Decimal.fromInt(amount),
-              taxAmount: Decimal.zero,
-              taxRate: Decimal.parse('0.15'),
-            ),
-          ],
-          status: status,
-          issuedDate: now,
-          dueDate: status == InvoiceStatus.overdue
-              ? now.subtract(const Duration(days: 1))
-              : now.add(const Duration(days: 30)),
-          createdAt: now,
-          updatedAt: now,
-          taxRate: Decimal.zero,
-          subtotalAmount: Decimal.fromInt(amount),
+    ) => Invoice(
+      id: id,
+      invoiceNumber: id,
+      customerId: 'c1',
+      customerName: customerName,
+      items: [
+        InvoiceItem(
+          id: 'i1',
+          name: 'Test Item',
+          quantity: Decimal.one,
+          price: Decimal.fromInt(amount),
+          total: Decimal.fromInt(amount),
           taxAmount: Decimal.zero,
-          totalAmount: Decimal.fromInt(amount),
-          paidAmount: status == InvoiceStatus.paid
-              ? Decimal.fromInt(amount)
-              : Decimal.zero,
-          discountAmount: Decimal.zero,
-          discountRate: Decimal.zero,
-          exchangeRate: Decimal.one,
-        );
+          taxRate: Decimal.parse('0.15'),
+        ),
+      ],
+      status: status,
+      issuedDate: now,
+      dueDate: status == InvoiceStatus.overdue
+          ? now.subtract(const Duration(days: 1))
+          : now.add(const Duration(days: 30)),
+      createdAt: now,
+      updatedAt: now,
+      taxRate: Decimal.zero,
+      subtotalAmount: Decimal.fromInt(amount),
+      taxAmount: Decimal.zero,
+      totalAmount: Decimal.fromInt(amount),
+      paidAmount: status == InvoiceStatus.paid
+          ? Decimal.fromInt(amount)
+          : Decimal.zero,
+      discountAmount: Decimal.zero,
+      discountRate: Decimal.zero,
+      exchangeRate: Decimal.one,
+    );
 
     Customer createTestCustomer(String id, String name, DateTime now) =>
         Customer(
@@ -109,37 +108,38 @@ void main() {
       mockCustomerRepo.setCustomers(customers);
     });
 
-    Widget createTestWidget({Map<String, WidgetBuilder>? routes}) =>
-        ProviderScope(
-          overrides: [
-            invoiceRepositoryProvider.overrideWithValue(mockInvoiceRepo),
-            customerRepositoryProvider.overrideWithValue(mockCustomerRepo),
-            accountingRepositoryProvider.overrideWithValue(mockAccountingRepo),
-            appIconsProvider.overrideWithValue(const MaterialAppIcons()),
-            // Mock user with viewFinancials permission for PermissionGuard tests
-            currentUserProfileProvider.overrideWith(
-              (ref) => const BasirUser(
-                id: 'test-user',
-                email: 'test@example.com',
-                displayName: 'Test User',
-                role: UserRole.accountant,
-                permissions: Permission.viewFinancials,
-              ),
-            ),
-          ],
-          child: MaterialApp(
-            home: const DashboardScreen(),
-            routes: routes ?? {},
-            localizationsDelegates: const [
-              AppLocalizations.delegate,
-              GlobalMaterialLocalizations.delegate,
-              GlobalWidgetsLocalizations.delegate,
-              GlobalCupertinoLocalizations.delegate,
-            ],
-            supportedLocales: AppLocalizations.supportedLocales,
-            locale: const Locale('ar'),
+    Widget createTestWidget({
+      Map<String, WidgetBuilder>? routes,
+    }) => ProviderScope(
+      overrides: [
+        invoiceRepositoryProvider.overrideWithValue(mockInvoiceRepo),
+        customerRepositoryProvider.overrideWithValue(mockCustomerRepo),
+        accountingRepositoryProvider.overrideWithValue(mockAccountingRepo),
+        appIconsProvider.overrideWithValue(const MaterialAppIcons()),
+        // Mock user with viewFinancials permission for PermissionGuard tests
+        currentUserProfileProvider.overrideWith(
+          (ref) => const BasirUser(
+            id: 'test-user',
+            email: 'test@example.com',
+            displayName: 'Test User',
+            role: UserRole.accountant,
+            permissions: Permission.viewFinancials,
           ),
-        );
+        ),
+      ],
+      child: MaterialApp(
+        home: const DashboardScreen(),
+        routes: routes ?? {},
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('ar'),
+      ),
+    );
 
     late AppLocalizations l10n;
 
@@ -150,13 +150,13 @@ void main() {
       l10n = AppLocalizations.of(tester.element(find.byType(DashboardScreen)));
     }
 
-    testWidgets('should display greeting message', (tester) async {
+    testWidgets('should display localized dashboard title', (tester) async {
       await setUpWidgets(tester);
       expect(
-        find.text(l10n.dashboardWelcomeMessage),
+        find.text(l10n.dashboardTitle),
         findsOneWidget,
         reason:
-            'Dashboard should display welcome message: "${l10n.dashboardWelcomeMessage}"',
+            'Dashboard should display its localized title: "${l10n.dashboardTitle}"',
       );
     });
 
@@ -284,8 +284,9 @@ void main() {
         );
       });
 
-      testWidgets('should display activity cards for recent invoices',
-          (tester) async {
+      testWidgets('should display activity cards for recent invoices', (
+        tester,
+      ) async {
         await setUpWidgets(tester);
         // Dashboard displays one card per recent invoice (3 test invoices)
         expect(
@@ -367,8 +368,9 @@ void main() {
         await tester.pump(); // تحسين الأداء
 
         // Initialize l10n
-        l10n =
-            AppLocalizations.of(tester.element(find.byType(DashboardScreen)));
+        l10n = AppLocalizations.of(
+          tester.element(find.byType(DashboardScreen)),
+        );
 
         final buttonFinder = find.widgetWithText(
           AppEnhancedButton,
@@ -386,8 +388,9 @@ void main() {
         );
       });
 
-      testWidgets('New Customer button should navigate to form',
-          (tester) async {
+      testWidgets('New Customer button should navigate to form', (
+        tester,
+      ) async {
         var navigated = false;
         await tester.pumpWidget(
           createTestWidget(
@@ -402,8 +405,9 @@ void main() {
         await tester.pump(); // تحسين الأداء
 
         // Initialize l10n
-        l10n =
-            AppLocalizations.of(tester.element(find.byType(DashboardScreen)));
+        l10n = AppLocalizations.of(
+          tester.element(find.byType(DashboardScreen)),
+        );
 
         final buttonFinder = find.widgetWithText(
           AppEnhancedButton,

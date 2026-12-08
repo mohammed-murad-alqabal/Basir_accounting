@@ -5,6 +5,6 @@ abstract class BarcodeConfigRepository {
   /// الحصول على الإعدادات الحالية
   Future<BarcodeConfig> getConfig();
 
-  /// حفظ الإعدادات
+  /// يستقبل إعدادات الباركود ويحفظها من خلال واجهة المستودع، إلى جانب إمكانية طلب الإعدادات الحالية.
   Future<void> saveConfig(BarcodeConfig config);
 }

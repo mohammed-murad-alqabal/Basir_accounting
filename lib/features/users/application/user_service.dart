@@ -4,7 +4,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'user_service.g.dart';
 
-/// خدمة إدارة المستخدمين
+/// تنسق تحميل بيانات المستخدمين وتنفيذ عملياتهم عبر المستودع وتعرض الحالة غير المتزامنة الناتجة عنها
 @riverpod
 class UserService extends _$UserService {
   @override
@@ -13,7 +13,7 @@ class UserService extends _$UserService {
     return repo.getAllUsers();
   }
 
-  /// إنشاء مستخدم جديد
+  /// تنشئ مستخدماً عبر المستودع وتحوّل الحالة إلى التحميل ثم تسجل الخطأ في الحالة إذا فشلت عملية الإنشاء
   Future<void> createUser(User user, String password) async {
     state = const AsyncValue.loading();
     try {
@@ -25,7 +25,7 @@ class UserService extends _$UserService {
     }
   }
 
-  /// تحديث بيانات المستخدم
+  /// تحدّث بيانات المستخدم الممرر عبر المستودع ثم تبطل حالة الخدمة بعد اكتمال عملية التحديث
   Future<void> updateUser(User user) async {
     try {
       final repo = ref.read(userRepositoryProvider);
@@ -36,7 +36,7 @@ class UserService extends _$UserService {
     }
   }
 
-  /// حذف مستخدم
+  /// تحذف المستخدم المحدد بالمعرّف الممرر عبر المستودع ثم تبطل حالة الخدمة بعد اكتمال عملية الحذف
   Future<void> deleteUser(String id) async {
     try {
       final repo = ref.read(userRepositoryProvider);
@@ -47,7 +47,7 @@ class UserService extends _$UserService {
     }
   }
 
-  /// تغيير كلمة المرور
+  /// تغيّر كلمة مرور المستخدم المحدد بالمعرّف عبر تمرير كلمة المرور الجديدة إلى المستودع
   Future<void> changePassword(String id, String newPassword) async {
     try {
       final repo = ref.read(userRepositoryProvider);

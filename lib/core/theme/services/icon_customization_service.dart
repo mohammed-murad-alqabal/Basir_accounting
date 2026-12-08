@@ -5,7 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// حالة تخصيص الأيقونات
+/// تحتفظ بحزمة الأيقونات المختارة وتوفر كائن الأيقونات
+/// الموافق لاستخدامه في الواجهة.
 class IconCustomizationState {
   /// إنشاء حالة تخصيص الأيقونات
   const IconCustomizationState({required this.iconPack});
@@ -60,7 +61,8 @@ class IconCustomizationService extends AsyncNotifier<IconCustomizationState> {
     }
   }
 
-  /// تغيير حزمة الأيقونات
+  /// يحدّث حزمة الأيقونات في الحالة ويحفظ اسمها
+  /// ضمن تفضيلات المستخدم المحلية.
   Future<void> setIconPack(IconPack pack) async {
     state = AsyncValue.data(IconCustomizationState(iconPack: pack));
     try {
@@ -73,7 +75,8 @@ class IconCustomizationService extends AsyncNotifier<IconCustomizationState> {
     }
   }
 
-  /// استعادة الافتراضي
+  /// يعيد الحزمة إلى Material الافتراضية ويزيل الاختيار
+  /// المخزن لحساب المستخدم الحالي.
   Future<void> resetToDefault() async {
     state = const AsyncValue.data(
       IconCustomizationState(iconPack: IconPack.material),

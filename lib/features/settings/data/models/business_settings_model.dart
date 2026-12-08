@@ -69,7 +69,7 @@ class BusinessSettingsModel {
   /// هل تم الحذف؟
   late bool isDeleted;
 
-  /// التحويل إلى Entity
+  /// ينشئ كيان إعدادات العمل وينقل إليه بيانات الشركة والضرائب والعنوان والشعار والعملة ومعرّف المستخدم وحالة المزامنة والحذف.
   BusinessSettings toEntity() => BusinessSettings(
     id: id,
     companyName: companyName,

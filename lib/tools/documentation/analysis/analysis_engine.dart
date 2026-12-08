@@ -119,7 +119,7 @@ class AnalysisEngine {
     );
   }
 
-  /// تحليل مجلد كامل
+  /// تفحص ملفات Dart في المجلد ومجلداته الفرعية، وتستبعد الملفات المنتهية بـ `.g.dart` أو `.freezed.dart`، ثم تحفظ نتائج الفحص وتعيدها.
   Future<List<AnalysisResult>> analyzeDirectory(String dirPath) async {
     // ignore: avoid_slow_async_io
     final dir = Directory(dirPath);
@@ -161,7 +161,7 @@ class AnalysisEngine {
   }
 }
 
-/// نتيجة تحليل ملف
+/// تحمل نتائج فحص ملف واحد، بما فيها مسار الملف والعناصر العامة غير الموثقة وإجمالي العناصر ونسبة تغطية التوثيق.
 class AnalysisResult {
   /// إنشاء نتيجة تحليل
   const AnalysisResult({
@@ -184,7 +184,7 @@ class AnalysisResult {
   final double coveragePercentage;
 }
 
-/// عنصر غير موثق
+/// يمثل عنصراً عاماً وجده المحلل بلا توثيق، ويخزن اسمه ونوعه ورقم سطره والتوقيع النصي المطابق له.
 class UndocumentedElement {
   /// إنشاء عنصر غير موثق
   const UndocumentedElement({
@@ -207,7 +207,7 @@ class UndocumentedElement {
   final String signature;
 }
 
-/// نوع العنصر
+/// يجمع التصنيفات التي يمكن إسنادها لعناصر التوثيق، وهي الفئة والدالة والخاصية والتعداد وتعريف النوع.
 enum ElementType {
   /// كلاس
   classType,
@@ -225,7 +225,7 @@ enum ElementType {
   typedef,
 }
 
-/// إحصائيات تغطية التوثيق
+/// تلخص إحصاءات تغطية التوثيق أعداد العناصر الإجمالية والموثقة وغير الموثقة ونسبة التغطية، مع حقل لتوزيعها حسب النوع.
 class CoverageStats {
   /// إنشاء إحصائيات التغطية
   const CoverageStats({

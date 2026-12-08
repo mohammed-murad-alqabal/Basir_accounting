@@ -3,30 +3,30 @@ import 'package:basir_accounting_system/features/assets/domain/entities/fixed_as
 
 /// واجهة مستودع الأصول (Asset Repository Interface)
 abstract class AssetRepository {
-  /// جلب جميع الأصول الثابتة
+  /// يعرّف استرجاع قائمة الأصول الثابتة من خلال واجهة المستودع للجهات المستدعية.
   Future<List<FixedAsset>> getAllAssets();
 
-  /// جلب جميع فئات الأصول
+  /// يعرّف استرجاع قائمة فئات الأصول من خلال واجهة المستودع للجهات المستدعية.
   Future<List<AssetCategory>> getAllCategories();
 
-  /// إضافة أصل ثابت جديد
+  /// يعرّف إضافة بيانات أصل ثابت إلى المستودع باستخدام كيان الأصل المقدّم.
   Future<void> addAsset(FixedAsset asset);
 
-  /// إضافة فئة أصل جديدة
+  /// يعرّف إضافة بيانات فئة أصل إلى المستودع باستخدام كيان الفئة المقدّم.
   Future<void> addCategory(AssetCategory category);
 
-  /// تحديث بيانات أصل ثابت
+  /// يعرّف تحديث بيانات أصل ثابت في المستودع باستخدام كيان الأصل المقدّم.
   Future<void> updateAsset(FixedAsset asset);
 
-  /// تحديث بيانات فئة أصل
+  /// يعرّف تحديث بيانات فئة أصل في المستودع باستخدام كيان الفئة المقدّم.
   Future<void> updateCategory(AssetCategory category);
 
-  /// حذف أصل ثابت
+  /// يعرّف حذف سجل أصل ثابت من المستودع بالاستناد إلى المعرّف الممرّر.
   Future<void> deleteAsset(String id);
 
-  /// حذف فئة أصل
+  /// يعرّف حذف سجل فئة أصل من المستودع بالاستناد إلى المعرّف الممرّر.
   Future<void> deleteCategory(String id);
 
-  /// البحث عن الأصول
+  /// يعرّف البحث عن الأصول الثابتة في المستودع باستخدام نص الاستعلام المقدّم.
   Future<List<FixedAsset>> searchAssets(String query);
 }

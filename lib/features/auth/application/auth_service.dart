@@ -186,7 +186,7 @@ class AuthService {
     return id;
   }
 
-  /// تسجيل الدخول
+  /// يتحقق من بيانات الحساب المحفوظة ويفحص كلمة المرور، ثم يحفظ حالة الدخول ويبث اسم المستخدم عند نجاح المصادقة.
   Future<bool> login(String username, String password) async {
     try {
       final storedUsername = await secureStorage.read(
@@ -238,7 +238,7 @@ class AuthService {
     }
   }
 
-  /// تسجيل الخروج
+  /// يحدّث علامة حالة الدخول المحفوظة إلى الخروج، ثم يبث قيمة فارغة لإبلاغ المستمعين بانتهاء جلسة المصادقة.
   Future<void> logout() async {
     try {
       await secureStorage.write(key: StorageKeys.isLoggedIn, value: 'false');
@@ -248,7 +248,7 @@ class AuthService {
     }
   }
 
-  /// التحقق من حالة تسجيل الدخول
+  /// يقرأ علامة تسجيل الدخول من التخزين الآمن ويعيد true فقط عندما تكون قيمتها النصية true، ويعيد false عند تعذر القراءة.
   Future<bool> isLoggedIn() async {
     try {
       final isLoggedIn = await secureStorage.read(key: StorageKeys.isLoggedIn);
@@ -258,7 +258,7 @@ class AuthService {
     }
   }
 
-  /// تفعيل ميزة البقاء مسجلاً
+  /// يخزّن قيمة خيار البقاء مسجلاً بصيغة نصية في التخزين الآمن، لتستخدمها الخدمة عند قراءة الإعداد لاحقاً.
   Future<void> setKeepLoggedIn({required bool keepLoggedIn}) async {
     try {
       await secureStorage.write(
@@ -270,7 +270,7 @@ class AuthService {
     }
   }
 
-  /// التحقق من إعداد البقاء مسجلاً
+  /// يقرأ خيار البقاء مسجلاً من التخزين الآمن ويعيد true إذا كانت قيمته النصية true، وإلا يعيد false.
   Future<bool> shouldKeepLoggedIn() async {
     try {
       final keepLoggedIn = await secureStorage.read(
@@ -282,7 +282,7 @@ class AuthService {
     }
   }
 
-  /// تفعيل وضع الضيف
+  /// يضبط علامتي الضيف وتسجيل الدخول في التخزين الآمن، ثم يبث حالة مصادقة بلا اسم مستخدم إلى المستمعين.
   Future<void> loginAsGuest() async {
     try {
       await secureStorage.write(key: StorageKeys.isGuest, value: 'true');
@@ -293,7 +293,7 @@ class AuthService {
     }
   }
 
-  /// التحقق من وضع الضيف
+  /// يقرأ علامة الضيف من التخزين الآمن ويعيد true عندما تكون قيمتها النصية true، ويعيد false إذا تعذر التحقق.
   Future<bool> isGuest() async {
     try {
       final isGuest = await secureStorage.read(key: StorageKeys.isGuest);
@@ -303,7 +303,7 @@ class AuthService {
     }
   }
 
-  /// تحويل الضيف إلى مستخدم مسجل
+  /// ينشئ حساباً محلياً بالاسم وكلمة المرور، ويحذف علامة الضيف بعد الإنشاء الناجح، ثم يبث اسم المستخدم للمستمعين.
   Future<void> convertGuestToUser(String username, String password) async {
     try {
       await createAccount(username, password);
@@ -353,7 +353,7 @@ class AuthService {
     }
   }
 
-  /// تحديث الملف الشخصي للمستخدم
+  /// يحدّث في التخزين الآمن كل حقل غير null من الاسم المعروض والدور ومعرّف المستودع، ويتجاهل الحقول غير المقدمة.
   Future<void> updateUserProfile({
     String? displayName,
     UserRole? role,
@@ -373,7 +373,7 @@ class AuthService {
   /// الحصول على اسم المستخدم الحالي (Deprecated: use getCurrentUser)
   Future<String?> getCurrentUsername() async => (await getCurrentUser())?.email;
 
-  /// تغيير اسم المستخدم
+  /// يتحقق من أن الاسم الجديد غير فارغ ولا يقل عن ثلاثة أحرف، ثم يحفظه وينقل الملح التاريخي إن وجد ويبث الاسم للمستمعين.
   Future<void> updateUsername(String newUsername) async {
     try {
       if (newUsername.isEmpty || newUsername.length < 3) {
@@ -403,7 +403,7 @@ class AuthService {
     }
   }
 
-  /// تغيير كلمة المرور
+  /// يتحقق من كلمة المرور الحالية باستخدام التجزئة المتاحة، ثم يفحص الجديدة ويحفظ تجزئتها ويحذف الملح المرتبط بالحساب.
   Future<void> changePassword(String oldPassword, String newPassword) async {
     try {
       final storedPasswordHash = await secureStorage.read(
@@ -444,7 +444,7 @@ class AuthService {
     }
   }
 
-  /// التحقق من قوة كلمة المرور
+  /// يفحص طول كلمة المرور ووجود أحرف كبيرة وصغيرة وأرقام ورموز خاصة، ثم يحسب النقاط ويعيد نتيجة القوة والمشكلات المكتشفة.
   PasswordStrengthResult checkPasswordStrength(String password) {
     final issues = <String>[];
     var score = 0;
@@ -491,7 +491,7 @@ class AuthService {
     );
   }
 
-  /// فحص سلامة البيانات المحفوظة
+  /// يراجع وجود اسم المستخدم وتجزئة كلمة المرور ونوعها والملح، ثم يعيد درجة الأمان وحالة الحساب وصلاحية التجزئة والمشكلات.
   Future<SecurityAuditResult> performSecurityAudit() async {
     final issues = <String>[];
     var securityScore = 100;

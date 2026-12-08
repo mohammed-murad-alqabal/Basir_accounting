@@ -20,7 +20,8 @@ library;
 
 import 'package:flutter/material.dart';
 
-/// نظام الحركات والانتقالات الموحد
+/// يجمع مدد الحركات ومنحنيات الانتقال المسماة لاستخدامها
+/// ضمن إعدادات الحركة في واجهات التطبيق.
 class AppAnimations {
   AppAnimations._();
 

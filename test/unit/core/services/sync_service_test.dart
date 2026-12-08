@@ -2,10 +2,13 @@ import 'dart:convert';
 
 import 'package:basir_accounting_system/core/models/sync_status.dart';
 import 'package:basir_accounting_system/core/services/sync_service.dart';
+import 'package:basir_accounting_system/features/accounting/application/authoritative_ledger_gateway.dart';
+import 'package:basir_accounting_system/features/accounting/application/ledger_outbox_service.dart';
 import 'package:basir_accounting_system/features/accounting/data/models/account_model.dart';
 import 'package:basir_accounting_system/features/accounting/data/models/financial_voucher_model.dart';
 import 'package:basir_accounting_system/features/accounting/data/models/financial_year_model.dart';
 import 'package:basir_accounting_system/features/accounting/data/models/journal_entry_model.dart';
+import 'package:basir_accounting_system/features/accounting/domain/entities/journal_entry.dart';
 import 'package:basir_accounting_system/features/customers/data/models/customer_model.dart';
 import 'package:basir_accounting_system/features/invoices/data/models/invoice_model.dart';
 import 'package:basir_accounting_system/features/settings/data/models/business_settings_model.dart';
@@ -46,7 +49,13 @@ void main() {
       directory: '',
       name: 'sync_service_${DateTime.now().microsecondsSinceEpoch}',
     );
-    container = ProviderContainer();
+    container = ProviderContainer(
+      overrides: [
+        ledgerOutboxServiceProvider.overrideWith(
+          (ref) => _NoopLedgerOutboxService(),
+        ),
+      ],
+    );
     service = container.read(syncServiceProvider.notifier);
     service.init(isar, supabase);
   });
@@ -149,36 +158,31 @@ CustomerModel _customer({
   required String id,
   required DateTime updatedAt,
   required SyncStatus syncStatus,
-}) =>
-    CustomerModel()
-      ..customerId = id
-      ..nameAr = 'عميل $id'
-      ..nameEn = 'Customer $id'
-      ..createdAt = updatedAt.subtract(const Duration(days: 1))
-      ..updatedAt = updatedAt
-      ..syncStatus = syncStatus
-      ..isDeleted = false;
+}) => CustomerModel()
+  ..customerId = id
+  ..nameAr = 'عميل $id'
+  ..nameEn = 'Customer $id'
+  ..createdAt = updatedAt.subtract(const Duration(days: 1))
+  ..updatedAt = updatedAt
+  ..syncStatus = syncStatus
+  ..isDeleted = false;
 
 Map<String, dynamic> _customerJson({
   required String id,
   required DateTime updatedAt,
   required String nameAr,
-}) =>
-    {
-      'id': id,
-      'nameAr': nameAr,
-      'nameEn': 'Customer $id',
-      'createdAt':
-          updatedAt.subtract(const Duration(days: 1)).toIso8601String(),
-      'updatedAt': updatedAt.toIso8601String(),
-      'syncStatus': 'synced',
-      'isDeleted': false,
-    };
+}) => {
+  'id': id,
+  'nameAr': nameAr,
+  'nameEn': 'Customer $id',
+  'createdAt': updatedAt.subtract(const Duration(days: 1)).toIso8601String(),
+  'updatedAt': updatedAt.toIso8601String(),
+  'syncStatus': 'synced',
+  'isDeleted': false,
+};
 
-Future<void> _authenticate(SupabaseClient supabase) => supabase.auth.setSession(
-      'refresh-token',
-      accessToken: _accessToken(),
-    );
+Future<void> _authenticate(SupabaseClient supabase) =>
+    supabase.auth.setSession('refresh-token', accessToken: _accessToken());
 
 String _accessToken() {
   final now = DateTime.now().millisecondsSinceEpoch ~/ 1000;
@@ -204,10 +208,10 @@ class _SyncHttpClient extends http.BaseClient {
       .length;
 
   bool wasRequested(String method, String table) => requests.any(
-        (request) =>
-            request.method == method &&
-            request.url.path.endsWith('/rest/v1/$table'),
-      );
+    (request) =>
+        request.method == method &&
+        request.url.path.endsWith('/rest/v1/$table'),
+  );
 
   @override
   Future<http.StreamedResponse> send(http.BaseRequest request) async {
@@ -226,13 +230,9 @@ class _SyncHttpClient extends http.BaseClient {
             statusCode: 500,
           );
         }
-        return _jsonResponse(
-          {
-            'server_updated_at':
-                DateTime.utc(2026, 8, 15, 12).toIso8601String(),
-          },
-          request: request,
-        );
+        return _jsonResponse({
+          'server_updated_at': DateTime.utc(2026, 8, 15, 12).toIso8601String(),
+        }, request: request);
       }
       if (request.method == 'GET') {
         return _jsonResponse(
@@ -255,23 +255,42 @@ class _SyncHttpClient extends http.BaseClient {
     Object body, {
     required http.BaseRequest request,
     int statusCode = 200,
-  }) =>
-      http.StreamedResponse(
-        Stream.value(utf8.encode(jsonEncode(body))),
-        statusCode,
-        headers: const {'content-type': 'application/json'},
-        request: request,
-      );
+  }) => http.StreamedResponse(
+    Stream.value(utf8.encode(jsonEncode(body))),
+    statusCode,
+    headers: const {'content-type': 'application/json'},
+    request: request,
+  );
 
   Map<String, dynamic> _userJson() => {
-        'id': 'sync-user',
-        'aud': 'authenticated',
-        'role': 'authenticated',
-        'email': 'sync@example.com',
-        'email_confirmed_at': DateTime.utc(2026, 8).toIso8601String(),
-        'created_at': DateTime.utc(2026, 8).toIso8601String(),
-        'updated_at': DateTime.utc(2026, 8).toIso8601String(),
-        'app_metadata': <String, dynamic>{},
-        'user_metadata': <String, dynamic>{},
-      };
+    'id': 'sync-user',
+    'aud': 'authenticated',
+    'role': 'authenticated',
+    'email': 'sync@example.com',
+    'email_confirmed_at': DateTime.utc(2026, 8).toIso8601String(),
+    'created_at': DateTime.utc(2026, 8).toIso8601String(),
+    'updated_at': DateTime.utc(2026, 8).toIso8601String(),
+    'app_metadata': <String, dynamic>{},
+    'user_metadata': <String, dynamic>{},
+  };
+}
+
+/// The sync tests cover table synchronization, not authoritative ledger
+/// command delivery, so isolate only the outbox flush dependency.
+class _NoopLedgerOutboxService implements LedgerOutboxService {
+  @override
+  Future<void> flush() async {}
+
+  @override
+  Future<void> postOrEnqueue(JournalEntry entry) async {
+    throw UnimplementedError('Ledger posting is outside these sync tests.');
+  }
+
+  @override
+  Future<void> enqueue(
+    JournalEntry entry,
+    LedgerTransportException error,
+  ) async {
+    throw UnimplementedError('Ledger posting is outside these sync tests.');
+  }
 }

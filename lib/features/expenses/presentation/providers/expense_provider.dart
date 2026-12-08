@@ -6,7 +6,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'expense_provider.g.dart';
 
-/// Provider for expenses list with filtering
+/// Manages the asynchronous expense list, initially loading current-month data and supporting filtered loads, refreshes, and deletions.
 @riverpod
 class ExpensesNotifier extends _$ExpensesNotifier {
   /// Builds the initial state by loading current month's expenses.

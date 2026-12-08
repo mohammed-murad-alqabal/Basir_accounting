@@ -25,7 +25,7 @@ abstract final class AppStateColors {
 
   // Focused state
   static const Color focusBorderLight = AppColors.primary;
-  static const Color focusBorderDark = AppPalette.blueCorporate;
+  static const Color focusBorderDark = AppPalette.blueSky;
   static const double focusBorderWidth = 2;
 
   // Disabled state

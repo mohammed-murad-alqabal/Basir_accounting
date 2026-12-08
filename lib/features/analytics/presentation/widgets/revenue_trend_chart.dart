@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' as intl;
 
-/// رسم بياني يوضح اتجاه الإيرادات (Line Chart)
+/// يعرض بيانات اتجاه الإيرادات في مخطط خطي مرتب زمنياً، مع إظهار أشهر التواريخ وقيم المبالغ على المحاور.
 class RevenueTrendChart extends ConsumerStatefulWidget {
   /// إنشاء الرسم البياني
   const RevenueTrendChart({super.key});

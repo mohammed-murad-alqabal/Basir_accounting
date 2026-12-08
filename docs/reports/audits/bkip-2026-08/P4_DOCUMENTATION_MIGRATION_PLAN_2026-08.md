@@ -15,7 +15,7 @@
 
 ## القرار الحاكم
 
-هذه **خطة هجرة وليست تصريح حذف**. لا تنفذ أي `git mv` أو `MERGE` أو حذف أو إعادة تصنيف نهائي قبل أن يحمل الجدول قرارًا برقم PR وموافقة المالك وفحص روابط ناجح. تبقى كل الأصول في أماكنها الحالية أثناء المراجعة. أي تقرير تاريخي يستمر في الوجود مع banner يصرح بأنه ليس مصدر الحقيقة الحالي.
+هذه **خطة هجرة وليست تصريح حذف**. لا تنفذ أي `git mv` أو `MERGE` أو حذف أو إعادة تصنيف نهائي قبل أن يحمل الجدول قرارًا برقم PR وموافقة المالك وفحص روابط ناجح. تبقى الأصول الموجودة في شجرة العمل كما هي أثناء المراجعة؛ وتسجل فقرة مراجعة الحذف المسارات التي أزالتها commits سابقة دون اعتبارها موافقة. أي تقرير تاريخي يستمر في الوجود مع banner يصرح بأنه ليس مصدر الحقيقة الحالي.
 
 تستند الخطة إلى خارطة BKIP التي تشترط النقل بـ`git mv` مع redirects وإصلاح الروابط، ودمج النسخ المتطابقة فقط بعد فحص الروابط، وأرشفة تقارير 2025 و2026-01 مع banner تاريخي، وإنشاء فهرس واحد، وإعادة تصنيف specs وفق evidence.[1]
 
@@ -40,13 +40,17 @@
 | `MOVE-P4-001` | وثائق المجال الحية خارج `docs/02-domain/` | نقل طبقي بـ`git mv` مع redirects | PENDING_REVIEW | جرد روابط كامل + موافقة Documentation Steward وEngineering Lead |
 | `MOVE-P4-002` | ADRs خارج `docs/03-architecture/adrs/` | توحيد موضع ADRs | PENDING_REVIEW | مراجعة authority وsupersedes لكل ADR |
 | `ARCHIVE-P4-001` | تقارير 2025 و2026-01 التي لا تصف SHA الحالي | إضافة banner وفهرسة في archive | PENDING_REVIEW | historical SHA/date + مراجعة مالك التقرير |
-| `MERGE-P4-001` | `.kiro/FINAL_STATUS.md` و`.kiro/docs/reports/FINAL_STATUS.md` | اختيار مصدر حاكم وإبقاء redirect تاريخي | PENDING_REVIEW | مقارنة الروابط + موافقة Product/Engineering؛ لا حذف الآن |
-| `MERGE-P4-002` | `.kiro/BLUEPRINT_STATUS.md` و`.kiro/docs/reports/BLUEPRINT_STATUS.md` | اختيار مصدر حاكم وإبقاء lineage | PENDING_REVIEW | مقارنة التاريخ والادعاءات + موافقة المالك |
+| `MERGE-P4-001` | `.kiro/FINAL_STATUS.md` و`.kiro/docs/reports/FINAL_STATUS.md` المحذوفان من شجرة العمل | قرار lineage والتصنيف التاريخي بعد الحذف؛ لا يعاد إنشاء redirect تلقائيًا | PENDING_REVIEW | مراجعة history والروابط + موافقة Product/Engineering؛ الحذف المرصود ليس موافقة دمج |
+| `MERGE-P4-002` | `.kiro/BLUEPRINT_STATUS.md` و`.kiro/docs/reports/BLUEPRINT_STATUS.md` المحذوفان من شجرة العمل | قرار lineage والتصنيف التاريخي بعد الحذف؛ لا يعاد إنشاء redirect تلقائيًا | PENDING_REVIEW | مراجعة history والادعاءات + موافقة المالك؛ الحذف المرصود ليس موافقة دمج |
 | `MERGE-P4-003` | `logs/reports/latest_report.md` ونسخة التقرير المؤرخة | إبقاء latest pointer التشغيلي كما هو؛ لا دمج أو حذف | KEEP_APPROVED | موافقة المالك على KEEP + فحص symlink وسكربت التوليد مكتمل |
 | `MERGE-P4-004` | ملفات dependencies الثلاثة المتطابقة | إبقاء archive كمرجع وفحص current source | PENDING_REVIEW | تحديد أي ملف يعكس الحالة الحالية قبل merge |
 | `MERGE-P4-005` | `l10n_errors.txt` ونسخة archive | إبقاء الملف الجذري ونسخة archive دون حذف أو redirect | KEEP_APPROVED | موافقة المالك على KEEP + `l10n.yaml` وSHA متطابقان |
 | `RECLASSIFY-P4-001` | `.kiro/specs/active`, `completed`, `planning` | تصنيف كل spec حسب acceptance evidence | PENDING_REVIEW | owner + REQ/ADR/test/evidence لكل spec عالي الأثر |
-| `INDEX-P4-001` | `docs/INDEX.md` وفهارس `.kiro` | جعل [DOCUMENTATION_REGISTER](../../00-governance/DOCUMENTATION_REGISTER.md) الفهرس الحاكم | DRAFT | اعتماد هذا السجل وتحديث redirects دون حذف الفهارس القديمة |
+| `INDEX-P4-001` | `docs/INDEX.md` وفهارس المواصفات المنقولة إلى `docs/specs/` | جعل [DOCUMENTATION_REGISTER](../../../00-governance/DOCUMENTATION_REGISTER.md) الفهرس الحاكم | DRAFT | اعتماد هذا السجل وتحديث redirects دون حذف الفهارس القديمة |
+
+## سجل مراجعة الحذف في Git
+
+تؤكد مراجعة history أن إعادة تنظيم المستودع حذفت `.kiro/FINAL_STATUS.md` و`.kiro/BLUEPRINT_STATUS.md` والنسختين تحت `.kiro/docs/reports/` في commit `9e255370b46ff9aad8d0c7cc8ee3cefe546620be` بتاريخ 2026-09-10. كما حذفت `docs/status/PROJECT_STATUS.md` في commit `159a7ca3f4eede3bb7c519daebd45e63c0e01f4d` بتاريخ 2026-09-10. هذه قيود history وليست موافقة Repository Owner على الدمج أو الأرشفة. لا يعيد هذا التغيير إنشاء الملفات أو يضيف لها `approved_by` أو `last_verified_sha` أو تاريخ تحقق جديدًا. تظل قرارات `MERGE-P4-001` و`MERGE-P4-002` و`ARCHIVE-P4-001` `PENDING_REVIEW` حتى توثيق قرار المالك.
 
 ## موجات التنفيذ
 
@@ -99,6 +103,6 @@
 
 [1]: EXECUTION_ROADMAP.md "خارطة تنفيذ BKIP — P4"
 [2]: FINDINGS_REGISTER.md "سجل نتائج BKIP، خصوصًا BKIP-001 وBKIP-007 وBKIP-008"
-[3]: ../../00-governance/DOCUMENTATION_REGISTER.md "سجل الوثائق الحاكم"
+[3]: ../../../00-governance/DOCUMENTATION_REGISTER.md "سجل الوثائق الحاكم"
 [4]: appendices/DUPLICATION_CANDIDATES.csv "مرشحات التكرار"
 [5]: appendices/STATUS_CLAIMS.csv "سجل ادعاءات الحالة التاريخي"

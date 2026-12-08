@@ -5,7 +5,7 @@ import 'package:isar/isar.dart';
 
 part 'budget_model.g.dart';
 
-/// نموذج بيانات ميزانية Isar (Data Layer Model)
+/// يمثل سجل الميزانية في مجموعة Isar، ويحوّل حقوله بين صيغة التخزين وكيان المجال.
 @collection
 class BudgetModel {
   /// Default constructor for Isar.
@@ -64,7 +64,7 @@ class BudgetModel {
   /// معرف المستخدم
   String? userId;
 
-  /// تحويل إلى كائن Domain
+  /// ينشئ كيان المجال من حقول سجل الميزانية، ويحوّل نصي الحد والمصروف إلى قيم Decimal.
   Budget toEntity() => Budget(
     id: budgetId,
     name: name,

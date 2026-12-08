@@ -2,7 +2,7 @@ import 'package:isar/isar.dart';
 
 part 'expense_model.g.dart';
 
-/// Isar model for expense persistence.
+/// Stores expense fields in an Isar collection, including identifiers, amounts, dates, category, status, and audit timestamps.
 @collection
 class ExpenseModel {
   /// The local Isar ID.
@@ -64,7 +64,7 @@ class ExpenseModel {
   late DateTime updatedAt;
 }
 
-/// Isar model for expense categories.
+/// Stores category identifiers, localized names, optional display metadata, ledger account association, and active state in Isar.
 @collection
 class ExpenseCategoryModel {
   /// The local Isar ID.

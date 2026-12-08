@@ -326,7 +326,8 @@ class InputValidator {
   }
 }
 
-/// نتيجة التحقق من صحة المدخلات
+/// تمثل ما إذا كان التحقق قد نجح، وتحتفظ برسائل
+/// المشكلات التي اكتشفها الفحص.
 class ValidationResult {
   /// إنشاء نتيجة التحقق
   const ValidationResult({required this.isValid, required this.issues});
@@ -338,7 +339,8 @@ class ValidationResult {
   final List<String> issues;
 }
 
-/// نتيجة التحقق من كلمة المرور
+/// تضيف إلى نتيجة التحقق درجة قوة كلمة المرور
+/// ومستوى القوة ولون المؤشر الموافق للدرجة.
 class PasswordValidationResult extends ValidationResult {
   /// إنشاء نتيجة التحقق من كلمة المرور
   const PasswordValidationResult({
@@ -369,7 +371,8 @@ class PasswordValidationResult extends ValidationResult {
   }
 }
 
-/// نتيجة فحص الأمان
+/// تمثل نتيجة فحص الأمان بحالة السلامة ومستوى المخاطر
+/// وقائمة التهديدات التي اكتشفها الفحص.
 class SecurityScanResult {
   /// إنشاء نتيجة فحص الأمان
   const SecurityScanResult({
