@@ -76,20 +76,16 @@ class IsarAccountingRepository implements AccountingRepository {
 
   @override
   Future<List<JournalEntry>> getJournalEntries() async {
-    // Isar 3.1 can omit non-null matches in nullable warehouse filters.
-    final userModels = await isar.journalEntryModels
+    final models = await isar.journalEntryModels
         .filter()
         .userIdEqualTo(userId)
+        .and()
+        .group(
+          (q) => q.warehouseIdIsNull().or().warehouseIdEqualTo(warehouseId),
+        )
+        .sortByDateDesc()
         .findAll();
-    final scopedModels =
-        userModels
-            .where(
-              (model) =>
-                  model.warehouseId == null || model.warehouseId == warehouseId,
-            )
-            .toList()
-          ..sort((a, b) => b.date.compareTo(a.date));
-    return scopedModels.map((m) => m.toEntity()).toList();
+    return models.map((m) => m.toEntity()).toList();
   }
 
   @override
@@ -159,6 +155,19 @@ class IsarAccountingRepository implements AccountingRepository {
     }
 
     await isar.writeTxn(() async {
+      final authoritativeEntryId = entry.authoritativeEntryId;
+      if (authoritativeEntryId != null && authoritativeEntryId.isNotEmpty) {
+        final authoritativeMatch = await isar.journalEntryModels
+            .filter()
+            .authoritativeEntryIdEqualTo(authoritativeEntryId)
+            .findFirst();
+        if (authoritativeMatch != null && authoritativeMatch.id != entry.id) {
+          throw StateError(
+            'An authoritative entry ID cannot belong to multiple journal entries.',
+          );
+        }
+      }
+
       // 1. حفظ القيد
       await isar.journalEntryModels.put(model);
 

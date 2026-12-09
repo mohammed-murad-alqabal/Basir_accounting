@@ -46,7 +46,7 @@ class JournalEntryModel {
   late String id;
 
   /// Immutable identifier returned by the authoritative Postgres ledger.
-  @Index(unique: true, replace: true)
+  @Index()
   String? authoritativeEntryId;
 
   /// الرقم المرجعي.

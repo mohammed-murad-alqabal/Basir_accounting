@@ -240,6 +240,59 @@ void main() {
         throwsA(isA<Exception>()),
       );
     });
+
+    test('يرفض تكرار المعرّف السلطوي دون استبدال القيد المحفوظ', () async {
+      await _addOpenFinancialYear(isar, userId);
+      await repository.addAccount(
+        _account(
+          id: 'cash',
+          code: '1101',
+          nameAr: 'النقدية',
+          nameEn: 'Cash',
+          type: AccountType.asset,
+          nature: AccountNature.debit,
+        ),
+      );
+      await repository.addAccount(
+        _account(
+          id: 'revenue',
+          code: '4101',
+          nameAr: 'الإيرادات',
+          nameEn: 'Revenue',
+          type: AccountType.revenue,
+          nature: AccountNature.credit,
+        ),
+      );
+
+      await repository.addJournalEntry(
+        _entry(
+          id: 'authority-owner',
+          date: transactionDate,
+          status: JournalEntryStatus.draft,
+          lines: _balancedLines(),
+          authoritativeEntryId: 'server-entry-1',
+        ),
+      );
+
+      await expectLater(
+        repository.addJournalEntry(
+          _entry(
+            id: 'authority-collision',
+            date: transactionDate,
+            status: JournalEntryStatus.draft,
+            lines: _balancedLines(),
+            authoritativeEntryId: 'server-entry-1',
+          ),
+        ),
+        throwsA(isA<StateError>()),
+      );
+
+      final stored = await isar.journalEntryModels
+          .filter()
+          .authoritativeEntryIdEqualTo('server-entry-1')
+          .findAll();
+      expect(stored.map((model) => model.id), ['authority-owner']);
+    });
   });
 }
 
@@ -266,8 +319,10 @@ JournalEntry _entry({
   required JournalEntryStatus status,
   required List<JournalEntryLine> lines,
   String? warehouseId,
+  String? authoritativeEntryId,
 }) => JournalEntry(
   id: id,
+  authoritativeEntryId: authoritativeEntryId,
   referenceNumber: 'JE-$id',
   date: date,
   temporal: TemporalJustification(
