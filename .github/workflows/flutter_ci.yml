@@ -198,7 +198,10 @@ jobs:
     name: 🍎 بناء iOS
     runs-on: macos-latest
     needs: [static-analysis, unit-testing, security-scan]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Validate iOS before changes reach main, not only after the merge.
+    if: >-
+      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'pull_request' && github.base_ref == 'main')
     timeout-minutes: 45
     steps:
       - name: 📥 Checkout code
@@ -218,6 +221,9 @@ jobs:
         run: dart run build_runner build --delete-conflicting-outputs
 
       - name: 🏗️ Build iOS
+        # flutter_native_splash 2.4.4 does not resolve with Flutter's experimental SPM adapter.
+        env:
+          FLUTTER_SWIFT_PACKAGE_MANAGER: "false"
         run: flutter build ios --release --no-codesign
 
       - name: 📤 Upload iOS
