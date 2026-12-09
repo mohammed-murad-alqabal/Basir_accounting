@@ -176,6 +176,27 @@ void main() {
             warehouseId: 'warehouse-jeddah',
           ),
         );
+        expect(identical(repository.isar, isar), isTrue);
+        expect(repository.userId, userId);
+        expect(repository.warehouseId, warehouseId);
+        final allUserEntries = await isar.journalEntryModels
+            .filter()
+            .userIdEqualTo(userId)
+            .findAll();
+        expect(
+          allUserEntries.map((model) => model.id),
+          containsAll(['posted-entry', 'shared-draft', 'other-warehouse']),
+        );
+        expect(
+          allUserEntries
+              .where(
+                (model) =>
+                    model.warehouseId == null ||
+                    model.warehouseId == repository.warehouseId,
+              )
+              .map((model) => model.id),
+          containsAll(['posted-entry', 'shared-draft']),
+        );
 
         expect(
           await repository.getAccountBalance(cash.id),
