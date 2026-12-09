@@ -19,6 +19,8 @@ import 'package:uuid/uuid.dart';
 
 part 'excel_import_service.g.dart';
 
+typedef ExcelFilePicker = Future<List<String?>> Function();
+
 /// خدمة استيراد البيانات من ملفات Excel إلى النظام.
 @riverpod
 class ExcelImportService extends _$ExcelImportService {
@@ -26,17 +28,22 @@ class ExcelImportService extends _$ExcelImportService {
   FutureOr<List<ImportRow>> build() => [];
 
   /// يفتح منتقي الملفات ويقرأ بيانات Excel
-  Future<void> pickAndParse() async {
+  Future<void> pickAndParse({ExcelFilePicker? picker}) async {
     state = const AsyncValue.loading();
     try {
-      final result = await FilePicker.pickFiles(type: FileType.custom, allowedExtensions: ['xlsx']);
+      final result =
+          await (picker ??
+              () async => (await FilePicker.pickFiles(
+                type: FileType.custom,
+                allowedExtensions: ['xlsx'],
+              )).map((file) => file.path).toList())();
 
       if (result.isEmpty) {
         state = const AsyncValue.data([]);
         return;
       }
 
-      final filePath = result.first.path;
+      final filePath = result.first;
       if (filePath == null) {
         state = const AsyncValue.data([]);
         return;
@@ -63,12 +70,30 @@ class ExcelImportService extends _$ExcelImportService {
             final phone = rowData[1]?.value?.toString();
             final address = rowData[2]?.value?.toString();
             final balanceStr = rowData[3]?.value?.toString() ?? '0';
+            final balanceText = balanceStr.trim();
             final natureStr = rowData[4]?.value?.toString().toLowerCase() ?? '';
 
-            final balance = Decimal.tryParse(balanceStr) ?? Decimal.zero;
-            final nature = natureStr.contains('credit') || natureStr.contains('دائن')
+            final balance = balanceText.isEmpty
+                ? Decimal.zero
+                : Decimal.tryParse(balanceText);
+            final nature =
+                natureStr.contains('credit') || natureStr.contains('دائن')
                 ? AccountNature.credit
                 : AccountNature.debit;
+
+            if (balance == null) {
+              rows.add(
+                ImportRow(
+                  name: name,
+                  phone: phone,
+                  address: address,
+                  balance: Decimal.zero,
+                  nature: nature,
+                  error: 'Invalid balance "$balanceStr"',
+                ),
+              );
+              continue;
+            }
 
             rows.add(
               ImportRow(
@@ -127,7 +152,9 @@ class ExcelImportService extends _$ExcelImportService {
     await file.writeAsBytes(excel.encode()!);
 
     // ignore: deprecated_member_use
-    await Share.shareXFiles([XFile(path)], subject: 'Basir Data Import Template');
+    await Share.shareXFiles([
+      XFile(path),
+    ], subject: 'Basir Data Import Template');
   }
 
   /// تنفيذ عملية الاستيراد وحفظ البيانات في القاعدة
@@ -135,15 +162,17 @@ class ExcelImportService extends _$ExcelImportService {
   /// بعد إتمام الاستيراد، يقوم بمزامنة خدمة سلامة الدفاتر
   /// عبر [LedgerIntegrityService] للتأكد من استمرارية السلسلة
   /// الهاشية وعدم وجود اختلالات في القيود المحاسبية.
-  Future<void> commitImport() async {
-    final rows = state.valueOrNull;
+  Future<void> commitImport({List<ImportRow>? rowsToCommit}) async {
+    final rows = rowsToCommit ?? state.valueOrNull;
     if (rows == null || rows.isEmpty) return;
 
     state = const AsyncValue.loading();
     try {
       final customerRepo = ref.read(customerRepositoryProvider);
       final accountRepo = ref.read(accountingRepositoryProvider);
-      final integrityService = ref.read(ledgerIntegrityServiceProvider.notifier);
+      final integrityService = ref.read(
+        ledgerIntegrityServiceProvider.notifier,
+      );
       final now = DateTime.now();
       const uuid = Uuid();
 
@@ -152,7 +181,8 @@ class ExcelImportService extends _$ExcelImportService {
       existingEntries.sort((a, b) => a.createdAt.compareTo(b.createdAt));
       var lastHash = existingEntries.isEmpty
           ? null
-          : existingEntries.last.hash ?? _computeEntryHash(existingEntries.last);
+          : existingEntries.last.hash ??
+                _computeEntryHash(existingEntries.last);
 
       for (final row in rows) {
         if (!row.isValid) continue;
@@ -197,14 +227,22 @@ class ExcelImportService extends _$ExcelImportService {
             JournalEntryLine(
               accountId: accountId,
               accountName: row.name,
-              debit: row.nature == AccountNature.debit ? row.balance : Decimal.zero,
-              credit: row.nature == AccountNature.credit ? row.balance : Decimal.zero,
+              debit: row.nature == AccountNature.debit
+                  ? row.balance
+                  : Decimal.zero,
+              credit: row.nature == AccountNature.credit
+                  ? row.balance
+                  : Decimal.zero,
             ),
             JournalEntryLine(
               accountId: 'opening_balance_equity',
               accountName: 'الأرصدة الافتتاحية',
-              debit: row.nature == AccountNature.credit ? row.balance : Decimal.zero,
-              credit: row.nature == AccountNature.debit ? row.balance : Decimal.zero,
+              debit: row.nature == AccountNature.credit
+                  ? row.balance
+                  : Decimal.zero,
+              credit: row.nature == AccountNature.debit
+                  ? row.balance
+                  : Decimal.zero,
             ),
           ];
 

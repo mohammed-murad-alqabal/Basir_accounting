@@ -11,10 +11,13 @@ import 'package:local_auth/local_auth.dart';
 
 /// LocalAuthService - Biometric, PIN, Pattern authentication
 class LocalAuthService {
-  LocalAuthService({required this.secureStorage});
+  LocalAuthService({
+    required this.secureStorage,
+    LocalAuthentication? localAuth,
+  }) : _localAuth = localAuth ?? LocalAuthentication();
 
   final FlutterSecureStorage secureStorage;
-  final LocalAuthentication _localAuth = LocalAuthentication();
+  final LocalAuthentication _localAuth;
   final _authStateController = StreamController<String?>.broadcast();
 
   Stream<String?> get onAuthStateChange => _authStateController.stream;
@@ -111,10 +114,7 @@ class LocalAuthService {
     final hash = _hashSecret(patternString, salt);
     await secureStorage.write(key: StorageKeys.patternHash, value: hash);
     await secureStorage.write(key: StorageKeys.patternSalt, value: salt);
-    await secureStorage.write(
-      key: StorageKeys.patternString,
-      value: patternString,
-    );
+    await secureStorage.delete(key: StorageKeys.patternString);
     debugPrint('Pattern lock set successfully');
   }
 
@@ -123,6 +123,7 @@ class LocalAuthService {
     final storedHash = await secureStorage.read(key: StorageKeys.patternHash);
     final salt = await secureStorage.read(key: StorageKeys.patternSalt);
     if (storedHash != null && salt != null) {
+      await secureStorage.delete(key: StorageKeys.patternString);
       // تحويل المصفوفة إلى سلسلة نصية
       final patternString = pattern.join('-');
       return _hashSecret(patternString, salt) == storedHash;
@@ -157,10 +158,14 @@ class LocalAuthService {
   }
 
   /// Check if pattern is set
-  Future<bool> hasPatternLock() async =>
-      await secureStorage.read(key: StorageKeys.patternHash) != null ||
-      await secureStorage.read(key: StorageKeys.patternLock) != null ||
-      await secureStorage.read(key: StorageKeys.patternString) != null;
+  Future<bool> hasPatternLock() async {
+    final hasHashedPattern =
+        await secureStorage.read(key: StorageKeys.patternHash) != null;
+    final hasLegacyPattern =
+        await secureStorage.read(key: StorageKeys.patternLock) != null;
+    await secureStorage.delete(key: StorageKeys.patternString);
+    return hasHashedPattern || hasLegacyPattern;
+  }
 
   /// Removes the saved pattern hash, salt, legacy value, and plain pattern string from secure storage.
   Future<void> clearPatternLock() async {
