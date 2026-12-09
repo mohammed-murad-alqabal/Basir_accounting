@@ -7,7 +7,7 @@ import 'package:basir_accounting_system/features/dashboard/domain/entities/dashb
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// رسوم بيانية للوحة التحكم (Dashboard Charts)
+/// مكوّن يعرض قسم إحصاءات لوحة التحكم، ويضم مخطط اتجاه الإيرادات ومخطط توزيع المصروفات.
 class DashboardCharts extends ConsumerWidget {
   /// إنشاء مكون الرسوم البيانية
   const DashboardCharts({required this.data, super.key});

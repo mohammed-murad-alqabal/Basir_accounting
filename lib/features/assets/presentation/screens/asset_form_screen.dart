@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
-/// شاشة إضافة/تعديل أصل ثابت (Asset Form Screen)
+/// تعرض نموذجاً لإضافة أصل ثابت جديد، أو لتعديل الأصل الذي يُمرّر إلى الشاشة.
 class AssetFormScreen extends ConsumerStatefulWidget {
   /// إنشاء شاشة نموذج الأصول
   const AssetFormScreen({super.key, this.asset});

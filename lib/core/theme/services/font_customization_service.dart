@@ -5,7 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// حالة تخصيص الخطوط
+/// تمثل حالة تخصيص الخط، بما فيها عائلة الخط المختارة
+/// ومعامل تغيير حجم النص.
 class FontCustomizationState {
   /// إنشاء حالة تخصيص الخطوط
   const FontCustomizationState({
@@ -19,7 +20,8 @@ class FontCustomizationState {
   /// معامل تكبير النص
   final double textScaleFactor;
 
-  /// نسخ الحالة مع تعديلات محددة
+  /// ينشئ نسخة من الحالة مع استبدال القيم المحددة
+  /// والإبقاء على القيم الحالية للحقول غير المحددة.
   FontCustomizationState copyWith({
     String? fontFamily,
     double? textScaleFactor,
@@ -71,7 +73,8 @@ class FontCustomizationService extends AsyncNotifier<FontCustomizationState> {
     }
   }
 
-  /// تغيير نوع الخط
+  /// يحدّث عائلة الخط في الحالة الحالية ويحفظ الاختيار
+  /// في التخزين المحلي الخاص بالمستخدم الحالي.
   Future<void> setFontFamily(String fontFamily) async {
     final currentState = state.value;
     if (currentState == null) return;
@@ -87,7 +90,8 @@ class FontCustomizationService extends AsyncNotifier<FontCustomizationState> {
     }
   }
 
-  /// تغيير حجم الخط (Scale)
+  /// يحدّث معامل حجم النص بعد حصره بين 0.8 و1.4،
+  /// ثم يحفظ القيمة ضمن تفضيلات المستخدم المحلية.
   Future<void> setTextScale(double scale) async {
     final currentState = state.value;
     if (currentState == null) return;
@@ -108,7 +112,8 @@ class FontCustomizationService extends AsyncNotifier<FontCustomizationState> {
     }
   }
 
-  /// استعادة الافتراضي
+  /// يعيد عائلة الخط إلى الافتراضية ومعامل الحجم إلى واحد،
+  /// ثم يحذف القيم المحفوظة للمستخدم الحالي.
   Future<void> resetToDefault() async {
     state = const AsyncValue.data(
       FontCustomizationState(

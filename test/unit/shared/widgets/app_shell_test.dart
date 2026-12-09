@@ -6,6 +6,7 @@ import 'package:basir_accounting_system/shared/widgets/app_shell.dart';
 import 'package:basir_accounting_system/shared/widgets/basir_sidebar.dart';
 import 'package:basir_accounting_system/shared/widgets/basir_topbar.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -54,6 +55,9 @@ void setTestSurfaceSize(WidgetTester tester, double width) {
   addTearDown(tester.view.resetPhysicalSize);
 }
 
+AppLocalizations l10nFor(WidgetTester tester) =>
+    AppLocalizations.of(tester.element(find.byType(BasirAppShell).first));
+
 void main() {
   group('BasirAppShell responsive behavior', () {
     testWidgets('renders desktop layout at width >= 900', (tester) async {
@@ -68,14 +72,28 @@ void main() {
     });
 
     testWidgets('renders mobile layout below 900px', (tester) async {
-      setTestSurfaceSize(tester, 600);
-      await tester.pumpWidget(buildShell(width: 600));
+      setTestSurfaceSize(tester, 390);
+      await tester.pumpWidget(buildShell(width: 390));
       await tester.pumpAndSettle();
 
       expect(find.byType(BasirTopBar), findsOneWidget);
       expect(find.byType(BasirSidebar), findsNothing);
       expect(find.byKey(const Key('mobile-navigation')), findsOneWidget);
-      expect(find.bySemanticsLabel('الإعدادات'), findsOneWidget);
+
+      final semanticsHandle = tester.ensureSemantics();
+      final settingsItem = find.byKey(const ValueKey('mobile-nav-7'));
+      await tester.ensureVisible(settingsItem);
+      await tester.pumpAndSettle();
+
+      final settingsLabel = l10nFor(tester).navSettings;
+      final settingsSemantics = tester.getSemantics(settingsItem);
+      expect(settingsSemantics.label, settingsLabel);
+      expect(
+        settingsSemantics.getSemanticsData().hasAction(SemanticsAction.tap),
+        isTrue,
+      );
+      expect(find.bySemanticsLabel(settingsLabel), findsOneWidget);
+      semanticsHandle.dispose();
     });
 
     testWidgets('mobile navigation changes the selected unit', (tester) async {
@@ -83,7 +101,7 @@ void main() {
       await tester.pumpWidget(buildShell(width: 600));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('الفواتير').last);
+      await tester.tap(find.text(l10nFor(tester).navInvoices).last);
       await tester.pumpAndSettle();
 
       final selectedInvoiceItem = tester.widget<Semantics>(
@@ -168,15 +186,16 @@ void main() {
         findsNWidgets(8),
       );
 
-      // التسميات العربية الفعلية من l10n
-      expect(find.text('الرئيسية'), findsOneWidget);
-      expect(find.text('الفواتير'), findsOneWidget);
-      expect(find.text('الموردون'), findsOneWidget);
-      expect(find.text('العملاء'), findsOneWidget);
-      expect(find.text('المخزون'), findsOneWidget);
-      expect(find.text('الأصول الثابتة'), findsOneWidget);
-      expect(find.text('التقارير'), findsOneWidget);
-      expect(find.text('الإعدادات'), findsOneWidget);
+      // التسميات الفعلية من موارد الترجمة.
+      final l10n = l10nFor(tester);
+      expect(find.text(l10n.navHome), findsOneWidget);
+      expect(find.text(l10n.navInvoices), findsOneWidget);
+      expect(find.text(l10n.navVendors), findsOneWidget);
+      expect(find.text(l10n.navCustomers), findsOneWidget);
+      expect(find.text(l10n.navInventory), findsOneWidget);
+      expect(find.text(l10n.navAssets), findsOneWidget);
+      expect(find.text(l10n.navReports), findsOneWidget);
+      expect(find.text(l10n.navSettings), findsOneWidget);
     });
 
     testWidgets('active item uses brand primary color for contrast', (
@@ -223,7 +242,9 @@ void main() {
             (widget) =>
                 widget is Semantics &&
                 (widget.properties.selected ?? false) &&
-                (widget.properties.label ?? '').contains('الفواتير'),
+                (widget.properties.label ?? '').contains(
+                  l10nFor(tester).navInvoices,
+                ),
           ),
         ),
         findsOneWidget,

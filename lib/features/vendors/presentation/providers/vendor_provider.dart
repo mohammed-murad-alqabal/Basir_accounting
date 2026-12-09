@@ -17,7 +17,8 @@ class Vendors extends _$Vendors {
     return repository.getAllVendors();
   }
 
-  /// إضافة مورد جديد.
+  /// يرسل المورد الممرر إلى المستودع لتنفيذ إضافته، ثم يبطل حالة
+  /// هذا المزود بعد اكتمال الإضافة لإعادة تحميل قائمة الموردين.
   Future<void> addVendor(Vendor vendor) async {
     final repository = ref.watch(vendorRepositoryProvider);
     await repository.addVendor(vendor);

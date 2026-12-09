@@ -911,10 +911,10 @@ class AccountingService extends _$AccountingService {
     return total;
   }
 
-  /// Retrieves the complete list of accounts.
+  /// Returns the account list provided by the repository without additional filtering.
   Future<List<Account>> getAccounts() async => _repository.getAccounts();
 
-  /// Updates an existing account.
+  /// Saves the account through the repository and refreshes the service's provider state.
   Future<void> updateAccount(Account account) async {
     await _repository.updateAccount(account);
     ref.invalidateSelf(); // Refresh the provider state
@@ -925,7 +925,7 @@ class AccountingService extends _$AccountingService {
   Future<Account?> getAccountById(String id) async =>
       _repository.getAccountById(id);
 
-  /// Retrieves the complete list of journal entries.
+  /// Returns the journal entries provided by the accounting repository.
 
   Future<List<JournalEntry>> getJournalEntries() async =>
       _repository.getJournalEntries();

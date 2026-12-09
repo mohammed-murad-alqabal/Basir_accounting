@@ -10,7 +10,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 ///
 /// يمكن إضافة تنفيذ حقيقي لاحقاً دون تعديل المراقب نفسه.
 abstract class ExternalErrorLogger {
-  /// يتم استدعاؤها عند حدوث خطأ غير متوقع
+  /// تستقبل الخطأ ومكدس الاستدعاءات مع سياق واسم موفر
+  /// اختياريين لاستخدامهما في تسجيل الأخطاء خارجياً.
   FutureOr<void> captureException(
     Object error,
     StackTrace stackTrace, {
@@ -18,7 +19,8 @@ abstract class ExternalErrorLogger {
     String? providerName,
   });
 
-  /// إغلاق أي موارد مفتوحة
+  /// يعرّف نقطة تنظيف غير منفذة افتراضياً يمكن للتنفيذ
+  /// المخصص تجاوزها عند إغلاق خدمة التسجيل.
   Future<void> dispose() async {}
 }
 

@@ -13,48 +13,49 @@ import '../../../../../mocks/app_mocks.mocks.dart';
 
 void main() {
   Widget buildApp(MockAuthService authService) => ProviderScope(
-        overrides: [
-          authServiceProvider.overrideWithValue(authService),
-          appIconsProvider.overrideWithValue(const MaterialAppIcons()),
-        ],
-        child: MaterialApp(
-          theme: AppTheme.lightTheme,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          locale: const Locale('ar'),
-          routes: {
-            '/dashboard': (_) => const Scaffold(
-                  body: Text('dashboard-route'),
-                ),
-          },
-          home: const Directionality(
-            textDirection: TextDirection.rtl,
-            child: LoginScreen(),
-          ),
-        ),
-      );
+    overrides: [
+      authServiceProvider.overrideWithValue(authService),
+      appIconsProvider.overrideWithValue(const MaterialAppIcons()),
+    ],
+    child: MaterialApp(
+      theme: AppTheme.lightTheme,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      locale: const Locale('ar'),
+      routes: {
+        '/dashboard': (_) => const Scaffold(body: Text('dashboard-route')),
+      },
+      home: const Directionality(
+        textDirection: TextDirection.rtl,
+        child: LoginScreen(),
+      ),
+    ),
+  );
 
-  testWidgets('ينفذ تسجيل الدخول وينقل المستخدم إلى لوحة التحكم',
-      (tester) async {
+  testWidgets('ينفذ تسجيل الدخول وينقل المستخدم إلى لوحة التحكم', (
+    tester,
+  ) async {
     final authService = MockAuthService();
-    when(authService.login('demo', 'secret')).thenAnswer((_) async => true);
-    when(authService.setKeepLoggedIn(keepLoggedIn: anyNamed('keepLoggedIn')))
-        .thenAnswer((_) async {});
+    when(authService.login('demo123', 'secret')).thenAnswer((_) async => true);
+    when(
+      authService.setKeepLoggedIn(keepLoggedIn: anyNamed('keepLoggedIn')),
+    ).thenAnswer((_) async {});
 
     await tester.pumpWidget(buildApp(authService));
     await tester.pumpAndSettle();
 
     final fields = find.byType(TextField);
     expect(fields, findsNWidgets(2));
-    await tester.enterText(fields.at(0), 'demo');
+    await tester.enterText(fields.at(0), 'demo123');
     await tester.enterText(fields.at(1), 'secret');
 
     final loginButton = find.byType(AppEnhancedButton).first;
+    await tester.ensureVisible(loginButton);
     await tester.tap(loginButton);
     await tester.pumpAndSettle();
 
     expect(find.text('dashboard-route'), findsOneWidget);
-    verify(authService.login('demo', 'secret')).called(1);
+    verify(authService.login('demo123', 'secret')).called(1);
     verify(authService.setKeepLoggedIn(keepLoggedIn: true)).called(1);
   });
 }

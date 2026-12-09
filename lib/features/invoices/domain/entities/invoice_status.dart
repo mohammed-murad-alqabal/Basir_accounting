@@ -8,7 +8,8 @@ import 'package:basir_accounting_system/core/extensions/context_extensions.dart'
 import 'package:flutter/material.dart';
 import 'package:json_annotation/json_annotation.dart';
 
-/// حالة الفاتورة
+/// تحدد هذه القيم حالات دورة حياة الفاتورة، وتتيح معرفة قابليتها
+/// للتعديل ونهائيتها، وعرض اسم الحالة المترجم وفق سياق الواجهة.
 enum InvoiceStatus {
   /// مسودة: لم يتم إصدارها بعد
   @JsonValue('draft')

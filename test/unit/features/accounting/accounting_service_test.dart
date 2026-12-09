@@ -1,10 +1,22 @@
+import 'package:basir_accounting_system/core/providers.dart';
+import 'package:basir_accounting_system/features/accounting/application/accounting_service.dart';
 import 'package:basir_accounting_system/features/accounting/application/multi_standard_coa_engine.dart';
 import 'package:basir_accounting_system/features/accounting/domain/entities/account.dart';
+import 'package:basir_accounting_system/features/accounting/domain/entities/financial_year.dart';
 import 'package:basir_accounting_system/features/accounting/domain/entities/journal_entry.dart';
+import 'package:basir_accounting_system/features/customers/domain/entities/customer.dart';
 import 'package:basir_accounting_system/features/invoices/domain/entities/invoice.dart';
 import 'package:basir_accounting_system/features/invoices/domain/entities/invoice_status.dart';
+import 'package:basir_accounting_system/features/invoices/domain/entities/invoice_type.dart';
 import 'package:decimal/decimal.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:mocktail/mocktail.dart';
+
+import '../../../helpers/mock_accounting_repository.dart';
+import '../../../helpers/mock_customer_repository.dart';
+import '../../../helpers/mock_financial_year_repository.dart';
+import '../../../helpers/mock_invoice_repository.dart';
 
 void main() {
   group('AccountingService', () {
@@ -243,5 +255,320 @@ void main() {
         }
       });
     });
+
+    group('Liquidity Forecast', () {
+      late ProviderContainer container;
+      late MockInvoiceRepository invoiceRepository;
+      late MockAccountingRepository accountingRepository;
+
+      setUp(() {
+        invoiceRepository = MockInvoiceRepository();
+        accountingRepository = MockAccountingRepository();
+        when(
+          () => accountingRepository.getJournalEntries(),
+        ).thenAnswer((_) async => []);
+        container = ProviderContainer(
+          overrides: [
+            invoiceRepositoryProvider.overrideWithValue(invoiceRepository),
+            accountingRepositoryProvider.overrideWithValue(
+              accountingRepository,
+            ),
+          ],
+        );
+      });
+
+      tearDown(() => container.dispose());
+
+      test('filters statuses and zero balances, maps overdue to today, and '
+          'aggregates daily inflows/outflows', () async {
+        final now = DateTime.now();
+        final today = DateTime(now.year, now.month, now.day);
+        final invoice = _forecastInvoice(
+          id: 'sales',
+          type: InvoiceType.sales,
+          dueDate: today.add(const Duration(days: 1)),
+          total: 120,
+          paid: 20,
+        );
+        final purchase = _forecastInvoice(
+          id: 'purchase',
+          type: InvoiceType.purchase,
+          dueDate: today.add(const Duration(days: 1)),
+          total: 90,
+          paid: 10,
+        );
+        final purchaseReturn = _forecastInvoice(
+          id: 'purchase-return',
+          type: InvoiceType.purchaseReturn,
+          dueDate: today.add(const Duration(days: 2)),
+          total: 50,
+          paid: 5,
+        );
+        final salesReturn = _forecastInvoice(
+          id: 'sales-return',
+          type: InvoiceType.salesReturn,
+          dueDate: today.add(const Duration(days: 2)),
+          total: 40,
+          paid: 10,
+        );
+        final overdue = _forecastInvoice(
+          id: 'overdue',
+          type: InvoiceType.purchase,
+          dueDate: today.subtract(const Duration(days: 3)),
+          total: 30,
+          paid: 5,
+          status: InvoiceStatus.overdue,
+        );
+        final draft = _forecastInvoice(
+          id: 'draft',
+          type: InvoiceType.sales,
+          dueDate: today,
+          total: 999,
+          status: InvoiceStatus.draft,
+        );
+        final paid = _forecastInvoice(
+          id: 'paid',
+          type: InvoiceType.sales,
+          dueDate: today,
+          total: 999,
+          paid: 999,
+          status: InvoiceStatus.paid,
+        );
+        final zeroBalance = _forecastInvoice(
+          id: 'zero',
+          type: InvoiceType.sales,
+          dueDate: today,
+          total: 10,
+          paid: 10,
+        );
+        final outside = _forecastInvoice(
+          id: 'outside',
+          type: InvoiceType.sales,
+          dueDate: today.add(const Duration(days: 10)),
+          total: 400,
+        );
+        when(() => invoiceRepository.getAllInvoices()).thenAnswer(
+          (_) async => [
+            invoice,
+            purchase,
+            purchaseReturn,
+            salesReturn,
+            overdue,
+            draft,
+            paid,
+            zeroBalance,
+            outside,
+          ],
+        );
+
+        final forecast = await container
+            .read(accountingServiceProvider.notifier)
+            .getLiquidityForecast(days: 3);
+
+        expect(forecast.totalInflow, Decimal.fromInt(145));
+        expect(forecast.totalOutflow, Decimal.fromInt(135));
+        expect(forecast.netChange, Decimal.fromInt(10));
+        expect(forecast.dailyBreakdown, hasLength(4));
+        expect(forecast.dailyBreakdown[0].outflow, Decimal.fromInt(25));
+        expect(forecast.dailyBreakdown[1].inflow, Decimal.fromInt(100));
+        expect(forecast.dailyBreakdown[1].outflow, Decimal.fromInt(80));
+        expect(forecast.dailyBreakdown[2].inflow, Decimal.fromInt(45));
+        expect(forecast.dailyBreakdown[2].outflow, Decimal.fromInt(30));
+      });
+    });
+
+    group('prepareSalesInvoiceEntry', () {
+      late ProviderContainer container;
+      late MockAccountingRepository accountingRepository;
+      late MockCustomerRepository customerRepository;
+      late MockFinancialYearRepository financialYearRepository;
+
+      setUp(() {
+        accountingRepository = MockAccountingRepository();
+        customerRepository = MockCustomerRepository();
+        financialYearRepository = MockFinancialYearRepository();
+        when(
+          () => accountingRepository.getJournalEntries(),
+        ).thenAnswer((_) async => []);
+        when(() => accountingRepository.getAccounts()).thenAnswer(
+          (_) async => [
+            Account(
+              id: 'revenue-4101',
+              code: '4101',
+              nameAr: 'المبيعات',
+              nameEn: 'Sales Revenue',
+              type: AccountType.revenue,
+              nature: AccountNature.credit,
+              balance: Decimal.zero,
+            ),
+            Account(
+              id: 'vat-2105',
+              code: '2105',
+              nameAr: 'ضريبة القيمة المضافة',
+              nameEn: 'VAT',
+              type: AccountType.liability,
+              nature: AccountNature.credit,
+              balance: Decimal.zero,
+            ),
+          ],
+        );
+        when(() => customerRepository.getCustomerById('customer-1')).thenAnswer(
+          (_) async => Customer(
+            id: 'customer-1',
+            nameAr: 'عميل',
+            nameEn: 'Customer',
+            email: 'customer@example.com',
+            phone: '0500000000',
+            address: 'Riyadh',
+            receivableAccountId: 'ar-customer-1',
+            createdAt: DateTime(2026),
+            updatedAt: DateTime(2026),
+          ),
+        );
+        when(
+          () => financialYearRepository.getFinancialYearByDate(any()),
+        ).thenAnswer(
+          (_) async => FinancialYear(
+            id: 'fy-open',
+            name: 'Open year',
+            startDate: DateTime(2026),
+            endDate: DateTime(2026, 12, 31),
+          ),
+        );
+        container = ProviderContainer(
+          overrides: [
+            accountingRepositoryProvider.overrideWithValue(
+              accountingRepository,
+            ),
+            customerRepositoryProvider.overrideWithValue(customerRepository),
+            financialYearRepositoryProvider.overrideWithValue(
+              financialYearRepository,
+            ),
+          ],
+        );
+      });
+
+      tearDown(() => container.dispose());
+
+      test(
+        'rejects invoices in a closed period or with an unsupported status',
+        () async {
+          final service = container.read(accountingServiceProvider.notifier);
+          final invoice = _salesInvoice(status: InvoiceStatus.sent);
+          when(
+            () => financialYearRepository.getFinancialYearByDate(any()),
+          ).thenAnswer(
+            (_) async => FinancialYear(
+              id: 'fy-closed',
+              name: 'Closed year',
+              startDate: DateTime(2026),
+              endDate: DateTime(2026, 12, 31),
+              isClosed: true,
+            ),
+          );
+          await expectLater(
+            service.prepareSalesInvoiceEntry(
+              invoice,
+              createdBy: 'tester',
+              recordedAt: DateTime(2026, 6),
+            ),
+            throwsA(isA<Exception>()),
+          );
+
+          when(
+            () => financialYearRepository.getFinancialYearByDate(any()),
+          ).thenAnswer(
+            (_) async => FinancialYear(
+              id: 'fy-open',
+              name: 'Open year',
+              startDate: DateTime(2026),
+              endDate: DateTime(2026, 12, 31),
+            ),
+          );
+          await expectLater(
+            service.prepareSalesInvoiceEntry(
+              _salesInvoice(status: InvoiceStatus.draft),
+              createdBy: 'tester',
+              recordedAt: DateTime(2026, 6),
+            ),
+            throwsA(isA<Exception>()),
+          );
+        },
+      );
+
+      test('builds balanced customer, revenue, and VAT lines', () async {
+        final entry = await container
+            .read(accountingServiceProvider.notifier)
+            .prepareSalesInvoiceEntry(
+              _salesInvoice(status: InvoiceStatus.sent),
+              createdBy: 'tester',
+              recordedAt: DateTime(2026, 6),
+            );
+
+        expect(entry.status, JournalEntryStatus.posted);
+        expect(entry.createdBy, 'tester');
+        expect(entry.lines, hasLength(3));
+        expect(entry.lines[0].accountId, 'ar-customer-1');
+        expect(entry.lines[0].debit, Decimal.fromInt(115));
+        expect(entry.lines[1].accountId, 'revenue-4101');
+        expect(entry.lines[1].credit, Decimal.fromInt(100));
+        expect(entry.lines[2].accountId, 'vat-2105');
+        expect(entry.lines[2].credit, Decimal.fromInt(15));
+        expect(entry.isBalanced, isTrue);
+      });
+    });
   });
 }
+
+Invoice _forecastInvoice({
+  required String id,
+  required InvoiceType type,
+  required DateTime dueDate,
+  required int total,
+  int paid = 0,
+  InvoiceStatus status = InvoiceStatus.sent,
+}) {
+  final date = dueDate.subtract(const Duration(days: 1));
+  return Invoice(
+    id: id,
+    invoiceNumber: 'INV-$id',
+    customerId: 'party-$id',
+    customerName: 'Party $id',
+    issuedDate: date,
+    dueDate: dueDate,
+    subtotalAmount: Decimal.fromInt(total),
+    taxAmount: Decimal.zero,
+    discountAmount: Decimal.zero,
+    discountRate: Decimal.zero,
+    totalAmount: Decimal.fromInt(total),
+    paidAmount: Decimal.fromInt(paid),
+    taxRate: Decimal.zero,
+    status: status,
+    type: type,
+    createdAt: date,
+    updatedAt: date,
+    exchangeRate: Decimal.one,
+    items: const [],
+  );
+}
+
+Invoice _salesInvoice({required InvoiceStatus status}) => Invoice(
+  id: 'sales-1',
+  invoiceNumber: 'INV-SALES-1',
+  customerId: 'customer-1',
+  customerName: 'Customer',
+  issuedDate: DateTime(2026, 5, 20),
+  dueDate: DateTime(2026, 6, 20),
+  subtotalAmount: Decimal.fromInt(100),
+  taxAmount: Decimal.fromInt(15),
+  discountAmount: Decimal.zero,
+  discountRate: Decimal.zero,
+  totalAmount: Decimal.fromInt(115),
+  paidAmount: Decimal.zero,
+  taxRate: Decimal.parse('0.15'),
+  status: status,
+  createdAt: DateTime(2026, 5, 20),
+  updatedAt: DateTime(2026, 5, 20),
+  exchangeRate: Decimal.one,
+  items: const [],
+);

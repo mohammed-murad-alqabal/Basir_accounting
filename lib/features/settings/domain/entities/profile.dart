@@ -4,7 +4,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'profile.freezed.dart';
 part 'profile.g.dart';
 
-/// الملف الشخصي للمستخدم
+/// يمثل بيانات ملف المستخدم، بما فيها المعرّف والبريد والاسم المعروض والصورة ورقم الهاتف ومعرّف المستخدم وبيانات المزامنة والحذف.
 @freezed
 class Profile with _$Profile {
   /// المنشئ

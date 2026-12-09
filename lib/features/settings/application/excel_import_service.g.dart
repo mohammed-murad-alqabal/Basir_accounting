@@ -7,7 +7,7 @@ part of 'excel_import_service.dart';
 // **************************************************************************
 
 String _$excelImportServiceHash() =>
-    r'4cb5ab75e936319e8cb0c27e13960391784d0140';
+    r'fdce88c4ed591e486df93e8305626694bdcab0da';
 
 /// خدمة استيراد البيانات من ملفات Excel إلى النظام.
 ///

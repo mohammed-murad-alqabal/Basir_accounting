@@ -37,7 +37,8 @@ class ColorCustomizationService extends AsyncNotifier<Color?> {
     return null;
   }
 
-  /// تعيين لون أساسي جديد
+  /// يطبق اللون الأساسي المختار على الحالة الحالية ويحفظ
+  /// قيمته بصيغة ARGB للمستخدم الحالي.
   Future<void> setPrimaryColor(Color color) async {
     state = AsyncValue.data(color);
     try {
@@ -50,7 +51,8 @@ class ColorCustomizationService extends AsyncNotifier<Color?> {
     }
   }
 
-  /// إعادة تعيين اللون للافتراضي
+  /// يمسح اللون المخصص من الحالة ويحذف قيمته المحفوظة
+  /// لحساب المستخدم الحالي.
   Future<void> resetToDefault() async {
     state = const AsyncValue.data(null);
     try {

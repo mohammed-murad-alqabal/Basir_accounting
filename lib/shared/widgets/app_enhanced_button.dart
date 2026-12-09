@@ -6,7 +6,7 @@ import 'package:basir_accounting_system/shared/widgets/overflow_detector.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-/// نوع الزر المحسّن
+/// يمثل أنماط الزر المحسّن الأساسية والثانوية والمحددة والنصية والخطرة، وتُستخدم قيمته لاختيار التدرج والألوان والارتفاع الافتراضي عند غياب الإعدادات المخصصة.
 enum AppEnhancedButtonType {
   /// زر أساسي - تدرج لوني بريميوم
   primary,

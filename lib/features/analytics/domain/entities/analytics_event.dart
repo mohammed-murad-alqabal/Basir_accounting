@@ -2,7 +2,7 @@ import 'package:isar/isar.dart';
 
 part 'analytics_event.g.dart';
 
-/// أنواع الأحداث المتعلقة بالتحليلات
+/// يحدد فئات أحداث التحليلات التي يمكن تسجيلها محلياً، مثل بدء الجلسة وإنشاء فاتورة وعرض تقرير.
 enum AnalyticsEventType {
   /// بدء جلسة جديدة
   sessionStart,
@@ -26,7 +26,7 @@ enum AnalyticsEventType {
   featureUsed,
 }
 
-/// كيان يمثل حدث تحليلي محلي
+/// يمثل سجل حدث تحليلي محفوظ محلياً، ويضم نوع الحدث ووقت حدوثه وبيانات وصفية اختيارية بصيغة JSON.
 @collection
 class AnalyticsEvent {
   /// إنشاء حدث تحليلي

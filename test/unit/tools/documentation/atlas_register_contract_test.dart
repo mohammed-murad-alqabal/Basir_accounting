@@ -6,7 +6,7 @@ void main() {
   const inventoryPath = 'docs/02-domain/atlas_screen_legacy_inventory.csv';
   const registerPath = 'docs/02-domain/ATLAS_FEATURE_REGISTER.md';
   const atlasPath =
-      '.kiro/specs/active/basir_master_specification/08_FORENSIC_ATLAS_INDEX.md';
+      'docs/specs/active/basir_master_specification/08_FORENSIC_ATLAS_INDEX.md';
 
   test(
     'Atlas inventory represents every legacy screen ID from 001 through 099',

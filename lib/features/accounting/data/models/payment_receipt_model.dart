@@ -123,7 +123,7 @@ class PaymentReceiptModel {
   /// Soft deletion flag.
   late bool isDeleted;
 
-  /// Converts the model to a domain entity.
+  /// Converts stored receipt fields into a domain entity, restoring enum values and parsing the amount as a decimal.
   PaymentReceipt toEntity() => PaymentReceipt(
     id: paymentReceiptId,
     receiptNumber: receiptNumber,

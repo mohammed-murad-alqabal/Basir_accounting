@@ -9,7 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// طريقة احتساب الربح
+/// تحدد أسلوب احتساب الربح بين نمط قديم يقبل بيع كميات سالبة ونمط حديث يمنع تلك الكميات.
 enum ProfitCalculationMethod {
   /// الطريقة القديمة — تسمح ببيع المواد بكمية سالبة
   legacy,
@@ -19,9 +19,10 @@ enum ProfitCalculationMethod {
 }
 
 /// مزود طريقة احتساب الربح
-final profitMethodProvider = StateNotifierProvider<ProfitMethodNotifier, ProfitCalculationMethod>(
-  (ref) => ProfitMethodNotifier(),
-);
+final profitMethodProvider =
+    StateNotifierProvider<ProfitMethodNotifier, ProfitCalculationMethod>(
+      (ref) => ProfitMethodNotifier(),
+    );
 
 /// مُدير حالة طريقة احتساب الربح
 class ProfitMethodNotifier extends StateNotifier<ProfitCalculationMethod> {
@@ -32,14 +33,19 @@ class ProfitMethodNotifier extends StateNotifier<ProfitCalculationMethod> {
   Future<void> _load() async {
     final prefs = await SharedPreferences.getInstance();
     final isLegacy = prefs.getBool('profit_method_legacy') ?? false;
-    state = isLegacy ? ProfitCalculationMethod.legacy : ProfitCalculationMethod.modern;
+    state = isLegacy
+        ? ProfitCalculationMethod.legacy
+        : ProfitCalculationMethod.modern;
   }
 
   /// تحديث طريقة الاحتساب وحفظها
   Future<void> setMethod(ProfitCalculationMethod method) async {
     state = method;
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool('profit_method_legacy', method == ProfitCalculationMethod.legacy);
+    await prefs.setBool(
+      'profit_method_legacy',
+      method == ProfitCalculationMethod.legacy,
+    );
   }
 }
 
@@ -47,8 +53,10 @@ class ProfitMethodNotifier extends StateNotifier<ProfitCalculationMethod> {
 ///
 /// مُنقول ومُكيَّف من Basir-accounting.
 /// يُعرض من شاشة الإعدادات.
-Future<void> showProfitCalculationDialog(BuildContext context) =>
-    showDialog(context: context, builder: (ctx) => const _ProfitCalculationDialog());
+Future<void> showProfitCalculationDialog(BuildContext context) => showDialog(
+  context: context,
+  builder: (ctx) => const _ProfitCalculationDialog(),
+);
 
 class _ProfitCalculationDialog extends ConsumerWidget {
   const _ProfitCalculationDialog();
@@ -78,7 +86,8 @@ class _ProfitCalculationDialog extends ConsumerWidget {
             subtitle: 'لا تسمح ببيع كميات سالبة — أكثر دقةً ومصداقيةً',
             value: ProfitCalculationMethod.modern,
             groupValue: currentMethod,
-            onChanged: (val) => ref.read(profitMethodProvider.notifier).setMethod(val!),
+            onChanged: (val) =>
+                ref.read(profitMethodProvider.notifier).setMethod(val!),
           ),
           const Divider(height: 1),
           _MethodTile(
@@ -86,7 +95,8 @@ class _ProfitCalculationDialog extends ConsumerWidget {
             subtitle: 'تسمح ببيع مواد بكميات سالبة (للأنظمة القديمة)',
             value: ProfitCalculationMethod.legacy,
             groupValue: currentMethod,
-            onChanged: (val) => ref.read(profitMethodProvider.notifier).setMethod(val!),
+            onChanged: (val) =>
+                ref.read(profitMethodProvider.notifier).setMethod(val!),
           ),
           if (currentMethod == ProfitCalculationMethod.legacy)
             Container(
@@ -113,7 +123,10 @@ class _ProfitCalculationDialog extends ConsumerWidget {
         ],
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: const Text('إغلاق')),
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('إغلاق'),
+        ),
         FilledButton(
           onPressed: () {
             Navigator.pop(context);

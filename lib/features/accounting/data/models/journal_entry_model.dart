@@ -5,7 +5,7 @@ import 'package:isar/isar.dart';
 
 part 'journal_entry_model.g.dart';
 
-/// نموذج بيانات القيد المحاسبي للتخزين في Isar.
+/// يمثل سجل القيد المحاسبي المخزن في Isar، ويجمع بيانات القيد وبنوده وسجل تدقيقه المحلي وحقول مزامنته.
 @collection
 class JournalEntryModel {
   /// مُنشئ افتراضي.
@@ -46,7 +46,7 @@ class JournalEntryModel {
   late String id;
 
   /// Immutable identifier returned by the authoritative Postgres ledger.
-  @Index(unique: true, replace: true)
+  @Index()
   String? authoritativeEntryId;
 
   /// الرقم المرجعي.
@@ -122,7 +122,7 @@ class JournalEntryModel {
   /// هل القيد محذوف
   late bool isDeleted;
 
-  /// تحويل النموذج إلى كيان.
+  /// يحول بيانات النموذج وبنوده وسجل التدقيق إلى كيان قيد، ويحوّل التواريخ المخزنة إلى توقيت UTC.
   JournalEntry toEntity() => JournalEntry(
     id: id,
     authoritativeEntryId: authoritativeEntryId,
@@ -150,7 +150,7 @@ class JournalEntryModel {
   );
 }
 
-/// نموذج التبرير الزمني المضمن.
+/// يمثل حقول التبرير الزمني المضمنة في نموذج القيد، ويحفظ تواريخ العملية والسريان والتسجيل.
 @embedded
 class TemporalJustificationModel {
   /// إنشاء نموذج فارغ.
@@ -172,7 +172,7 @@ class TemporalJustificationModel {
   /// تاريخ التسجيل.
   late DateTime recordingDate;
 
-  /// تحويل إلى كيان.
+  /// ينشئ كيان التبرير الزمني من تواريخ النموذج بعد تحويل كل تاريخ إلى توقيت UTC.
   TemporalJustification toEntity() => TemporalJustification(
     transactionDate: transactionDate.toUtc(),
     effectiveDate: effectiveDate.toUtc(),
@@ -180,7 +180,7 @@ class TemporalJustificationModel {
   );
 }
 
-/// نموذج تبرير المعايير المضمن.
+/// يمثل تبرير المعايير المضمن داخل القيد، ويحفظ مرجع المعيار وأساسَي الاعتراف والقياس.
 @embedded
 class StandardsJustificationModel {
   /// إنشاء نموذج فارغ.
@@ -202,7 +202,7 @@ class StandardsJustificationModel {
   /// أساس القياس.
   String? measurementBasis;
 
-  /// تحويل إلى كيان.
+  /// ينشئ كيان تبرير المعايير من مرجع المعيار وأساسَي الاعتراف والقياس المحفوظين في النموذج.
   StandardsJustification toEntity() => StandardsJustification(
     standardReference: standardReference,
     recognitionBasis: recognitionBasis,
@@ -210,7 +210,7 @@ class StandardsJustificationModel {
   );
 }
 
-/// نموذج سجل التدقيق المحلي المضمن.
+/// يمثل سجل تدقيق محلياً مضمناً في القيد، ويحفظ وقت الحدث والفعل والتبرير والفاعل.
 @embedded
 class AuditLogEntryModel {
   /// إنشاء نموذج فارغ.
@@ -236,7 +236,7 @@ class AuditLogEntryModel {
   /// الفاعل الذي أنشأ الحدث.
   late String actor;
 
-  /// تحويل النموذج إلى كيان النطاق.
+  /// ينشئ كيان سجل التدقيق من النموذج، مع تحويل وقت الحدث إلى UTC ونقل الفعل والتبرير والفاعل.
   AuditLogEntry toEntity() => AuditLogEntry(
     timestamp: timestamp.toUtc(),
     action: action,
@@ -245,7 +245,7 @@ class AuditLogEntryModel {
   );
 }
 
-/// نموذج بند القيد المحاسبي المضمن.
+/// يمثل بنداً مضمنًا في القيد، ويخزن مبالغي المدين والدائن وحقول العملة والمستند ومركز التكلفة الاختيارية.
 @embedded
 class JournalEntryLineModel {
   /// مُنشئ افتراضي.
@@ -295,7 +295,7 @@ class JournalEntryLineModel {
   /// المبلغ بالعملة الأصلية (كنص).
   String? originalAmount;
 
-  /// تحويل النموذج إلى كيان.
+  /// ينشئ كيان بند القيد بتحليل مبالغي المدين والدائن النصيين، وتحويل حقلي الصرف والمبلغ الأصلي عند وجودهما.
   JournalEntryLine toEntity() => JournalEntryLine(
     accountId: accountId,
     accountName: accountName,

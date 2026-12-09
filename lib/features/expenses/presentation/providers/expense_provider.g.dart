@@ -45,7 +45,7 @@ final expenseSummaryProvider =
 typedef ExpenseSummaryRef = AutoDisposeFutureProviderRef<ExpenseSummary>;
 String _$expensesNotifierHash() => r'511997ee5136684f3799d7937c156fea1219c97c';
 
-/// Provider for expenses list with filtering
+/// Manages the asynchronous expense list, initially loading current-month data and supporting filtered loads, refreshes, and deletions.
 ///
 /// Copied from [ExpensesNotifier].
 @ProviderFor(ExpensesNotifier)

@@ -2,14 +2,14 @@
 
 **Version:** 2.1 (Legacy Input / Governed Register Transition)
 **Basis:** Deep Analysis of Legacy Visuals (001-099)
-**Scope:** Historical screen-by-screen feature extraction; the authoritative implementation state is in [`ATLAS_FEATURE_REGISTER.md`](../../../docs/02-domain/ATLAS_FEATURE_REGISTER.md).
+**Scope:** Historical screen-by-screen feature extraction; the authoritative implementation state is in [`ATLAS_FEATURE_REGISTER.md`](../../../02-domain/ATLAS_FEATURE_REGISTER.md).
 **Authority notice:** The status cells below are legacy claims, not evidence of current feature completion. Do not promote them to product status without code, test, and SHA-linked CI evidence.
 
 ---
 
 ## Overview
 
-This atlas preserves the legacy visual input for the declared `001–099` scope. It is **not** a complete or definitive implementation map: a BKIP reconciliation found 95 source rows, 91 unique IDs, four duplicate IDs, and eight missing IDs. [`ATLAS_FEATURE_REGISTER.md`](../../../docs/02-domain/ATLAS_FEATURE_REGISTER.md) assigns every identifier a stable `FR-ATLAS-*` record and controls evidence status for modernization work.
+This atlas preserves the legacy visual input for the declared `001–099` scope. It is **not** a complete or definitive implementation map: a BKIP reconciliation found 95 source rows, 91 unique IDs, four duplicate IDs, and eight missing IDs. [`ATLAS_FEATURE_REGISTER.md`](../../../02-domain/ATLAS_FEATURE_REGISTER.md) assigns every identifier a stable `FR-ATLAS-*` record and controls evidence status for modernization work.
 
 ---
 
@@ -186,4 +186,4 @@ This atlas preserves the legacy visual input for the declared `001–099` scope.
 | `⚠️ Planned` | 3 source rows | Historical planning signal only; requires Product Owner confirmation. |
 | Missing / duplicate source ID | 12 reconciliation conditions across eight missing and four duplicate IDs | Explicitly tracked in the feature register; never inferred or deleted automatically. |
 
-> **Migration rule:** New work must cite `FR-ATLAS-*` and update the authoritative [Atlas feature register](../../../docs/02-domain/ATLAS_FEATURE_REGISTER.md), including code, test, and SHA-linked CI evidence. This document remains a preserved legacy input and must not be used to claim feature completion on its own.
+> **Migration rule:** New work must cite `FR-ATLAS-*` and update the authoritative [Atlas feature register](../../../02-domain/ATLAS_FEATURE_REGISTER.md), including code, test, and SHA-linked CI evidence. This document remains a preserved legacy input and must not be used to claim feature completion on its own.

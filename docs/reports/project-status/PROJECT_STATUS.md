@@ -5,6 +5,13 @@
 **الإصدار:** v1.30.0  
 **المحلل:** فريق وكلاء تطوير مشروع بصير
 
+> **status:** DRAFT
+> **archive_disposition:** PENDING_REVIEW under ARCHIVE-P4-001
+> **historical_as_of_sha:** `unknown`
+> **historical_as_of_date:** 2025-12-06
+> **not_current_source_of_truth:** true
+> **superseded_by:** Current source tree and CI evidence indexed by GOV-DOC-001; no replacement status report is approved.
+
 ---
 
 ## 🎯 الملخص التنفيذي

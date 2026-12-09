@@ -8,7 +8,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'analytics_service.g.dart';
 
-/// الخدمة المسؤولة عن تتبع التحليلات المحلية
+/// يوفر تسجيل أحداث التحليلات المحلية والاستعلام عنها ومسحها، مع تخزينها في قاعدة Isar المستخدمة من التطبيق.
 class AnalyticsService {
   /// إنشاء خدمة التحليلات
   AnalyticsService(this._isar);
@@ -18,7 +18,7 @@ class AnalyticsService {
   /// حالة تفعيل التتبع
   bool isEnabled = true;
 
-  /// تتبع حدث جديد
+  /// يسجل حدثاً تحليلياً محلياً عند تفعيل التتبع، مع حفظ نوعه ووقته وبياناته الإضافية بصيغة JSON.
   Future<void> logEvent(
     AnalyticsEventType type, {
     Map<String, dynamic> metadata = const {},
@@ -38,11 +38,11 @@ class AnalyticsService {
     });
   }
 
-  /// الحصول على إجمالي عدد الأحداث لنوع معين
+  /// يعيد عدد الأحداث المخزنة التي يطابق نوعها النوع المحدد، بالاستعلام عن مجموعة أحداث Isar.
   Future<int> getEventCount(AnalyticsEventType type) async =>
       _isar.analyticsEvents.where().filter().typeEqualTo(type).count();
 
-  /// الحصول على قائمة بأحدث الأحداث
+  /// يجلب أحدث الأحداث المحفوظة مرتبة تنازلياً حسب وقت التسجيل، ويحد النتيجة بالعدد المحدد.
   Future<List<AnalyticsEvent>> getRecentEvents({int limit = 10}) async => _isar
       .analyticsEvents
       .where()
@@ -50,14 +50,14 @@ class AnalyticsService {
       .limit(limit)
       .findAll();
 
-  /// حذف جميع بيانات التحليلات
+  /// يمسح جميع سجلات أحداث التحليلات المخزنة في قاعدة Isar ضمن معاملة كتابة واحدة.
   Future<void> clearAllData() async {
     await _isar.writeTxn(() async {
       await _isar.analyticsEvents.clear();
     });
   }
 
-  /// حساب عدد الجلسات اليومية (مثال لمقياس نمو)
+  /// يحسب أحداث بدء الجلسة المسجلة بعد بداية اليوم الحالي، بوصفها مؤشراً لنشاط المستخدمين اليومي.
   Future<int> getDailyActiveUsersCount() async {
     final today = DateTime.now();
     final startOfDay = DateTime(today.year, today.month, today.day);

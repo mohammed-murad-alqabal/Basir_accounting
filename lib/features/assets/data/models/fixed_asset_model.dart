@@ -3,7 +3,7 @@ import 'package:isar/isar.dart';
 
 part 'fixed_asset_model.g.dart';
 
-/// نموذج الأصل الثابت لقاعدة بيانات Isar
+/// يمثّل الأصل الثابت كسجل في مجموعة Isar، ويحوّل حقوله بين نموذج التخزين وكيان الأصل.
 @Collection()
 class FixedAssetModel {
   /// إنشاء نموذج أصل ثابت
@@ -80,7 +80,7 @@ class FixedAssetModel {
   /// معرف المستخدم
   String? userId;
 
-  /// تحويل النموذج إلى كيان
+  /// ينشئ كيان الأصل الثابت من حقول الهوية والتسمية والقيمة والحسابات المحفوظة في النموذج.
   FixedAsset toEntity() => FixedAsset(
     id: id,
     code: code,

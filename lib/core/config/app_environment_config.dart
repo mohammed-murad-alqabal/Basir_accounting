@@ -6,7 +6,8 @@ library;
 import 'package:flutter/foundation.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 
-/// بيئة التطبيق
+/// يحدد بيئة تشغيل التطبيق بين التطوير والمرحلة التجريبية والإنتاج،
+/// وتستخدم قيمه لاختيار إعدادات البيئة المقابلة داخل التطبيق.
 enum AppEnvironment {
   /// بيئة التطوير (Development)
   development,
@@ -18,7 +19,8 @@ enum AppEnvironment {
   production,
 }
 
-/// إعدادات البيئة للتطبيق
+/// يهيئ إعدادات البيئة من ملف `.env` ويوفر قراءة آمنة لمتغيراته
+/// وبيئة التشغيل التي اختارها التطبيق.
 class AppEnvironmentConfig {
   AppEnvironmentConfig._();
 

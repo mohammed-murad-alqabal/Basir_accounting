@@ -5,7 +5,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'zakat_intelligence_service.g.dart';
 
-/// Represents the Zakat calculation result.
+/// Holds the calculated zakatable base, resulting Zakat amount, and component values used to explain the calculation.
 class ZakatCalculationResult {
   /// Creates a Zakat calculation result.
   const ZakatCalculationResult({

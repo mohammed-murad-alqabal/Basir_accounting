@@ -9,7 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
-/// شاشة إضافة أو تعديل ميزانية (PRD BUD-*)
+/// تعرض شاشة إدخال بيانات الميزانية لإضافتها أو تعديلها، ثم تحفظها عبر خدمة الميزانيات.
 class BudgetFormScreen extends ConsumerStatefulWidget {
   /// Creates the [BudgetFormScreen].
   const BudgetFormScreen({super.key, this.budget});

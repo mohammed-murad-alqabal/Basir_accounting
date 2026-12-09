@@ -6,7 +6,8 @@ library;
 import 'package:basir_accounting_system/core/theme/font_manager.dart';
 import 'package:flutter/material.dart';
 
-/// أنماط النصوص الموحدة للتطبيق
+/// يجمع مقاسات النصوص وأوزانها وارتفاعات الأسطر
+/// وأنماط الواجهة ضمن مجموعة موحدة.
 class AppTextStyles {
   AppTextStyles._();
 

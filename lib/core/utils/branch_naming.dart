@@ -209,7 +209,8 @@ class BranchNamingConvention {
   }
 }
 
-/// Information about a branch type
+/// Describes a branch naming category through its regex pattern,
+/// module requirement, description, and valid examples.
 class BranchTypeInfo {
   /// Creates a new [BranchTypeInfo] instance
   const BranchTypeInfo({
@@ -232,7 +233,8 @@ class BranchTypeInfo {
   final List<String> examples;
 }
 
-/// Result of branch name validation
+/// Stores branch-name validation status and message, plus
+/// the detected type and optional ERP module.
 class BranchValidationResult {
   /// Creates a new [BranchValidationResult] instance
   const BranchValidationResult({

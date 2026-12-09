@@ -50,7 +50,8 @@ class SharingService {
   }) =>
       shareFile(bytes: bytes, fileName: fileName, subject: subject, text: text);
 
-  /// مشاركة نص عام
+  /// تمرر النص والموضوع الاختياري إلى واجهة المشاركة في حزمة SharePlus،
+  /// التي تتولى بدء مشاركة النص على المنصة الحالية.
   Future<void> shareText(String text, {String? subject}) async {
     await SharePlus.instance.share(ShareParams(text: text, subject: subject));
   }

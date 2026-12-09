@@ -23,7 +23,7 @@ class TaxEngineService extends _$TaxEngineService implements AccountingAgent {
   @override
   AgentAuthority get authority => AgentAuthority.high;
 
-  /// Validates tax IDs and calculates VAT statements.
+  /// Checks tax ID presence and VAT lines, returning a decision, rationale, and any suggested adjustments.
   @override
   Future<AgentResult> process(AccountingContext context) async {
     final rationale = <String>[];

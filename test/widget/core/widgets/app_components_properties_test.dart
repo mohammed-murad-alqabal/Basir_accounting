@@ -34,9 +34,7 @@ void main() {
         await tester.pumpWidget(
           MaterialApp(
             theme: AppTheme.lightTheme,
-            home: const Scaffold(
-              body: AppCard(child: Text('محتوى')),
-            ),
+            home: const Scaffold(body: AppCard(child: Text('محتوى'))),
           ),
         );
 
@@ -53,8 +51,9 @@ void main() {
         expect(BorderWidths.thin, 1);
       });
 
-      testWidgets('AppCard should use normal border (1.5px) when isSelected',
-          (tester) async {
+      testWidgets('AppCard should use normal border (1.5px) when isSelected', (
+        tester,
+      ) async {
         await tester.pumpWidget(
           const MaterialApp(
             home: Scaffold(
@@ -76,36 +75,34 @@ void main() {
         expect(BorderWidths.normal, 1.5);
       });
 
-      testWidgets('AppCard default borderRadius should be Radii.borderRadiusMd',
-          (tester) async {
-        await tester.pumpWidget(
-          const MaterialApp(
-            home: Scaffold(
-              body: AppCard(child: Text('test')),
+      testWidgets(
+        'AppCard default borderRadius should be Radii.borderRadiusMd',
+        (tester) async {
+          await tester.pumpWidget(
+            const MaterialApp(
+              home: Scaffold(body: AppCard(child: Text('test'))),
             ),
-          ),
-        );
+          );
 
-        final cardContainer = tester.widget<AnimatedContainer>(
-          find
-              .descendant(
-                of: find.byType(AppCard),
-                matching: find.byType(AnimatedContainer),
-              )
-              .first,
-        );
-        final boxDeco = cardContainer.decoration! as BoxDecoration;
-        expect(boxDeco.borderRadius, Radii.borderRadiusMd);
-      });
+          final cardContainer = tester.widget<AnimatedContainer>(
+            find
+                .descendant(
+                  of: find.byType(AppCard),
+                  matching: find.byType(AnimatedContainer),
+                )
+                .first,
+          );
+          final boxDeco = cardContainer.decoration! as BoxDecoration;
+          expect(boxDeco.borderRadius, Radii.borderRadiusMd);
+        },
+      );
 
       testWidgets('AppCard default elevation should be Elevation.sm (2)', (
         tester,
       ) async {
         await tester.pumpWidget(
           const MaterialApp(
-            home: Scaffold(
-              body: AppCard(child: Text('test')),
-            ),
+            home: Scaffold(body: AppCard(child: Text('test'))),
           ),
         );
 
@@ -128,10 +125,7 @@ void main() {
         await tester.pumpWidget(
           const MaterialApp(
             home: Scaffold(
-              body: AppCard(
-                borderRadius: customRadius,
-                child: Text('test'),
-              ),
+              body: AppCard(borderRadius: customRadius, child: Text('test')),
             ),
           ),
         );
@@ -181,9 +175,7 @@ void main() {
       ) async {
         await tester.pumpWidget(
           const MaterialApp(
-            home: Scaffold(
-              body: AppListCard(title: 'عنصر ١'),
-            ),
+            home: Scaffold(body: AppListCard(title: 'عنصر ١')),
           ),
         );
 
@@ -197,8 +189,9 @@ void main() {
         expect(Spacing.sm, 8);
       });
 
-      testWidgets('Multiple AppListCards should be separated by 8px vertical',
-          (tester) async {
+      testWidgets('Multiple AppListCards should be separated by 8px vertical', (
+        tester,
+      ) async {
         await tester.pumpWidget(
           const MaterialApp(
             home: Scaffold(
@@ -228,9 +221,7 @@ void main() {
       ) async {
         await tester.pumpWidget(
           const MaterialApp(
-            home: Scaffold(
-              body: AppListCard(title: 'عنصر', isSelected: true),
-            ),
+            home: Scaffold(body: AppListCard(title: 'عنصر', isSelected: true)),
           ),
         );
 
@@ -249,41 +240,40 @@ void main() {
     // ═══════════════════════════════════════════════════════════════════════
     group('Property 21 - Card Text Hierarchy', () {
       testWidgets(
-          'AppListCard title should use titleSmallSize (14px) > subtitle bodySmall (12px)',
-          (
-        tester,
-      ) async {
-        await tester.pumpWidget(
-          const MaterialApp(
-            home: Scaffold(
-              body: AppListCard(
-                title: 'العنوان الرئيسي',
-                subtitle: 'العنوان الفرعي',
+        'AppListCard title should use titleSmallSize (14px) > subtitle bodySmall (12px)',
+        (tester) async {
+          await tester.pumpWidget(
+            const MaterialApp(
+              home: Scaffold(
+                body: AppListCard(
+                  title: 'العنوان الرئيسي',
+                  subtitle: 'العنوان الفرعي',
+                ),
               ),
             ),
-          ),
-        );
+          );
 
-        final titleRespText = tester.widget<ResponsiveText>(
-          find.byWidgetPredicate(
-            (w) => w is ResponsiveText && w.text == 'العنوان الرئيسي',
-          ),
-        );
-        final subtitleRespText = tester.widget<ResponsiveText>(
-          find.byWidgetPredicate(
-            (w) => w is ResponsiveText && w.text == 'العنوان الفرعي',
-          ),
-        );
+          final titleRespText = tester.widget<ResponsiveText>(
+            find.byWidgetPredicate(
+              (w) => w is ResponsiveText && w.text == 'العنوان الرئيسي',
+            ),
+          );
+          final subtitleRespText = tester.widget<ResponsiveText>(
+            find.byWidgetPredicate(
+              (w) => w is ResponsiveText && w.text == 'العنوان الفرعي',
+            ),
+          );
 
-        final titleSize = titleRespText.style?.fontSize ?? 0;
-        final subtitleSize = subtitleRespText.style?.fontSize ?? 0;
+          final titleSize = titleRespText.style?.fontSize ?? 0;
+          final subtitleSize = subtitleRespText.style?.fontSize ?? 0;
 
-        expect(titleSize, AppTextStyles.titleSmallSize);
-        expect(subtitleSize, AppTextStyles.bodySmallSize);
-        expect(titleSize, greaterThan(subtitleSize));
-        expect(AppTextStyles.titleSmallSize, 14);
-        expect(AppTextStyles.bodySmallSize, 12);
-      });
+          expect(titleSize, AppTextStyles.titleSmallSize);
+          expect(subtitleSize, AppTextStyles.bodySmallSize);
+          expect(titleSize, greaterThan(subtitleSize));
+          expect(AppTextStyles.titleSmallSize, 14);
+          expect(AppTextStyles.bodySmallSize, 12);
+        },
+      );
 
       testWidgets('AppListCard title fontWeight should be >= subtitle', (
         tester,
@@ -291,10 +281,7 @@ void main() {
         await tester.pumpWidget(
           const MaterialApp(
             home: Scaffold(
-              body: AppListCard(
-                title: 'عنوان',
-                subtitle: 'وصف',
-              ),
+              body: AppListCard(title: 'عنوان', subtitle: 'وصف'),
             ),
           ),
         );
@@ -305,9 +292,7 @@ void main() {
           ),
         );
         final subResp = tester.widget<ResponsiveText>(
-          find.byWidgetPredicate(
-            (w) => w is ResponsiveText && w.text == 'وصف',
-          ),
+          find.byWidgetPredicate((w) => w is ResponsiveText && w.text == 'وصف'),
         );
 
         final titleWeight =
@@ -316,8 +301,9 @@ void main() {
         expect(titleWeight, greaterThanOrEqualTo(subWeight));
       });
 
-      testWidgets('AppStatCard value has larger font than label',
-          (tester) async {
+      testWidgets('AppStatCard value has larger font than label', (
+        tester,
+      ) async {
         await tester.pumpWidget(
           const MaterialApp(
             home: Scaffold(
@@ -371,10 +357,7 @@ void main() {
 
         final badgeContainer = tester.widget<Container>(
           find
-              .ancestor(
-                of: find.text('ناجح'),
-                matching: find.byType(Container),
-              )
+              .ancestor(of: find.text('ناجح'), matching: find.byType(Container))
               .first,
         );
         final boxDeco = badgeContainer.decoration! as BoxDecoration;
@@ -399,10 +382,7 @@ void main() {
 
         final badgeContainer = tester.widget<Container>(
           find
-              .ancestor(
-                of: find.text('خطأ'),
-                matching: find.byType(Container),
-              )
+              .ancestor(of: find.text('خطأ'), matching: find.byType(Container))
               .first,
         );
         final boxDeco = badgeContainer.decoration! as BoxDecoration;
@@ -437,16 +417,14 @@ void main() {
         expect(boxDeco.color, AppColors.warning);
       });
 
-      testWidgets('Badge info (default) should use AppColors.info background',
-          (tester) async {
+      testWidgets('Badge info (default) should use AppColors.info background', (
+        tester,
+      ) async {
         await tester.pumpWidget(
           MaterialApp(
             theme: AppTheme.lightTheme,
             home: const Scaffold(
-              body: AppCard(
-                badgeText: 'معلومة',
-                child: Text('محتوى'),
-              ),
+              body: AppCard(badgeText: 'معلومة', child: Text('محتوى')),
             ),
           ),
         );
@@ -480,10 +458,7 @@ void main() {
 
         final badgeContainer = tester.widget<Container>(
           find
-              .ancestor(
-                of: find.text('مخصص'),
-                matching: find.byType(Container),
-              )
+              .ancestor(of: find.text('مخصص'), matching: find.byType(Container))
               .first,
         );
         final boxDeco = badgeContainer.decoration! as BoxDecoration;
@@ -497,10 +472,7 @@ void main() {
         await tester.pumpWidget(
           const MaterialApp(
             home: Scaffold(
-              body: AppCard(
-                statusColor: statusColor,
-                child: Text('محتوى'),
-              ),
+              body: AppCard(statusColor: statusColor, child: Text('محتوى')),
             ),
           ),
         );
@@ -532,8 +504,9 @@ void main() {
     // Property 9: حجم الأيقونات الأساسية (Requirements 3.1, 8.3)
     // ═══════════════════════════════════════════════════════════════════════
     group('Property 9 - Core Icon Sizes (24px)', () {
-      testWidgets('AppAppBar back button icon should be 24px (IconSizes.md)',
-          (tester) async {
+      testWidgets('AppAppBar back button icon should be 24px (IconSizes.md)', (
+        tester,
+      ) async {
         SharedPreferences.setMockInitialValues({});
         final container = ProviderContainer(
           overrides: [
@@ -621,8 +594,9 @@ void main() {
         expect(appBarWidget.iconTheme?.size, IconSizes.md);
       });
 
-      testWidgets('AppSimpleAppBar action icons should be 24px',
-          (tester) async {
+      testWidgets('AppSimpleAppBar action icons should be 24px', (
+        tester,
+      ) async {
         await tester.pumpWidget(
           MaterialApp(
             theme: AppTheme.lightTheme,
@@ -631,8 +605,10 @@ void main() {
                 title: 'تسجيل الدخول',
                 actions: [
                   IconButton(
-                    icon:
-                        const Icon(Icons.settings_outlined, size: IconSizes.md),
+                    icon: const Icon(
+                      Icons.settings_outlined,
+                      size: IconSizes.md,
+                    ),
                     onPressed: () {},
                   ),
                 ],
@@ -754,49 +730,49 @@ void main() {
         expect(backButton.tooltip, isNotEmpty);
       });
 
-      testWidgets('AppSimpleAppBar action buttons with tooltip work correctly',
-          (
-        tester,
-      ) async {
-        await tester.pumpWidget(
-          MaterialApp(
-            theme: AppTheme.lightTheme,
-            localizationsDelegates: const [
-              AppLocalizations.delegate,
-              GlobalMaterialLocalizations.delegate,
-              GlobalWidgetsLocalizations.delegate,
-              GlobalCupertinoLocalizations.delegate,
-            ],
-            supportedLocales: AppLocalizations.supportedLocales,
-            locale: const Locale('ar'),
-            home: Scaffold(
-              appBar: AppSimpleAppBar(
-                title: 'صفحة',
-                actions: [
-                  IconButton(
-                    icon: const Icon(Icons.settings_outlined),
-                    tooltip: 'الإعدادات',
-                    onPressed: () {},
-                  ),
-                ],
+      testWidgets(
+        'AppSimpleAppBar action buttons with tooltip work correctly',
+        (tester) async {
+          await tester.pumpWidget(
+            MaterialApp(
+              theme: AppTheme.lightTheme,
+              localizationsDelegates: const [
+                AppLocalizations.delegate,
+                GlobalMaterialLocalizations.delegate,
+                GlobalWidgetsLocalizations.delegate,
+                GlobalCupertinoLocalizations.delegate,
+              ],
+              supportedLocales: AppLocalizations.supportedLocales,
+              locale: const Locale('ar'),
+              home: Scaffold(
+                appBar: AppSimpleAppBar(
+                  title: 'صفحة',
+                  actions: [
+                    IconButton(
+                      icon: const Icon(Icons.settings_outlined),
+                      tooltip: 'الإعدادات',
+                      onPressed: () {},
+                    ),
+                  ],
+                ),
+                body: const SizedBox.shrink(),
               ),
-              body: const SizedBox.shrink(),
             ),
-          ),
-        );
+          );
 
-        final actionButton = tester.widget<IconButton>(
-          find
-              .descendant(
-                of: find.byType(AppSimpleAppBar),
-                matching: find.byType(IconButton),
-              )
-              .first,
-        );
-        expect(actionButton.tooltip, isNotNull);
-        expect(actionButton.tooltip, isNotEmpty);
-        expect(actionButton.tooltip, 'الإعدادات');
-      });
+          final actionButton = tester.widget<IconButton>(
+            find
+                .descendant(
+                  of: find.byType(AppSimpleAppBar),
+                  matching: find.byType(IconButton),
+                )
+                .first,
+          );
+          expect(actionButton.tooltip, isNotNull);
+          expect(actionButton.tooltip, isNotEmpty);
+          expect(actionButton.tooltip, 'الإعدادات');
+        },
+      );
 
       testWidgets('AppAppBar custom actions with Tooltip render as expected', (
         tester,
@@ -860,67 +836,64 @@ void main() {
     // ═══════════════════════════════════════════════════════════════════════
     group('Property 24 - Navigation Indicator Update Speed', () {
       testWidgets(
-          'indicatorUpdateDuration should equal Durations.short = 200ms', (
-        tester,
-      ) async {
-        expect(Durations.short, const Duration(milliseconds: 200));
-      });
+        'indicatorUpdateDuration should equal Durations.short = 200ms',
+        (tester) async {
+          expect(Durations.short, const Duration(milliseconds: 200));
+        },
+      );
 
       testWidgets(
-          'AnimatedContainer on MainShell uses Durations.short (~200ms)', (
-        tester,
-      ) async {
-        SharedPreferences.setMockInitialValues({});
-        final container = ProviderContainer(
-          overrides: [
-            appIconsProvider.overrideWithValue(const MaterialAppIcons()),
-          ],
-        );
-        addTearDown(container.dispose);
+        'AnimatedContainer on MainShell uses Durations.short (~200ms)',
+        (tester) async {
+          SharedPreferences.setMockInitialValues({});
+          final container = ProviderContainer(
+            overrides: [
+              appIconsProvider.overrideWithValue(const MaterialAppIcons()),
+            ],
+          );
+          addTearDown(container.dispose);
 
-        const placeholder = <Widget>[
-          SizedBox.expand(key: ValueKey('s1')),
-          SizedBox.expand(key: ValueKey('s2')),
-          SizedBox.expand(key: ValueKey('s3')),
-          SizedBox.expand(key: ValueKey('s4')),
-          SizedBox.expand(key: ValueKey('s5')),
-          SizedBox.expand(key: ValueKey('s6')),
-          SizedBox.expand(key: ValueKey('s7')),
-        ];
+          const placeholder = <Widget>[
+            SizedBox.expand(key: ValueKey('s1')),
+            SizedBox.expand(key: ValueKey('s2')),
+            SizedBox.expand(key: ValueKey('s3')),
+            SizedBox.expand(key: ValueKey('s4')),
+            SizedBox.expand(key: ValueKey('s5')),
+            SizedBox.expand(key: ValueKey('s6')),
+            SizedBox.expand(key: ValueKey('s7')),
+          ];
 
-        await tester.pumpWidget(
-          UncontrolledProviderScope(
-            container: container,
-            child: MaterialApp(
-              theme: AppTheme.lightTheme,
-              localizationsDelegates: const [
-                AppLocalizations.delegate,
-                GlobalMaterialLocalizations.delegate,
-                GlobalWidgetsLocalizations.delegate,
-                GlobalCupertinoLocalizations.delegate,
-              ],
-              supportedLocales: AppLocalizations.supportedLocales,
-              locale: const Locale('ar'),
-              home: const MainShell(screens: placeholder),
+          await tester.pumpWidget(
+            UncontrolledProviderScope(
+              container: container,
+              child: MaterialApp(
+                theme: AppTheme.lightTheme,
+                localizationsDelegates: const [
+                  AppLocalizations.delegate,
+                  GlobalMaterialLocalizations.delegate,
+                  GlobalWidgetsLocalizations.delegate,
+                  GlobalCupertinoLocalizations.delegate,
+                ],
+                supportedLocales: AppLocalizations.supportedLocales,
+                locale: const Locale('ar'),
+                home: const MainShell(screens: placeholder),
+              ),
             ),
-          ),
-        );
-        await tester.pumpAndSettle();
+          );
+          await tester.pumpAndSettle();
 
-        final selectedAnimatedContainer = tester.widget<AnimatedContainer>(
-          find
-              .ancestor(
-                of: find.byIcon(Icons.home_outlined),
-                matching: find.byType(AnimatedContainer),
-              )
-              .first,
-        );
-        expect(
-          selectedAnimatedContainer.duration,
-          Durations.short,
-        );
-        expect(selectedAnimatedContainer.duration.inMilliseconds, 200);
-      });
+          final selectedAnimatedContainer = tester.widget<AnimatedContainer>(
+            find
+                .ancestor(
+                  of: find.byIcon(Icons.home_outlined),
+                  matching: find.byType(AnimatedContainer),
+                )
+                .first,
+          );
+          expect(selectedAnimatedContainer.duration, Durations.short);
+          expect(selectedAnimatedContainer.duration.inMilliseconds, 200);
+        },
+      );
 
       testWidgets('Nav text style animation uses 200ms (Durations.short)', (
         tester,
@@ -1126,33 +1099,28 @@ void main() {
     // ═══════════════════════════════════════════════════════════════════════
     group('Property 16 - Visual State Changes on Interaction', () {
       testWidgets(
-          'AppButton contains ScaleTransition descendant for press effect', (
-        tester,
-      ) async {
-        await tester.pumpWidget(
-          MaterialApp(
-            theme: AppTheme.lightTheme,
-            home: Scaffold(
-              body: AppButton(
-                label: 'تجربة الضغط',
-                onPressed: () {},
+        'AppButton contains ScaleTransition descendant for press effect',
+        (tester) async {
+          await tester.pumpWidget(
+            MaterialApp(
+              theme: AppTheme.lightTheme,
+              home: Scaffold(
+                body: AppButton(label: 'تجربة الضغط', onPressed: () {}),
               ),
             ),
-          ),
-        );
+          );
 
-        final scaleFinder = find.descendant(
-          of: find.byType(AppButton),
-          matching: find.byType(ScaleTransition),
-        );
-        expect(scaleFinder, findsOneWidget);
+          final scaleFinder = find.descendant(
+            of: find.byType(AppButton),
+            matching: find.byType(ScaleTransition),
+          );
+          expect(scaleFinder, findsOneWidget);
 
-        final scaleTransition = tester.widget<ScaleTransition>(
-          scaleFinder,
-        );
-        expect(scaleTransition.scale, isNotNull);
-        expect(scaleTransition.child, isNotNull);
-      });
+          final scaleTransition = tester.widget<ScaleTransition>(scaleFinder);
+          expect(scaleTransition.scale, isNotNull);
+          expect(scaleTransition.child, isNotNull);
+        },
+      );
 
       testWidgets('AppButton has GestureDetector descendant for interaction', (
         tester,
@@ -1161,10 +1129,7 @@ void main() {
           MaterialApp(
             theme: AppTheme.lightTheme,
             home: Scaffold(
-              body: AppButton(
-                label: 'تفاعلي',
-                onPressed: () {},
-              ),
+              body: AppButton(label: 'تفاعلي', onPressed: () {}),
             ),
           ),
         );
@@ -1184,10 +1149,7 @@ void main() {
           MaterialApp(
             theme: AppTheme.lightTheme,
             home: const Scaffold(
-              body: AppButton(
-                label: 'زر معطل',
-                onPressed: null,
-              ),
+              body: AppButton(label: 'زر معطل', onPressed: null),
             ),
           ),
         );
@@ -1202,86 +1164,72 @@ void main() {
     // Property 18: حالة الزر المعطل تمنع النقر وتظهر بوضوح
     // ═══════════════════════════════════════════════════════════════════════
     group('Property 18 - Disabled Button State', () {
-      testWidgets('AppButton with onPressed=null does NOT call callback on tap',
-          (
-        tester,
-      ) async {
-        const pressed = false;
-        await tester.pumpWidget(
-          MaterialApp(
-            theme: AppTheme.lightTheme,
-            home: const Scaffold(
-              body: AppButton(
-                label: 'زر معطل',
-                onPressed: null,
+      testWidgets(
+        'AppButton with onPressed=null does NOT call callback on tap',
+        (tester) async {
+          const pressed = false;
+          await tester.pumpWidget(
+            MaterialApp(
+              theme: AppTheme.lightTheme,
+              home: const Scaffold(
+                body: AppButton(label: 'زر معطل', onPressed: null),
               ),
             ),
-          ),
-        );
+          );
 
-        final buttonFinder = find.byType(AppButton);
-        expect(buttonFinder, findsOneWidget);
+          final buttonFinder = find.byType(AppButton);
+          expect(buttonFinder, findsOneWidget);
 
-        await tester.tap(buttonFinder);
-        await tester.pumpAndSettle();
-        expect(pressed, isFalse);
-      });
+          await tester.tap(buttonFinder);
+          await tester.pumpAndSettle();
+          expect(pressed, isFalse);
+        },
+      );
 
-      testWidgets('AppButton disabled: decoration color uses disabled opacity',
-          (
-        tester,
-      ) async {
-        final enabledKey = UniqueKey();
-        final disabledKey = UniqueKey();
-        await tester.pumpWidget(
-          MaterialApp(
-            theme: AppTheme.lightTheme,
-            home: Scaffold(
-              body: Column(
-                children: [
-                  AppButton(
-                    key: enabledKey,
-                    label: 'مفعل',
-                    onPressed: () {},
-                  ),
-                  AppButton(
-                    key: disabledKey,
-                    label: 'معطل',
-                    onPressed: null,
-                  ),
-                ],
+      testWidgets(
+        'AppButton disabled: decoration color uses disabled opacity',
+        (tester) async {
+          final enabledKey = UniqueKey();
+          final disabledKey = UniqueKey();
+          await tester.pumpWidget(
+            MaterialApp(
+              theme: AppTheme.lightTheme,
+              home: Scaffold(
+                body: Column(
+                  children: [
+                    AppButton(key: enabledKey, label: 'مفعل', onPressed: () {}),
+                    AppButton(key: disabledKey, label: 'معطل', onPressed: null),
+                  ],
+                ),
               ),
             ),
-          ),
-        );
+          );
 
-        final enabledContainer = tester.widget<AnimatedContainer>(
-          find
-              .descendant(
-                of: find.byKey(enabledKey),
-                matching: find.byType(AnimatedContainer),
-              )
-              .first,
-        );
-        final disabledContainer = tester.widget<AnimatedContainer>(
-          find
-              .descendant(
-                of: find.byKey(disabledKey),
-                matching: find.byType(AnimatedContainer),
-              )
-              .first,
-        );
+          final enabledContainer = tester.widget<AnimatedContainer>(
+            find
+                .descendant(
+                  of: find.byKey(enabledKey),
+                  matching: find.byType(AnimatedContainer),
+                )
+                .first,
+          );
+          final disabledContainer = tester.widget<AnimatedContainer>(
+            find
+                .descendant(
+                  of: find.byKey(disabledKey),
+                  matching: find.byType(AnimatedContainer),
+                )
+                .first,
+          );
 
-        final enabledDeco = enabledContainer.decoration as BoxDecoration?;
-        final disabledDeco = disabledContainer.decoration as BoxDecoration?;
+          final enabledDeco = enabledContainer.decoration as BoxDecoration?;
+          final disabledDeco = disabledContainer.decoration as BoxDecoration?;
 
-        expect(disabledDeco?.color, isNotNull);
-        expect(enabledDeco?.color, isNot(equals(disabledDeco?.color)));
-        expect(
-          (disabledDeco?.color?.a ?? 255) / 255.0,
-          lessThan(1.0),
-        );
-      });
+          expect(disabledDeco?.color, isNotNull);
+          expect(enabledDeco?.color, isNot(equals(disabledDeco?.color)));
+          expect((disabledDeco?.color?.a ?? 255) / 255.0, lessThan(1.0));
+        },
+      );
 
       testWidgets('AppButton enabled onPressed callback fires correctly', (
         tester,
@@ -1291,10 +1239,7 @@ void main() {
           MaterialApp(
             theme: AppTheme.lightTheme,
             home: Scaffold(
-              body: AppButton(
-                label: 'مفعل',
-                onPressed: () => pressed = true,
-              ),
+              body: AppButton(label: 'مفعل', onPressed: () => pressed = true),
             ),
           ),
         );
@@ -1305,28 +1250,28 @@ void main() {
       });
 
       testWidgets(
-          'AppButton with isLoading=true prevents tap and shows progress', (
-        tester,
-      ) async {
-        var pressed = false;
-        await tester.pumpWidget(
-          MaterialApp(
-            theme: AppTheme.lightTheme,
-            home: Scaffold(
-              body: AppButton(
-                label: 'جاري التحميل',
-                isLoading: true,
-                onPressed: () => pressed = true,
+        'AppButton with isLoading=true prevents tap and shows progress',
+        (tester) async {
+          var pressed = false;
+          await tester.pumpWidget(
+            MaterialApp(
+              theme: AppTheme.lightTheme,
+              home: Scaffold(
+                body: AppButton(
+                  label: 'جاري التحميل',
+                  isLoading: true,
+                  onPressed: () => pressed = true,
+                ),
               ),
             ),
-          ),
-        );
+          );
 
-        expect(find.byType(CircularProgressIndicator), findsOneWidget);
-        await tester.tap(find.byType(AppButton));
-        await tester.pump();
-        expect(pressed, isFalse);
-      });
+          expect(find.byType(CircularProgressIndicator), findsOneWidget);
+          await tester.tap(find.byType(AppButton));
+          await tester.pump();
+          expect(pressed, isFalse);
+        },
+      );
     });
 
     // ═══════════════════════════════════════════════════════════════════════
@@ -1364,10 +1309,7 @@ void main() {
           MaterialApp(
             theme: AppTheme.lightTheme,
             home: const Scaffold(
-              body: AppButton(
-                label: 'زر عادي',
-                onPressed: null,
-              ),
+              body: AppButton(label: 'زر عادي', onPressed: null),
             ),
           ),
         );
@@ -1381,10 +1323,7 @@ void main() {
               .first,
         );
         expect(animatedContainer.duration, Durations.short);
-        expect(
-          animatedContainer.duration.inMilliseconds,
-          200,
-        );
+        expect(animatedContainer.duration.inMilliseconds, 200);
       });
     });
 
@@ -1398,12 +1337,7 @@ void main() {
         await tester.pumpWidget(
           MaterialApp(
             theme: AppTheme.lightTheme,
-            home: const Scaffold(
-              body: AppButton(
-                label: 'زر',
-                onPressed: null,
-              ),
-            ),
+            home: const Scaffold(body: AppButton(label: 'زر', onPressed: null)),
           ),
         );
 
@@ -1556,11 +1490,7 @@ void main() {
           MaterialApp(
             theme: AppTheme.lightTheme,
             home: const Scaffold(
-              body: AppTextField(
-                key: key,
-                label: 'حقل معطل',
-                isEnabled: false,
-              ),
+              body: AppTextField(key: key, label: 'حقل معطل', isEnabled: false),
             ),
           ),
         );
@@ -1586,11 +1516,7 @@ void main() {
         tester,
       ) async {
         await tester.pumpWidget(
-          const MaterialApp(
-            home: Scaffold(
-              body: AppLoadingIndicator(),
-            ),
-          ),
+          const MaterialApp(home: Scaffold(body: AppLoadingIndicator())),
         );
 
         final sizedBox = tester.widget<SizedBox>(
@@ -1619,9 +1545,7 @@ void main() {
       ) async {
         await tester.pumpWidget(
           const MaterialApp(
-            home: Scaffold(
-              body: AppLoadingIndicator(size: 48, strokeWidth: 4),
-            ),
+            home: Scaffold(body: AppLoadingIndicator(size: 48, strokeWidth: 4)),
           ),
         );
 
@@ -1651,9 +1575,7 @@ void main() {
         const customColor = Colors.purple;
         await tester.pumpWidget(
           const MaterialApp(
-            home: Scaffold(
-              body: AppLoadingIndicator(color: customColor),
-            ),
+            home: Scaffold(body: AppLoadingIndicator(color: customColor)),
           ),
         );
 
@@ -1671,11 +1593,7 @@ void main() {
       testWidgets('AppLoadingScreen shows centered 40px indicator', (
         tester,
       ) async {
-        await tester.pumpWidget(
-          const MaterialApp(
-            home: AppLoadingScreen(),
-          ),
-        );
+        await tester.pumpWidget(const MaterialApp(home: AppLoadingScreen()));
 
         expect(find.byType(Scaffold), findsOneWidget);
         expect(find.byType(AppLoadingIndicator), findsOneWidget);
@@ -1698,83 +1616,86 @@ void main() {
     // ═══════════════════════════════════════════════════════════════════════
     group('Properties 26-28 - Empty State Display', () {
       testWidgets(
-          'Property 26: AppEmptyState shows title with titleMedium style', (
-        tester,
-      ) async {
-        await tester.pumpWidget(
-          MaterialApp(
-            theme: AppTheme.lightTheme,
-            home: const Scaffold(
-              body: AppEmptyState(
-                title: 'لا توجد بيانات',
-                icon: Icons.inbox_outlined,
+        'Property 26: AppEmptyState shows title with titleMedium style',
+        (tester) async {
+          await tester.pumpWidget(
+            MaterialApp(
+              theme: AppTheme.lightTheme,
+              home: const Scaffold(
+                body: AppEmptyState(
+                  title: 'لا توجد بيانات',
+                  icon: Icons.inbox_outlined,
+                ),
               ),
             ),
-          ),
-        );
+          );
 
-        final titleFinder = find.text('لا توجد بيانات');
-        expect(titleFinder, findsOneWidget);
+          final titleFinder = find.text('لا توجد بيانات');
+          expect(titleFinder, findsOneWidget);
 
-        final titleText = tester.widget<Text>(titleFinder);
-        expect(titleText.textAlign, TextAlign.center);
-        expect(titleText.style?.fontWeight, FontWeights.bold);
-      });
+          final titleText = tester.widget<Text>(titleFinder);
+          expect(titleText.textAlign, TextAlign.center);
+          expect(titleText.style?.fontWeight, FontWeights.bold);
+        },
+      );
 
       testWidgets(
-          'Property 27: AppEmptyState with description shows secondary text', (
-        tester,
-      ) async {
-        await tester.pumpWidget(
-          MaterialApp(
-            theme: AppTheme.lightTheme,
-            home: const Scaffold(
-              body: AppEmptyState(
-                title: 'لا توجد فواتير',
-                description: 'يمكنك إنشاء أول فاتورة بالنقر على الزر أدناه',
-                icon: Icons.receipt_long_outlined,
+        'Property 27: AppEmptyState with description shows secondary text',
+        (tester) async {
+          await tester.pumpWidget(
+            MaterialApp(
+              theme: AppTheme.lightTheme,
+              home: const Scaffold(
+                body: AppEmptyState(
+                  title: 'لا توجد فواتير',
+                  description: 'يمكنك إنشاء أول فاتورة بالنقر على الزر أدناه',
+                  icon: Icons.receipt_long_outlined,
+                ),
               ),
             ),
-          ),
-        );
+          );
 
-        final descFinder = find.text(
-          'يمكنك إنشاء أول فاتورة بالنقر على الزر أدناه',
-        );
-        expect(descFinder, findsOneWidget);
+          final descFinder = find.text(
+            'يمكنك إنشاء أول فاتورة بالنقر على الزر أدناه',
+          );
+          expect(descFinder, findsOneWidget);
 
-        final descText = tester.widget<Text>(descFinder);
-        expect(descText.textAlign, TextAlign.center);
-        expect(descText.style?.color, AppColors.textSecondary);
-      });
+          final descText = tester.widget<Text>(descFinder);
+          expect(descText.textAlign, TextAlign.center);
+          expect(descText.style?.color, AppColors.textSecondary);
+        },
+      );
 
-      testWidgets('Property 27: AppEmptyState action button triggers callback',
-          (
-        tester,
-      ) async {
-        var pressed = false;
-        await tester.pumpWidget(
-          MaterialApp(
-            theme: AppTheme.lightTheme,
-            home: Scaffold(
-              body: AppEmptyState(
-                title: 'لا توجد عملاء',
-                description: 'أضف أول عميل الآن',
-                icon: Icons.people_outline,
-                actionLabel: 'إضافة عميل',
-                onActionPressed: () => pressed = true,
+      testWidgets(
+        'Property 27: AppEmptyState action button triggers callback',
+        (tester) async {
+          var pressed = false;
+          await tester.pumpWidget(
+            MaterialApp(
+              theme: AppTheme.lightTheme,
+              home: Scaffold(
+                body: AppEmptyState(
+                  title: 'لا توجد عملاء',
+                  description: 'أضف أول عميل الآن',
+                  icon: Icons.people_outline,
+                  actionLabel: 'إضافة عميل',
+                  onActionPressed: () => pressed = true,
+                ),
               ),
             ),
-          ),
-        );
+          );
 
-        final buttonFinder = find.widgetWithText(ElevatedButton, 'إضافة عميل');
-        expect(buttonFinder, findsOneWidget);
+          final buttonFinder = find.widgetWithText(
+            ElevatedButton,
+            'إضافة عميل',
+          );
+          expect(buttonFinder, findsOneWidget);
 
-        await tester.tap(buttonFinder);
-        await tester.pump();
-        expect(pressed, isTrue);
-      });
+          await tester.tap(buttonFinder);
+          await tester.pump();
+          expect(pressed, isTrue);
+        },
+      );
 
       testWidgets('Property 28: AppEmptyState with icon renders Icon widget', (
         tester,
@@ -1828,10 +1749,7 @@ void main() {
         await tester.pumpWidget(
           const MaterialApp(
             home: Scaffold(
-              body: AppEmptyState(
-                title: 'فارغ',
-                icon: Icons.star_outline,
-              ),
+              body: AppEmptyState(title: 'فارغ', icon: Icons.star_outline),
             ),
           ),
         );
@@ -1852,26 +1770,27 @@ void main() {
         expect('Cairo', FontFamilies.arabic);
       });
 
-      testWidgets('AppTextStyles.displayLarge has valid fontFamily & fallbacks',
-          (tester) async {
-        final style = AppTextStyles.displayLarge;
-        expect(
-          style.fontFamily,
-          anyOf('Cairo', 'Roboto', 'Arial', 'sans-serif'),
-        );
-        if (style.fontFamilyFallback != null) {
-          expect(style.fontFamilyFallback, isNotEmpty);
-        }
-      });
+      testWidgets(
+        'AppTextStyles.displayLarge has valid fontFamily & fallbacks',
+        (tester) async {
+          final style = AppTextStyles.displayLarge;
+          expect(
+            style.fontFamily,
+            anyOf('Cairo', 'Roboto', 'Arial', 'sans-serif'),
+          );
+          if (style.fontFamilyFallback != null) {
+            expect(style.fontFamilyFallback, isNotEmpty);
+          }
+        },
+      );
 
-      testWidgets('ResponsiveText renders with non-null fontFamily',
-          (tester) async {
+      testWidgets('ResponsiveText renders with non-null fontFamily', (
+        tester,
+      ) async {
         await tester.pumpWidget(
           MaterialApp(
             theme: AppTheme.lightTheme,
-            home: const Scaffold(
-              body: ResponsiveText('تجربة النص'),
-            ),
+            home: const Scaffold(body: ResponsiveText('تجربة النص')),
           ),
         );
 
@@ -1911,21 +1830,22 @@ void main() {
     // ═══════════════════════════════════════════════════════════════════════
     group('Property 6 - Heading Sizes Hierarchy', () {
       test(
-          'Headings maintain descending size order: display > headline > title > body',
-          () {
-        expect(
-          AppTextStyles.displayLargeSize,
-          greaterThan(AppTextStyles.headlineLargeSize),
-        );
-        expect(
-          AppTextStyles.headlineLargeSize,
-          greaterThan(AppTextStyles.titleLargeSize),
-        );
-        expect(
-          AppTextStyles.titleLargeSize,
-          greaterThanOrEqualTo(AppTextStyles.bodyLargeSize),
-        );
-      });
+        'Headings maintain descending size order: display > headline > title > body',
+        () {
+          expect(
+            AppTextStyles.displayLargeSize,
+            greaterThan(AppTextStyles.headlineLargeSize),
+          );
+          expect(
+            AppTextStyles.headlineLargeSize,
+            greaterThan(AppTextStyles.titleLargeSize),
+          );
+          expect(
+            AppTextStyles.titleLargeSize,
+            greaterThanOrEqualTo(AppTextStyles.bodyLargeSize),
+          );
+        },
+      );
 
       test('Display hierarchy: 57 > 45 > 36', () {
         expect(AppTextStyles.displayLargeSize, 57);
@@ -1961,9 +1881,7 @@ void main() {
           ),
         );
 
-        final titleWidget = tester.widget<Text>(
-          find.text('عنوان البطاقة'),
-        );
+        final titleWidget = tester.widget<Text>(find.text('عنوان البطاقة'));
         expect(
           titleWidget.style?.fontSize,
           greaterThanOrEqualTo(AppTextStyles.titleSmallSize),
@@ -1998,8 +1916,9 @@ void main() {
         );
       });
 
-      testWidgets('Body TextStyles have valid fontSize >= 12px (WCAG)',
-          (tester) async {
+      testWidgets('Body TextStyles have valid fontSize >= 12px (WCAG)', (
+        tester,
+      ) async {
         final bodySizes = [
           AppTextStyles.bodyLargeSize,
           AppTextStyles.bodyMediumSize,
@@ -2074,8 +1993,8 @@ void main() {
         double conv(double v01) => v01 <= 0.03928
             ? v01 / 12.92
             : ((v01 + 0.055) / 1.055) *
-                ((v01 + 0.055) / 1.055) *
-                ((v01 + 0.055) / 1.055);
+                  ((v01 + 0.055) / 1.055) *
+                  ((v01 + 0.055) / 1.055);
 
         return 0.2126 * conv(color.r) +
             0.7152 * conv(color.g) +
@@ -2091,11 +2010,12 @@ void main() {
       }
 
       test(
-          'AppColors.textPrimary vs surface: contrast >= 4.5:1 (Normal text WCAG)',
-          () {
-        final cr = contrastRatio(AppColors.textPrimary, AppColors.surface);
-        expect(cr, greaterThanOrEqualTo(4.5));
-      });
+        'AppColors.textPrimary vs surface: contrast >= 4.5:1 (Normal text WCAG)',
+        () {
+          final cr = contrastRatio(AppColors.textPrimary, AppColors.surface);
+          expect(cr, greaterThanOrEqualTo(4.5));
+        },
+      );
 
       test('AppColors.primary (bold/title) vs white: >= 3:1 (Large text)', () {
         final cr = contrastRatio(AppColors.primary, Colors.white);
@@ -2138,8 +2058,8 @@ void main() {
         double f(double v01) => v01 <= 0.03928
             ? v01 / 12.92
             : ((v01 + 0.055) / 1.055) *
-                ((v01 + 0.055) / 1.055) *
-                ((v01 + 0.055) / 1.055);
+                  ((v01 + 0.055) / 1.055) *
+                  ((v01 + 0.055) / 1.055);
 
         return 0.2126 * f(color.r) + 0.7152 * f(color.g) + 0.0722 * f(color.b);
       }
@@ -2176,10 +2096,7 @@ void main() {
           MaterialApp(
             theme: AppTheme.lightTheme,
             home: Scaffold(
-              body: AppEnhancedButton(
-                label: 'زر أساسي',
-                onPressed: () {},
-              ),
+              body: AppEnhancedButton(label: 'زر أساسي', onPressed: () {}),
             ),
           ),
         );
@@ -2188,13 +2105,15 @@ void main() {
         expect(text.style?.color, isNotNull);
       });
 
-      test('TextField placeholder/text vs background color: distinguishable',
-          () {
-        const fg = AppColors.textPrimary;
-        const bg = InputColors.background;
-        final contrast = cr0(fg, bg);
-        expect(contrast, greaterThanOrEqualTo(4.0));
-      });
+      test(
+        'TextField placeholder/text vs background color: distinguishable',
+        () {
+          const fg = AppColors.textPrimary;
+          const bg = InputColors.background;
+          final contrast = cr0(fg, bg);
+          expect(contrast, greaterThanOrEqualTo(4.0));
+        },
+      );
     });
 
     // ═══════════════════════════════════════════════════════════════════════
@@ -2222,9 +2141,7 @@ void main() {
         );
 
         final text = tester.widget<Text>(
-          find.text(
-            'هذا نص طويل جداً لاختبار عدم وجود قص أفقي في الزر المحسن',
-          ),
+          find.text('هذا نص طويل جداً لاختبار عدم وجود قص أفقي في الزر المحسن'),
         );
         expect(text, isNotNull);
         expect(text.maxLines, 2);
@@ -2288,10 +2205,7 @@ void main() {
                 )
                 .first,
           );
-          expect(
-            container.constraints?.minHeight,
-            greaterThanOrEqualTo(54),
-          );
+          expect(container.constraints?.minHeight, greaterThanOrEqualTo(54));
         },
       );
 
@@ -2311,9 +2225,7 @@ void main() {
         );
 
         final text = tester.widget<Text>(
-          find.text(
-            'Multi-line Text Button Label For Wrap Test',
-          ),
+          find.text('Multi-line Text Button Label For Wrap Test'),
         );
         expect(text, isNotNull);
       });
@@ -2323,15 +2235,11 @@ void main() {
     // Property 31: التكيف مع textScaleFactor (Requirement 11.2)
     // ═══════════════════════════════════════════════════════════════════════
     group('Property 31 - Text Scale Adaptation', () {
-      testWidgets('Button renders correctly at textScale 1.5', (
-        tester,
-      ) async {
+      testWidgets('Button renders correctly at textScale 1.5', (tester) async {
         await tester.pumpWidget(
           MaterialApp(
             home: MediaQuery(
-              data: const MediaQueryData(
-                textScaler: TextScaler.linear(1.5),
-              ),
+              data: const MediaQueryData(textScaler: TextScaler.linear(1.5)),
               child: Scaffold(
                 body: AppEnhancedButton(
                   label: 'Large Text Scale',
@@ -2345,20 +2253,13 @@ void main() {
         expect(find.text('Large Text Scale'), findsOneWidget);
       });
 
-      testWidgets('Button renders correctly at textScale 2.0', (
-        tester,
-      ) async {
+      testWidgets('Button renders correctly at textScale 2.0', (tester) async {
         await tester.pumpWidget(
           MaterialApp(
             home: MediaQuery(
-              data: const MediaQueryData(
-                textScaler: TextScaler.linear(2),
-              ),
+              data: const MediaQueryData(textScaler: TextScaler.linear(2)),
               child: Scaffold(
-                body: AppEnhancedButton(
-                  label: 'Max Scale',
-                  onPressed: () {},
-                ),
+                body: AppEnhancedButton(label: 'Max Scale', onPressed: () {}),
               ),
             ),
           ),
@@ -2409,9 +2310,7 @@ void main() {
         );
 
         final text = tester.widget<Text>(
-          find.text(
-            'Multi-Line Wrapping Button Text Content',
-          ),
+          find.text('Multi-Line Wrapping Button Text Content'),
         );
         expect(text.maxLines, 3);
       });
@@ -2432,21 +2331,24 @@ void main() {
       });
 
       testWidgets(
-          'AppEnhancedButton textStyle uses titleMedium with line height', (
-        tester,
-      ) async {
-        await tester.pumpWidget(
-          MaterialApp(
-            theme: AppTheme.lightTheme,
-            home: Scaffold(
-              body: AppEnhancedButton(label: 'Cairo Metrics', onPressed: () {}),
+        'AppEnhancedButton textStyle uses titleMedium with line height',
+        (tester) async {
+          await tester.pumpWidget(
+            MaterialApp(
+              theme: AppTheme.lightTheme,
+              home: Scaffold(
+                body: AppEnhancedButton(
+                  label: 'Cairo Metrics',
+                  onPressed: () {},
+                ),
+              ),
             ),
-          ),
-        );
+          );
 
-        final text = tester.widget<Text>(find.text('Cairo Metrics'));
-        expect(text.style?.fontSize, AppTextStyles.titleMedium.fontSize);
-      });
+          final text = tester.widget<Text>(find.text('Cairo Metrics'));
+          expect(text.style?.fontSize, AppTextStyles.titleMedium.fontSize);
+        },
+      );
     });
 
     // ═══════════════════════════════════════════════════════════════════════
@@ -2514,10 +2416,7 @@ void main() {
         await tester.pumpWidget(
           MaterialApp(
             home: Scaffold(
-              body: AppEnhancedButton(
-                label: 'زر عربي',
-                onPressed: () {},
-              ),
+              body: AppEnhancedButton(label: 'زر عربي', onPressed: () {}),
             ),
           ),
         );
@@ -2532,10 +2431,7 @@ void main() {
         await tester.pumpWidget(
           MaterialApp(
             home: Scaffold(
-              body: AppEnhancedButton(
-                label: 'محاذاة وسط',
-                onPressed: () {},
-              ),
+              body: AppEnhancedButton(label: 'محاذاة وسط', onPressed: () {}),
             ),
           ),
         );
@@ -2584,31 +2480,30 @@ void main() {
     // Property 37: padding رأسي كافٍ (Requirement 11.8)
     // ═══════════════════════════════════════════════════════════════════════
     group('Property 37 - Sufficient Vertical Padding', () {
-      testWidgets(
-        'AppEnhancedButton text content includes vertical spacing',
-        (tester) async {
-          await tester.pumpWidget(
-            MaterialApp(
-              home: Scaffold(
-                body: AppEnhancedButton(
-                  label: 'Vertically Padded',
-                  onPressed: () {},
-                ),
+      testWidgets('AppEnhancedButton text content includes vertical spacing', (
+        tester,
+      ) async {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: AppEnhancedButton(
+                label: 'Vertically Padded',
+                onPressed: () {},
               ),
             ),
-          );
+          ),
+        );
 
-          final paddingFinder = find.descendant(
-            of: find.byType(AppEnhancedButton),
-            matching: find.byWidgetPredicate(
-              (w) =>
-                  w is Padding &&
-                  (w.padding as EdgeInsets).vertical >= Spacing.xs * 2,
-            ),
-          );
-          expect(paddingFinder, findsWidgets);
-        },
-      );
+        final paddingFinder = find.descendant(
+          of: find.byType(AppEnhancedButton),
+          matching: find.byWidgetPredicate(
+            (w) =>
+                w is Padding &&
+                (w.padding as EdgeInsets).vertical >= Spacing.xs * 2,
+          ),
+        );
+        expect(paddingFinder, findsWidgets);
+      });
 
       test('AppEnhancedButton default height = 54 (comfortable for Cairo)', () {
         const btn = AppEnhancedButton(label: 'H', onPressed: null);
@@ -2643,33 +2538,30 @@ void main() {
         expect(deco.gradient, isNotNull);
       });
 
-      testWidgets('Button minHeight and radii tokens do not depend on platform',
-          (
-        tester,
-      ) async {
-        await tester.pumpWidget(
-          MaterialApp(
-            home: Scaffold(
-              body: AppEnhancedButton(
-                label: 'Consistent',
-                onPressed: () {},
+      testWidgets(
+        'Button minHeight and radii tokens do not depend on platform',
+        (tester) async {
+          await tester.pumpWidget(
+            MaterialApp(
+              home: Scaffold(
+                body: AppEnhancedButton(label: 'Consistent', onPressed: () {}),
               ),
             ),
-          ),
-        );
+          );
 
-        final container = tester.widget<Container>(
-          find
-              .descendant(
-                of: find.byType(AppEnhancedButton),
-                matching: find.byType(Container),
-              )
-              .first,
-        );
-        final deco = container.decoration! as BoxDecoration;
-        expect(deco.borderRadius, Radii.borderRadiusMd);
-        expect(container.constraints?.minHeight, 54);
-      });
+          final container = tester.widget<Container>(
+            find
+                .descendant(
+                  of: find.byType(AppEnhancedButton),
+                  matching: find.byType(Container),
+                )
+                .first,
+          );
+          final deco = container.decoration! as BoxDecoration;
+          expect(deco.borderRadius, Radii.borderRadiusMd);
+          expect(container.constraints?.minHeight, 54);
+        },
+      );
     });
 
     // ═══════════════════════════════════════════════════════════════════════
@@ -2735,42 +2627,47 @@ void main() {
         expect(AppStateColors.focusBorderWidth, 2);
       });
 
-      test('Focus border (Light Mode: primary) vs surface: contrast >= 3:1',
-          () {
-        const focus = AppStateColors.focusBorderLight;
-        final rL = focus.computeLuminance();
-        const surface = AppColors.surface;
-        final rS = surface.computeLuminance();
-        final l1 = rL > rS ? rL : rS;
-        final l2 = rL < rS ? rL : rS;
-        final ratio = (l1 + 0.05) / (l2 + 0.05);
-        expect(ratio, greaterThanOrEqualTo(3.0));
-      });
+      test(
+        'Focus border (Light Mode: primary) vs surface: contrast >= 3:1',
+        () {
+          const focus = AppStateColors.focusBorderLight;
+          final rL = focus.computeLuminance();
+          const surface = AppColors.surface;
+          final rS = surface.computeLuminance();
+          final l1 = rL > rS ? rL : rS;
+          final l2 = rL < rS ? rL : rS;
+          final ratio = (l1 + 0.05) / (l2 + 0.05);
+          expect(ratio, greaterThanOrEqualTo(3.0));
+        },
+      );
 
       test(
-          'Focus border (Dark Mode: blueCorporate) vs dark surface: contrast >= 3:1',
-          () {
-        const focus = AppStateColors.focusBorderDark;
-        const surfaceDark = Color(0xFF111827);
-        final rL = focus.computeLuminance();
-        final rS = surfaceDark.computeLuminance();
-        final l1 = rL > rS ? rL : rS;
-        final l2 = rL < rS ? rL : rS;
-        final ratio = (l1 + 0.05) / (l2 + 0.05);
-        expect(ratio, greaterThanOrEqualTo(3.0));
-      });
+        'Focus border (Dark Mode: blueSky) vs actual dark surface: contrast >= 3:1',
+        () {
+          const focus = AppStateColors.focusBorderDark;
+          final surfaceDark = AppTheme.darkTheme.colorScheme.surface;
+          final rL = focus.computeLuminance();
+          final rS = surfaceDark.computeLuminance();
+          final l1 = rL > rS ? rL : rS;
+          final l2 = rL < rS ? rL : rS;
+          final ratio = (l1 + 0.05) / (l2 + 0.05);
+          expect(ratio, greaterThanOrEqualTo(3.0));
+        },
+      );
 
-      test('BorderContrastDesign focus borders match AppStateColors tokens',
-          () {
-        expect(
-          BorderContrastDesign.borderFocusedLight,
-          AppStateColors.focusBorderLight,
-        );
-        expect(
-          BorderContrastDesign.borderFocusedDark,
-          AppStateColors.focusBorderDark,
-        );
-      });
+      test(
+        'BorderContrastDesign focus borders match AppStateColors tokens',
+        () {
+          expect(
+            BorderContrastDesign.borderFocusedLight,
+            AppStateColors.focusBorderLight,
+          );
+          expect(
+            BorderContrastDesign.borderFocusedDark,
+            AppStateColors.focusBorderDark,
+          );
+        },
+      );
 
       testWidgets(
         'AppTextField focus border uses primary color with 2px width',
@@ -2808,11 +2705,13 @@ void main() {
         expect(Durations.short.inMilliseconds, 200);
       });
 
-      test('Durations.medium >= short <= 300ms <= 500 for longer animations',
-          () {
-        expect(Durations.medium.inMilliseconds, greaterThanOrEqualTo(250));
-        expect(Durations.medium.inMilliseconds, lessThanOrEqualTo(500));
-      });
+      test(
+        'Durations.medium >= short <= 300ms <= 500 for longer animations',
+        () {
+          expect(Durations.medium.inMilliseconds, greaterThanOrEqualTo(250));
+          expect(Durations.medium.inMilliseconds, lessThanOrEqualTo(500));
+        },
+      );
 
       test('Animation Curves exist: easeIn, easeOut, easeInOut', () {
         expect(Curves.easeIn, isNotNull);

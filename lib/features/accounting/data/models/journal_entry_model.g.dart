@@ -161,8 +161,8 @@ const JournalEntryModelSchema = CollectionSchema(
     r'authoritativeEntryId': IndexSchema(
       id: -7679038961251347318,
       name: r'authoritativeEntryId',
-      unique: true,
-      replace: true,
+      unique: false,
+      replace: false,
       properties: [
         IndexPropertySchema(
           name: r'authoritativeEntryId',
@@ -603,69 +603,6 @@ extension JournalEntryModelByIndex on IsarCollection<JournalEntryModel> {
   List<Id> putAllByIdSync(List<JournalEntryModel> objects,
       {bool saveLinks = true}) {
     return putAllByIndexSync(r'id', objects, saveLinks: saveLinks);
-  }
-
-  Future<JournalEntryModel?> getByAuthoritativeEntryId(
-      String? authoritativeEntryId) {
-    return getByIndex(r'authoritativeEntryId', [authoritativeEntryId]);
-  }
-
-  JournalEntryModel? getByAuthoritativeEntryIdSync(
-      String? authoritativeEntryId) {
-    return getByIndexSync(r'authoritativeEntryId', [authoritativeEntryId]);
-  }
-
-  Future<bool> deleteByAuthoritativeEntryId(String? authoritativeEntryId) {
-    return deleteByIndex(r'authoritativeEntryId', [authoritativeEntryId]);
-  }
-
-  bool deleteByAuthoritativeEntryIdSync(String? authoritativeEntryId) {
-    return deleteByIndexSync(r'authoritativeEntryId', [authoritativeEntryId]);
-  }
-
-  Future<List<JournalEntryModel?>> getAllByAuthoritativeEntryId(
-      List<String?> authoritativeEntryIdValues) {
-    final values = authoritativeEntryIdValues.map((e) => [e]).toList();
-    return getAllByIndex(r'authoritativeEntryId', values);
-  }
-
-  List<JournalEntryModel?> getAllByAuthoritativeEntryIdSync(
-      List<String?> authoritativeEntryIdValues) {
-    final values = authoritativeEntryIdValues.map((e) => [e]).toList();
-    return getAllByIndexSync(r'authoritativeEntryId', values);
-  }
-
-  Future<int> deleteAllByAuthoritativeEntryId(
-      List<String?> authoritativeEntryIdValues) {
-    final values = authoritativeEntryIdValues.map((e) => [e]).toList();
-    return deleteAllByIndex(r'authoritativeEntryId', values);
-  }
-
-  int deleteAllByAuthoritativeEntryIdSync(
-      List<String?> authoritativeEntryIdValues) {
-    final values = authoritativeEntryIdValues.map((e) => [e]).toList();
-    return deleteAllByIndexSync(r'authoritativeEntryId', values);
-  }
-
-  Future<Id> putByAuthoritativeEntryId(JournalEntryModel object) {
-    return putByIndex(r'authoritativeEntryId', object);
-  }
-
-  Id putByAuthoritativeEntryIdSync(JournalEntryModel object,
-      {bool saveLinks = true}) {
-    return putByIndexSync(r'authoritativeEntryId', object,
-        saveLinks: saveLinks);
-  }
-
-  Future<List<Id>> putAllByAuthoritativeEntryId(
-      List<JournalEntryModel> objects) {
-    return putAllByIndex(r'authoritativeEntryId', objects);
-  }
-
-  List<Id> putAllByAuthoritativeEntryIdSync(List<JournalEntryModel> objects,
-      {bool saveLinks = true}) {
-    return putAllByIndexSync(r'authoritativeEntryId', objects,
-        saveLinks: saveLinks);
   }
 
   Future<JournalEntryModel?> getByReferenceNumber(String referenceNumber) {

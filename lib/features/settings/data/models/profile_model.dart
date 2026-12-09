@@ -55,7 +55,7 @@ class ProfileModel {
   /// هل تم الحذف؟
   late bool isDeleted;
 
-  /// التحويل إلى Entity
+  /// ينشئ كيان الملف الشخصي وينقل إليه المعرّف والبريد والاسم والصورة ورقم الهاتف ومعرّف المستخدم وبيانات المزامنة والحذف.
   Profile toEntity() => Profile(
     id: id,
     email: email,

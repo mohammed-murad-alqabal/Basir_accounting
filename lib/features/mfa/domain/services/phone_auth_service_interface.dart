@@ -3,7 +3,7 @@ abstract class PhoneAuthServiceInterface {
   /// Send OTP to phone number
   Future<void> sendOtp(String phoneNumber);
 
-  /// Verify OTP code
+  /// Verifies an SMS one-time password for the supplied phone number through the phone authentication service.
   Future<bool> verifyOtp(String phone, String otp);
 
   /// Check if phone is verified

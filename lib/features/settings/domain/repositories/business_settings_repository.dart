@@ -5,6 +5,6 @@ abstract class BusinessSettingsRepository {
   /// الحصول على الإعدادات
   Future<BusinessSettings?> getSettings();
 
-  /// حفظ الإعدادات
+  /// يستقبل إعدادات العمل ويحفظها من خلال واجهة المستودع، إلى جانب إمكانية طلب الإعدادات الحالية.
   Future<void> saveSettings(BusinessSettings settings);
 }

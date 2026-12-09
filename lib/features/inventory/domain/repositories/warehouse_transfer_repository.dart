@@ -14,6 +14,6 @@ abstract class WarehouseTransferRepository {
   /// تحديث بيانات عملية تحويل
   Future<void> updateTransfer(WarehouseTransfer transfer);
 
-  /// حذف عملية تحويل
+  /// يتيح حذف عملية التحويل المحددة بمعرّفها عبر واجهة المستودع، ضمن إدارة سجلات التحويل.
   Future<void> deleteTransfer(String id);
 }

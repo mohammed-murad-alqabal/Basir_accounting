@@ -6,7 +6,7 @@ import 'package:flex_color_picker/flex_color_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// نافذة اختيار الألوان
+/// تتيح النافذة اختيار اللون الأساسي من منتقي الألوان وعجلته، وترسل كل لون مختار إلى مزود تخصيص الألوان فوراً، مع إتاحة استعادة الإعداد الافتراضي.
 class ColorPickerDialog extends ConsumerWidget {
   /// المنشئ الثابت
   const ColorPickerDialog({super.key});

@@ -41,7 +41,8 @@ Future<void> updateAccountCategory({
   metadata: metadata,
 );
 
-/// DTO for Account
+/// Represents an account record with its identifiers, Arabic and English names, kind, optional
+/// parent, IFRS tag and classification, reporting category, and currency.
 class AccountDto {
   final String id;
   final String code;

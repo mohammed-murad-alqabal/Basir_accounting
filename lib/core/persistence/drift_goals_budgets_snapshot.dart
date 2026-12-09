@@ -5,7 +5,8 @@ import 'package:basir_accounting_system/core/persistence/drift_goals_budgets_par
 import 'package:basir_drift_storage/basir_drift_storage.dart';
 import 'package:decimal/decimal.dart';
 
-/// لقطة معقمة لا ترتبط بقاعدة Isar التشغيلية.
+/// تمثل لقطة منظفة لسجلات الأهداف والميزانيات، وتقرأ بياناتها
+/// دون الاتصال بقاعدة البيانات التشغيلية.
 class DriftGoalsBudgetsSnapshot {
   const DriftGoalsBudgetsSnapshot({
     required this.schemaVersion,

@@ -14,7 +14,7 @@ abstract class AccountingRepository {
   /// Persists a new account entity into the system.
   Future<void> addAccount(Account account);
 
-  /// Updates an existing account's metadata or status.
+  /// Updates account data through the repository contract, including metadata or status values supplied in the account.
   Future<void> updateAccount(Account account);
 
   /// Retrieves the chronological history of all journal entries.

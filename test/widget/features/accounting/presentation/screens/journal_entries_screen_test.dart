@@ -128,20 +128,25 @@ class _SharingServiceFake extends SharingService {
 }
 
 Widget _testApp({required List<Override> overrides}) => ProviderScope(
-      overrides: [
-        appIconsProvider.overrideWithValue(const MaterialAppIcons()),
-        ...overrides,
-      ],
-      child: const MaterialApp(
-        locale: Locale('ar'),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: JournalEntriesScreen(),
-      ),
-    );
+  overrides: [
+    appIconsProvider.overrideWithValue(const MaterialAppIcons()),
+    ...overrides,
+  ],
+  child: const MaterialApp(
+    locale: Locale('ar'),
+    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    supportedLocales: AppLocalizations.supportedLocales,
+    home: JournalEntriesScreen(),
+  ),
+);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  late AppLocalizations l10n;
+
+  setUpAll(() async {
+    l10n = await AppLocalizations.delegate.load(const Locale('ar'));
+  });
 
   testWidgets('يعرض حالة الفراغ عند غياب قيود اليومية', (tester) async {
     await tester.pumpWidget(
@@ -196,8 +201,9 @@ void main() {
     await tester.pumpWidget(
       _testApp(
         overrides: [
-          filteredJournalEntriesProvider()
-              .overrideWith((ref) async => [draft, posted]),
+          filteredJournalEntriesProvider().overrideWith(
+            (ref) async => [draft, posted],
+          ),
         ],
       ),
     );
@@ -240,7 +246,7 @@ void main() {
 
     await tester.tap(find.byType(PopupMenuButton<String>));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('ترحيل الآن'));
+    await tester.tap(find.text(l10n.actionPostNow));
     await tester.pumpAndSettle();
 
     expect(_AccountingServiceFake.postedEntry, isNotNull);
@@ -249,12 +255,10 @@ void main() {
       _AccountingServiceFake.postedEntry!.status,
       JournalEntryStatus.posted,
     );
-    expect(find.text('تم ترحيل القيد بنجاح'), findsOneWidget);
+    expect(find.text(l10n.msgJournalEntryPosted), findsOneWidget);
   });
 
-  testWidgets('يصدر جدول القيود PDF عبر خدمة التصدير المعزولة', (
-    tester,
-  ) async {
+  testWidgets('يصدر جدول القيود PDF عبر خدمة التصدير المعزولة', (tester) async {
     final posted = _entry(
       id: 'posted-export',
       reference: 'JE-2026-PDF',
@@ -273,8 +277,9 @@ void main() {
             (ref) async => [posted],
           ),
           accountingServiceProvider.overrideWith(_AccountingServiceFake.new),
-          reportExportServiceProvider
-              .overrideWith(_ReportExportServiceFake.new),
+          reportExportServiceProvider.overrideWith(
+            _ReportExportServiceFake.new,
+          ),
         ],
       ),
     );
@@ -282,15 +287,15 @@ void main() {
 
     await tester.tap(find.byIcon(Icons.share));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('تصدير PDF'));
+    await tester.tap(find.text(l10n.labelExportPdf));
     await tester.pumpAndSettle();
 
     expect(_ReportExportServiceFake.pdfFilename, 'journal_entries.pdf');
-    expect(_ReportExportServiceFake.pdfTitle, 'القيود اليومية');
+    expect(_ReportExportServiceFake.pdfTitle, l10n.labelJournalEntries);
     expect(_ReportExportServiceFake.headers, hasLength(5));
     expect(_ReportExportServiceFake.rows, hasLength(1));
     expect(_ReportExportServiceFake.rows!.single[1], 'JE-2026-PDF');
-    expect(_ReportExportServiceFake.rows!.single[3], 'مرحل');
+    expect(_ReportExportServiceFake.rows!.single[3], l10n.statusPosted);
   });
 
   testWidgets('يحوّل جدول القيود إلى CSV ثم يمرره لخدمة المشاركة المعزولة', (
@@ -311,8 +316,9 @@ void main() {
         overrides: [
           filteredJournalEntriesProvider().overrideWith((ref) async => [draft]),
           accountingServiceProvider.overrideWith(_AccountingServiceFake.new),
-          reportExportServiceProvider
-              .overrideWith(_ReportExportServiceFake.new),
+          reportExportServiceProvider.overrideWith(
+            _ReportExportServiceFake.new,
+          ),
           sharingServiceProvider.overrideWithValue(sharingService),
         ],
       ),
@@ -321,7 +327,7 @@ void main() {
 
     await tester.tap(find.byIcon(Icons.share));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('تصدير CSV (Excel)'));
+    await tester.tap(find.text(l10n.labelExportCsv));
     await tester.pumpAndSettle();
 
     expect(sharingService.sharedFileName, 'journal_entries.csv');
@@ -330,6 +336,6 @@ void main() {
       'date,reference,description,status,total',
     );
     expect(_ReportExportServiceFake.rows!.single[1], 'JE-2026-CSV');
-    expect(_ReportExportServiceFake.rows!.single[3], 'مسودة');
+    expect(_ReportExportServiceFake.rows!.single[3], l10n.statusDraft);
   });
 }

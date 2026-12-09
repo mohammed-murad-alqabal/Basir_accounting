@@ -1,3 +1,4 @@
+import 'package:basir_accounting_system/core/theme/app_state_colors.dart';
 import 'package:basir_accounting_system/core/theme/tokens/index.dart';
 import 'package:flutter/material.dart';
 
@@ -10,10 +11,10 @@ abstract final class BorderContrastDesign {
   static const Color borderNormalDark = AppPalette.darkBorder;
 
   /// Focused border color (light mode)
-  static const Color borderFocusedLight = AppColors.primary;
+  static const Color borderFocusedLight = AppStateColors.focusBorderLight;
 
   /// Focused border color (dark mode)
-  static const Color borderFocusedDark = AppPalette.blueCorporate;
+  static const Color borderFocusedDark = AppStateColors.focusBorderDark;
 
   /// Error border color (light mode)
   static const Color borderErrorLight = AppColors.error;

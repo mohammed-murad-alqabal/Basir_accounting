@@ -280,7 +280,8 @@ final hasInvoicesProvider = Provider<AsyncValue<bool>>(
   ),
 );
 
-/// نموذج إحصائيات الفواتير
+/// يجمع هذا النموذج أعداد الفواتير الكلية والمدفوعة والمتأخرة،
+/// إضافةً إلى إجمالي قيمتها المالية المحفوظ بصيغة Decimal.
 class InvoiceStatistics {
   /// إنشاء نموذج إحصائيات
   InvoiceStatistics({

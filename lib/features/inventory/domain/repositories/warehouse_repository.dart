@@ -2,18 +2,18 @@ import 'package:basir_accounting_system/features/inventory/domain/entities/wareh
 
 /// واجهة مستودع المستودعات
 abstract class WarehouseRepository {
-  /// جلب جميع المستودعات
+  /// يجلب قائمة بجميع كيانات المستودعات عبر واجهة المستودع، لتكون متاحة لعمليات طبقة التطبيق.
   Future<List<Warehouse>> getAllWarehouses();
 
   /// جلب مستودع محدد بالمعرف
   Future<Warehouse?> getWarehouseById(String id);
 
-  /// إضافة مستودع جديد
+  /// يتيح إضافة مستودع عبر واجهة المستودع، بتمرير بياناته إلى العملية ضمن كيان المستودع.
   Future<void> addWarehouse(Warehouse warehouse);
 
-  /// تحديث بيانات مستودع
+  /// يتيح تحديث بيانات مستودع عبر واجهة المستودع، بتمرير كيان المستودع المطلوب تحديثه إلى العملية.
   Future<void> updateWarehouse(Warehouse warehouse);
 
-  /// حذف مستودع
+  /// يتيح حذف المستودع المحدد بمعرّفه عبر واجهة المستودع، ضمن عمليات إدارة بيانات المستودعات.
   Future<void> deleteWarehouse(String id);
 }

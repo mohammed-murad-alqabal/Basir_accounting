@@ -36,7 +36,7 @@ class PhoneAuthService implements PhoneAuthServiceInterface {
     }
   }
 
-  /// Verify OTP code
+  /// Verifies an SMS OTP for the normalized phone number and records the phone as verified when Supabase returns a session.
   @override
   Future<bool> verifyOtp(String phoneNumber, String otpCode) async {
     try {
@@ -125,7 +125,7 @@ class PhoneAuthService implements PhoneAuthServiceInterface {
   Future<bool> isPhoneVerified() async =>
       await secureStorage.read(key: StorageKeys.phoneVerified) == 'true';
 
-  /// Sign out
+  /// Signs out from Supabase, clears saved phone verification data, and emits a null phone authentication state.
   Future<void> signOut() async {
     await supabaseClient.auth.signOut();
     await secureStorage.delete(key: StorageKeys.phoneNumber);

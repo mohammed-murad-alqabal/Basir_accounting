@@ -17,13 +17,13 @@ part 'expense_service.g.dart';
 ExpenseService expenseService(ExpenseServiceRef ref) =>
     ExpenseService(ExpenseRepositoryImpl());
 
-/// Service logic class for Expense operations.
+/// Coordinates expense operations by delegating persistence and filtering to the injected repository.
 class ExpenseService {
   /// Creates the [ExpenseService].
   ExpenseService(this._repository);
   final ExpenseRepository _repository;
 
-  /// Get all expenses with optional filtering
+  /// Returns expenses from the repository using any supplied date, category, and status filters.
   Future<List<Expense>> getExpenses({
     DateTime? startDate,
     DateTime? endDate,
@@ -39,7 +39,7 @@ class ExpenseService {
   /// Get expense by ID
   Future<Expense?> getExpenseById(String id) => _repository.getExpenseById(id);
 
-  /// Create a new expense
+  /// Builds an expense from the supplied fields and sends it to the repository for creation.
   Future<Expense> createExpense({
     required String description,
     required Decimal amount,
@@ -73,7 +73,7 @@ class ExpenseService {
     return _repository.createExpense(expense);
   }
 
-  /// Update an existing expense
+  /// Updates an unposted expense through the repository and refuses changes when it is already posted.
   Future<Expense> updateExpense(Expense expense) {
     if (expense.isPosted) {
       throw Exception('Cannot update posted expense');
@@ -81,10 +81,10 @@ class ExpenseService {
     return _repository.updateExpense(expense);
   }
 
-  /// Delete an expense
+  /// Requests deletion of the expense identified by its ID and returns the repository's deletion result.
   Future<bool> deleteExpense(String id) => _repository.deleteExpense(id);
 
-  /// Approve an expense
+  /// Looks up an expense by ID, marks its status as approved, then saves it through the repository.
   Future<Expense> approveExpense(String id) async {
     final expense = await _repository.getExpenseById(id);
     if (expense == null) {
@@ -94,7 +94,7 @@ class ExpenseService {
     return _repository.updateExpense(expense.copyWith(status: 'approved'));
   }
 
-  /// Reject an expense
+  /// Looks up an expense by ID, marks it rejected, appends an optional reason to its notes, and saves it.
   Future<Expense> rejectExpense(String id, {String? reason}) async {
     final expense = await _repository.getExpenseById(id);
     if (expense == null) {
@@ -111,14 +111,14 @@ class ExpenseService {
     );
   }
 
-  /// Post expense to General Ledger
+  /// Delegates posting of the identified expense to the repository and returns the resulting expense.
   Future<Expense> postToLedger(String expenseId) =>
       _repository.postToLedger(expenseId);
 
-  /// Get all expense categories
+  /// Retrieves the expense categories exposed by the repository for use in expense classification.
   Future<List<ExpenseCategory>> getCategories() => _repository.getCategories();
 
-  /// Get expense summary for dashboard
+  /// Requests an expense summary from the repository for the required start and end dates.
   Future<ExpenseSummary> getExpenseSummary({
     required DateTime startDate,
     required DateTime endDate,
@@ -133,7 +133,7 @@ class ExpenseService {
     endDate: endDate,
   );
 
-  /// Get current month expenses
+  /// Loads expenses dated from the start through the final second of the current calendar month.
   Future<List<Expense>> getCurrentMonthExpenses() {
     final now = DateTime.now();
     final startOfMonth = DateTime(now.year, now.month);
@@ -142,7 +142,7 @@ class ExpenseService {
     return getExpenses(startDate: startOfMonth, endDate: endOfMonth);
   }
 
-  /// Get current year expenses
+  /// Loads expenses dated from the start through the final second of the current calendar year.
   Future<List<Expense>> getCurrentYearExpenses() {
     final now = DateTime.now();
     final startOfYear = DateTime(now.year);

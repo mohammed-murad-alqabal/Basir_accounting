@@ -586,7 +586,8 @@ ${releaseInfo.requiresDocumentationUpdate ? '- [ ] Documentation updated' : ''}
   }
 }
 
-/// Information about different release types
+/// Describes a release category through its version increment,
+/// testing and documentation flags, and example changes.
 class ReleaseTypeInfo {
   /// Creates a new [ReleaseTypeInfo] instance
   const ReleaseTypeInfo({
@@ -613,7 +614,8 @@ class ReleaseTypeInfo {
   final List<String> exampleChanges;
 }
 
-/// Types of version increments
+/// Selects which semantic version component to increment:
+/// major, minor, or patch.
 enum VersionIncrement {
   /// Major version increment (X.0.0)
   major,
@@ -625,7 +627,8 @@ enum VersionIncrement {
   patch,
 }
 
-/// Result of version validation
+/// Stores a version validation status and message, with optional
+/// major, minor, patch, and prerelease values.
 class VersionValidationResult {
   /// Creates a new [VersionValidationResult] instance
   const VersionValidationResult({
@@ -656,7 +659,8 @@ class VersionValidationResult {
   final String? prerelease;
 }
 
-/// Result of release operations
+/// Reports release operation success and its message, with optional
+/// branch, version, and release type details.
 class ReleaseResult {
   /// Creates a new [ReleaseResult] instance
   const ReleaseResult({
@@ -701,7 +705,8 @@ class ReleaseResult {
   final String? releaseType;
 }
 
-/// Result of Git operations
+/// Records whether a Git operation succeeded and the message
+/// returned to describe its outcome.
 class GitOperationResult {
   /// Creates a new [GitOperationResult] instance
   const GitOperationResult({required this.success, required this.message});

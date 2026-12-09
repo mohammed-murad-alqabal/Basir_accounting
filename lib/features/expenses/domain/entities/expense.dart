@@ -74,7 +74,7 @@ class Expense with _$Expense {
   bool get isApproved => status == 'approved' || status == 'posted';
 }
 
-/// Expense category for classification
+/// Represents a category used to classify expenses, with localized names and optional display and ledger-account details.
 @freezed
 class ExpenseCategory with _$ExpenseCategory {
   /// Creates an [ExpenseCategory].

@@ -287,6 +287,8 @@ class _MobileNavItem extends StatelessWidget {
       button: true,
       selected: isSelected,
       label: label,
+      onTap: onTap,
+      excludeSemantics: true,
       child: Material(
         type: MaterialType.transparency,
         child: InkWell(

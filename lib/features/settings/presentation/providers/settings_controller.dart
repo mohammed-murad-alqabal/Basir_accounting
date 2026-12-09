@@ -6,7 +6,7 @@ import 'package:basir_accounting_system/core/providers/supabase_auth_provider.da
 import 'package:basir_accounting_system/features/settings/domain/entities/profile.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// حالة شاشة الإعدادات
+/// يجمع القيم التي تصف شاشة الإعدادات، بما فيها مؤشر التحميل ورسالة الخطأ وحالة تفعيل الإشعارات.
 class SettingsState {
   /// إنشاء حالة الإعدادات
   SettingsState({
@@ -50,7 +50,7 @@ class SettingsController extends StateNotifier<SettingsState> {
     state = state.copyWith(notificationsEnabled: enabled != 'false');
   }
 
-  /// تحديث حالة الإشعارات
+  /// يحفظ حالة الإشعارات المحددة في التخزين الآمن ثم يحدّث الحالة المعروضة في متحكم الإعدادات.
   Future<void> toggleNotifications({required bool enabled}) async {
     final secureStorage = _ref.read(secureStorageProvider);
     await secureStorage.write(
@@ -60,7 +60,7 @@ class SettingsController extends StateNotifier<SettingsState> {
     state = state.copyWith(notificationsEnabled: enabled);
   }
 
-  /// تحديث بيانات الشركة
+  /// يرسل اسم الشركة والرقم الضريبي ومعدل الضريبة والعملة والبلد ونمط الفاتورة إلى خدمة الإعدادات، ويبطل مزود بيانات الشركة بعد ذلك.
   Future<bool> updateCompanySettings({
     required String name,
     required String taxNumber,
@@ -89,7 +89,7 @@ class SettingsController extends StateNotifier<SettingsState> {
     }
   }
 
-  /// تحديث بيانات الحساب
+  /// يحدّث اسم المستخدم غير الفارغ عند تقديمه، ويغيّر كلمة المرور عند توفير القديمة والجديدة، شرط أن تكون الجديدة غير فارغة.
   Future<bool> updateAccount({
     String? username,
     String? oldPassword,
@@ -118,7 +118,7 @@ class SettingsController extends StateNotifier<SettingsState> {
     }
   }
 
-  /// تحديث الملف الشخصي
+  /// يسترجع الملف الحالي أو ينشئ ملفاً أساسياً، ثم يحفظ قيم الاسم والصورة والهاتف مع تعيين حالة المزامنة إلى انتظار الدفع.
   Future<bool> updateProfile({
     String? displayName,
     String? avatarUrl,
@@ -151,7 +151,7 @@ class SettingsController extends StateNotifier<SettingsState> {
     }
   }
 
-  /// تسجيل الخروج
+  /// ينفذ تسجيل الخروج عبر المزود المرتبط، وينتظر اكتمال العملية التي يعيدها قبل متابعة التنفيذ.
   Future<void> logout() async {
     await _ref.read(logoutProvider.future);
   }

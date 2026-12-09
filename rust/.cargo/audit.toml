@@ -1,0 +1,4 @@
+# Temporary maintenance-status exception; rationale and review deadline are in
+# docs/standards/migration/DEPENDENCY_SECURITY_MONITORING.md.
+[advisories]
+ignore = ["RUSTSEC-2026-0543"]

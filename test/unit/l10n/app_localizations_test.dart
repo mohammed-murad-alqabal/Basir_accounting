@@ -14,10 +14,10 @@ void main() {
         AppLocalizations.delegate.isSupported(const Locale('fr')),
         isFalse,
       );
-      expect(
-        AppLocalizations.supportedLocales,
-        const [Locale('ar'), Locale('en')],
-      );
+      expect(AppLocalizations.supportedLocales, const [
+        Locale('ar'),
+        Locale('en'),
+      ]);
     });
 
     test('يعرض العقد المحاسبي الأساسي بالعربية', () async {
@@ -29,13 +29,21 @@ void main() {
       expect(ar.labelAccountCode, 'رقم الحساب');
       expect(ar.labelAccountName, 'اسم الحساب');
       expect(ar.labelTotalAmount, 'الإجمالي');
-      expect(ar.msgBalanceBalancedTB, contains('متزن'));
-      expect(ar.msgBalanceUnbalancedTB, contains('غير متزن'));
+      expect(ar.msgBalanceBalancedTB, contains('متوازن'));
+      expect(ar.msgBalanceUnbalancedTB, contains('غير متوازن'));
+      expect(ar.labelBalanced, 'متوازن');
+      expect(ar.labelUnbalanced, 'غير متوازن');
+      expect(
+        ar.errUnbalancedEntry,
+        'القيد غير متوازن! يجب أن يتساوى مجموع المدين والدائن.',
+      );
+      expect(ar.labelJournalEntries, 'القيود اليومية');
       expect(ar.sectionBasicReports, 'التقارير الأساسية');
       expect(ar.labelGeneralLedger, 'دفتر الأستاذ');
       expect(ar.labelTaxTotal, 'إجمالي الضريبة');
       expect(ar.labelVatRate, 'نسبة الضريبة');
-      expect(ar.zatcaComplianceText, contains('هيئة الزكاة'));
+      expect(ar.zatcaComplianceText, contains('الفوترة الإلكترونية'));
+      expect(ar.zatcaComplianceText, contains('الهيئة'));
       expect(ar.journalEntryFormTitleAdd, 'إضافة قيد يدوي');
       expect(ar.invoiceFormTitleAdd, 'إضافة فاتورة جديدة');
       expect(ar.dialogTaxTitle, 'نسبة الضريبة');

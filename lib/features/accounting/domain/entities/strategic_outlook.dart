@@ -4,7 +4,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'strategic_outlook.freezed.dart';
 part 'strategic_outlook.g.dart';
 
-/// Root entity for the Strategic Outlook forecast.
+/// Holds the generation time, profit-and-loss and cash-flow forecasts, related insights, and the model confidence score.
 @freezed
 class StrategicOutlook with _$StrategicOutlook {
   /// Creates a [StrategicOutlook].
@@ -59,7 +59,7 @@ class PredictiveMetric with _$PredictiveMetric {
       _$PredictiveMetricFromJson(json);
 }
 
-/// AI-generated strategic observation.
+/// Groups a forecast-related observation with its title, recommendation, impact, and priority.
 @freezed
 class StrategicInsight with _$StrategicInsight {
   /// Creates a [StrategicInsight].
@@ -85,7 +85,7 @@ class StrategicInsight with _$StrategicInsight {
       _$StrategicInsightFromJson(json);
 }
 
-/// Impact level of a strategic insight.
+/// Classifies an insight's effect on business health as positive, negative, or neutral.
 enum InsightImpact {
   /// Positive impact on business health.
   positive,

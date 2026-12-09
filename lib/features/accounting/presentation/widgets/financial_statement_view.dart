@@ -2,7 +2,7 @@ import 'package:basir_accounting_system/features/accounting/domain/entities/fina
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
-/// A reusable widget to display a [FinancialReport].
+/// Displays a financial report's title, reporting dates, and lines with indentation and emphasized titles or totals.
 class FinancialStatementView extends StatelessWidget {
   /// Creates a report view for the given [report].
   const FinancialStatementView({required this.report, super.key});

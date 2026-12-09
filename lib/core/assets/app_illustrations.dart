@@ -1,7 +1,8 @@
 import 'package:basir_accounting_system/core/theme/tokens/index.dart';
 import 'package:flutter/material.dart';
 
-/// رسم توضيحي للحالة الفارغة بنظام Professional 2.0
+/// تعرض رسماً للحالة الفارغة مع نص يتغير بين العملاء والفواتير
+/// وحجم يمكن ضبطه عند إنشاء العنصر.
 class EmptyStateIllustration extends StatelessWidget {
   /// إنشاء رسم توضيحي للحالة الفارغة
   const EmptyStateIllustration({
@@ -57,7 +58,8 @@ class EmptyStateIllustration extends StatelessWidget {
   );
 }
 
-/// رسم توضيحي للأونبوردينج بنظام Professional 2.0
+/// تعرض رسماً توضيحياً لشريحة الأونبوردينج باستخدام فهرسها
+/// وحجم العرض المحددين عند إنشاء العنصر.
 class OnboardingIllustration extends StatelessWidget {
   /// إنشاء رسم توضيحي للأونبوردينج
   const OnboardingIllustration({
@@ -86,7 +88,8 @@ class OnboardingIllustration extends StatelessWidget {
   );
 }
 
-/// رسم توضيحي لحالة الخطأ بنظام Professional 2.0
+/// تعرض رسماً مخصصاً لحالة الخطأ باستخدام حجم محدد
+/// ولون الخطأ المعتمد من التطبيق.
 class ErrorIllustration extends StatelessWidget {
   /// إنشاء رسم توضيحي لحالة الخطأ
   const ErrorIllustration({super.key, this.size = 150});
@@ -107,7 +110,8 @@ class ErrorIllustration extends StatelessWidget {
   );
 }
 
-/// رسم توضيحي لحالة النجاح بنظام Professional 2.0
+/// تعرض رسماً مخصصاً لحالة النجاح باستخدام حجم محدد
+/// ولون النجاح المعتمد من التطبيق.
 class SuccessIllustration extends StatelessWidget {
   /// إنشاء رسم توضيحي لحالة النجاح
   const SuccessIllustration({super.key, this.size = 150});

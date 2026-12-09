@@ -3,7 +3,7 @@ import 'package:basir_accounting_system/features/accounting/domain/entities/fina
 import 'package:basir_accounting_system/features/accounting/domain/repositories/financial_voucher_repository.dart';
 import 'package:isar/isar.dart';
 
-/// تطبيق مستودع السندات المالية باستخدام Isar.
+/// ينفذ مستودع السندات المالية عبر Isar، مع تقييد الاستعلامات والكتابة والحذف بمعرف المستخدم.
 class FinancialVoucherRepositoryImpl implements FinancialVoucherRepository {
   /// إنشاء تطبيق مستودع السندات المالية.
   FinancialVoucherRepositoryImpl({required this.isar, required this.userId});

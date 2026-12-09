@@ -22,7 +22,7 @@ class SupabaseAuthService {
   /// هل المستخدم مسجل دخوله؟
   bool get isLoggedIn => currentUser != null;
 
-  /// إنشاء حساب جديد
+  /// ينشئ حساباً عبر Supabase Auth باستخدام البريد وكلمة المرور، ويضمّن اسم العرض ضمن بيانات التسجيل ثم يعيد استجابة المصادقة.
   Future<AuthResponse> createAccount({
     required String email,
     required String password,
@@ -33,24 +33,24 @@ class SupabaseAuthService {
     data: {'display_name': displayName},
   );
 
-  /// تسجيل الدخول
+  /// يرسل البريد الإلكتروني وكلمة المرور إلى Supabase Auth للتحقق منهما وبدء جلسة مصادقة، ثم يعيد استجابة المصادقة.
   Future<AuthResponse> login({
     required String email,
     required String password,
   }) async =>
       supabaseClient.auth.signInWithPassword(email: email, password: password);
 
-  /// تسجيل الخروج
+  /// يطلب من Supabase Auth إنهاء جلسة المستخدم الحالية عبر signOut، وينتظر اكتمال طلب تسجيل الخروج.
   Future<void> logout() async {
     await supabaseClient.auth.signOut();
   }
 
-  /// إعادة تعيين كلمة المرور
+  /// يطلب من Supabase Auth إرسال إجراء إعادة تعيين كلمة المرور إلى البريد المحدد، وينتظر اكتمال الطلب.
   Future<void> resetPassword(String email) async {
     await supabaseClient.auth.resetPasswordForEmail(email);
   }
 
-  /// تحديث بيانات المستخدم
+  /// يرسل سمات تحديث كلمة المرور والبيانات الاختيارية إلى Supabase Auth، ثم يعيد استجابة تحديث المستخدم الناتجة عن الطلب.
   Future<UserResponse> updateUser({
     String? password,
     Map<String, dynamic>? data,

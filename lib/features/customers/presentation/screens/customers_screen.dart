@@ -11,7 +11,8 @@ import 'package:basir_accounting_system/shared/widgets/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// شاشة إدارة العملاء (Customers Screen)
+/// تعرض واجهة إدارة العملاء قائمة النتائج المفلترة، وتتيح البحث
+/// وإضافة عميل وفتح تفاصيله مع متابعة البيانات عبر Riverpod.
 class CustomersScreen extends ConsumerStatefulWidget {
   /// إنشاء شاشة العملاء
   const CustomersScreen({super.key});

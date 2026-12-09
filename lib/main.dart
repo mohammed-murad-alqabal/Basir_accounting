@@ -82,7 +82,7 @@ void main() {
   );
 }
 
-/// تطبيق بصير الرئيسي
+/// تطبيق بصير الرئيسي الذي يهيئ الواجهة بإعدادات المظهر واللغة والتنقل ويعرض شاشة البداية.
 class BasirApp extends ConsumerWidget {
   /// إنشاء تطبيق بصير
   const BasirApp({super.key});

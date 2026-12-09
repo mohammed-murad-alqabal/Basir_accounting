@@ -534,7 +534,8 @@ class BackupService {
   }
 }
 
-/// Configuration for backup operations
+/// Stores backup scheduling, retention, selected branches, database and
+/// configuration inclusion, and compression options.
 class BackupConfig {
   /// Creates a new [BackupConfig] instance
   const BackupConfig({
@@ -593,7 +594,8 @@ class BackupConfig {
   };
 }
 
-/// Information about a backup
+/// Describes a backup with its name, creation time, item count, byte size,
+/// and local path.
 class BackupInfo {
   /// Creates a new [BackupInfo] instance
   const BackupInfo({
@@ -620,7 +622,8 @@ class BackupInfo {
   final String path;
 }
 
-/// Manifest for backup operations
+/// Describes a backup with its name, timestamp, configuration, and item list
+/// for conversion to and from JSON.
 class BackupManifest {
   /// Creates a new [BackupManifest] instance
   const BackupManifest({
@@ -661,7 +664,8 @@ class BackupManifest {
   };
 }
 
-/// Individual backup item
+/// Represents one backup entry with its name, type, source path, and
+/// recorded size.
 class BackupItem {
   /// Creates a new [BackupItem] instance
   const BackupItem({
@@ -700,7 +704,8 @@ class BackupItem {
   };
 }
 
-/// Result of backup operations
+/// Reports whether a backup operation succeeded and carries its message
+/// plus any optional backup details.
 class BackupResult {
   /// Creates a new [BackupResult] instance
   const BackupResult({
@@ -745,7 +750,8 @@ class BackupResult {
   final int? itemCount;
 }
 
-/// Result of Git backup operations
+/// Groups the items collected for a Git backup operation into one
+/// result object.
 class GitBackupResult {
   /// Creates a new [GitBackupResult] instance
   const GitBackupResult({required this.items});
@@ -754,7 +760,8 @@ class GitBackupResult {
   final List<BackupItem> items;
 }
 
-/// Result of database backup operations
+/// Groups the items collected for a database backup operation into one
+/// result object.
 class DatabaseBackupResult {
   /// Creates a new [DatabaseBackupResult] instance
   const DatabaseBackupResult({required this.items});
@@ -763,7 +770,8 @@ class DatabaseBackupResult {
   final List<BackupItem> items;
 }
 
-/// Result of configuration backup operations
+/// Groups the items collected for a configuration backup operation into
+/// one result object.
 class ConfigBackupResult {
   /// Creates a new [ConfigBackupResult] instance
   const ConfigBackupResult({required this.items});

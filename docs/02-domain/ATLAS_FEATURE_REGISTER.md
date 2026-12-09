@@ -103,9 +103,9 @@
 
 ## المراجع
 
-[1]: [فهرس Atlas النشط](../../.kiro/specs/active/basir_master_specification/08_FORENSIC_ATLAS_INDEX.md) — مدخل أسماء وصور ومطالبات legacy.
+[1]: [فهرس Atlas النشط](../specs/active/basir_master_specification/08_FORENSIC_ATLAS_INDEX.md) — مدخل أسماء وصور ومطالبات legacy.
 [2]: [جرد Atlas الحتمي](atlas_screen_legacy_inventory.csv) — المعرفات `FR-ATLAS-001` حتى `FR-ATLAS-099` والتكرار والفجوات المستخرجة.
-[3]: [خارطة BKIP P3-06](../audits/bkip-2026-08/EXECUTION_ROADMAP.md) — معيار عدم إعلان Complete بلا اختبار/PR/evidence.
+[3]: [خارطة BKIP P3-06](../reports/audits/bkip-2026-08/EXECUTION_ROADMAP.md) — معيار عدم إعلان Complete بلا اختبار/PR/evidence.
 [4]: [نموذج سلطة الوثائق](../00-governance/AUTHORITY_MODEL.md) — قواعد التغيير والموافقة وعدم الحذف التلقائي.
 [5]: [REQ-UX-004](requirements/UX_REQUIREMENTS.md) — المتطلب الحاكم للسجل.
 

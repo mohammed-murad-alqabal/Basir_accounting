@@ -9,7 +9,7 @@ import 'package:basir_accounting_system/shared/widgets/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// شاشة إدارة الأصول الثابتة (Fixed Assets Screen)
+/// تعرض الأصول الثابتة في قائمة قابلة للبحث، وتتيح فتح نموذج لإضافة أصل أو تعديله.
 class AssetsScreen extends ConsumerStatefulWidget {
   /// إنشاء شاشة الأصول الثابتة
   const AssetsScreen({super.key});

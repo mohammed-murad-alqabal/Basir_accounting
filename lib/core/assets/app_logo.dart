@@ -49,7 +49,8 @@ class BasirLogo extends StatelessWidget {
   }
 }
 
-/// أيقونة بصير المبسطة (Basir Icon)
+/// تعرض صورة أيقونة بصير المبسطة من ملف الأصول
+/// ضمن مساحة بعرض وارتفاع يحددهما الحجم.
 class BasirIcon extends StatelessWidget {
   /// إنشاء أيقونة بصير
   const BasirIcon({super.key, this.size = 24});
@@ -66,7 +67,8 @@ class BasirIcon extends StatelessWidget {
   );
 }
 
-/// شعار بصير اللامع (Basir Shimmer Logo)
+/// تعرض شعار بصير بحجم قابل للضبط وتستخدم حالة متحركة
+/// لإمرار تأثير لامع متكرر على الصورة.
 class BasirShimmerLogo extends StatefulWidget {
   /// إنشاء شعار بصير اللامع
   const BasirShimmerLogo({super.key, this.size = 100});

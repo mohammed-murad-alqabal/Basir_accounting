@@ -184,6 +184,8 @@ class DocumentationCLI {
 
   /// تشغيل أمر التحقق
   Future<int> _runValidate(List<String> args) async {
+    const strictThreshold = 90;
+    const standardThreshold = 70;
     var strict = false;
 
     // معالجة المعاملات
@@ -203,25 +205,116 @@ class DocumentationCLI {
     try {
       // التحقق من المشروع
       final result = _validationEngine.validateProject();
+      final threshold = strict ? strictThreshold : standardThreshold;
+      final assessedFiles = result.fileResults
+          .where((fileResult) => fileResult.elementResults.isNotEmpty)
+          .toList(growable: false);
+      final assessedElements = assessedFiles.fold<int>(
+        0,
+        (count, fileResult) => count + fileResult.elementResults.length,
+      );
+      final diagnosticFiles =
+          result.fileResults
+              .where(
+                (fileResult) =>
+                    fileResult.elementResults.any(
+                      (elementResult) => elementResult.issues.isNotEmpty,
+                    ) ||
+                    (fileResult.elementResults.isNotEmpty &&
+                        fileResult.overallScore.score < threshold),
+              )
+              .toList(growable: false)
+            ..sort((a, b) {
+              final aHasIssues = a.elementResults.any(
+                (elementResult) => elementResult.issues.isNotEmpty,
+              );
+              final bHasIssues = b.elementResults.any(
+                (elementResult) => elementResult.issues.isNotEmpty,
+              );
+              if (aHasIssues != bHasIssues) return aHasIssues ? -1 : 1;
+              return a.overallScore.score.compareTo(b.overallScore.score);
+            });
 
-      // عرض النتائج
-      if (result.totalIssues > 0) {
-        for (final fileResult in result.fileResults) {
-          if (fileResult.elementResults.any((r) => r.issues.isNotEmpty)) {
-            for (final elementResult in fileResult.elementResults) {
-              for (final _ in elementResult.issues) {
-                // معالجة المشاكل (يمكن إضافة منطق هنا لاحقاً)
-              }
-            }
+      print(
+        'Documentation quality score: '
+        '${result.overallScore.score}/100 (${result.overallScore.rating})',
+      );
+      print(
+        'Validation threshold: $threshold/100 '
+        '(${strict ? 'strict' : 'standard'})',
+      );
+      print(
+        'Validation issues: ${result.totalIssues}; '
+        'assessed elements: $assessedElements; '
+        'files with assessed elements: ${assessedFiles.length}',
+      );
+
+      if (diagnosticFiles.isEmpty) {
+        print('No validation issues or below-threshold files.');
+      } else {
+        print('Files requiring attention: ${diagnosticFiles.length}');
+        for (final fileResult in diagnosticFiles.take(20)) {
+          final lowScoreElements = fileResult.elementResults
+              .where(
+                (elementResult) => elementResult.qualityScore.score < threshold,
+              )
+              .toList(growable: false);
+          final issueCount = fileResult.elementResults.fold<int>(
+            0,
+            (count, elementResult) => count + elementResult.issues.length,
+          );
+          print(
+            '  ${fileResult.filePath}: '
+            '${fileResult.overallScore.score}/100; '
+            '${fileResult.elementResults.length} elements; '
+            '${lowScoreElements.length} below threshold; '
+            '$issueCount issues',
+          );
+
+          if (lowScoreElements.isNotEmpty) {
+            final lowestScore = lowScoreElements
+                .map((elementResult) => elementResult.qualityScore.score)
+                .reduce((a, b) => a < b ? a : b);
+            final lowestElement = lowScoreElements.firstWhere(
+              (elementResult) =>
+                  elementResult.qualityScore.score == lowestScore,
+            );
+            print(
+              '    Lowest element score: $lowestScore/100; '
+              '${lowestElement.scoreDiagnostics.join('; ')}',
+            );
+          }
+        }
+        if (diagnosticFiles.length > 20) {
+          print(
+            '  ${diagnosticFiles.length - 20} additional files omitted; '
+            'the totals above include them.',
+          );
+        }
+      }
+      for (final fileResult in result.fileResults) {
+        for (var index = 0; index < fileResult.elementResults.length; index++) {
+          final elementResult = fileResult.elementResults[index];
+          for (final issue in elementResult.issues) {
+            final suggestion = issue.suggestion == null
+                ? ''
+                : ' Suggestion: ${issue.suggestion}';
+            print(
+              '  ${fileResult.filePath} (element ${index + 1}) '
+              '[${issue.severity.name}/${issue.type.name}] '
+              '${issue.description}.$suggestion',
+            );
           }
         }
       }
 
       // تحديد حالة الخروج
       if (strict) {
-        return result.isValid && result.overallScore.score >= 90 ? 0 : 1;
+        return result.isValid && result.overallScore.score >= strictThreshold
+            ? 0
+            : 1;
       } else {
-        return result.overallScore.score >= 70 ? 0 : 1;
+        return result.overallScore.score >= standardThreshold ? 0 : 1;
       }
     } on Exception {
       return 1;

@@ -50,7 +50,7 @@ class BarcodeConfigModel {
   /// إظهار السعر
   late bool showPrice;
 
-  /// التحويل إلى Entity
+  /// ينشئ كيان إعدادات الباركود وينقل إليه المعرّف ونوع الطابعة والأعمدة والأبعاد والهوامش وخيارات الاسم والسعر.
   BarcodeConfig toEntity() => BarcodeConfig(
     id: id,
     printerType: printerType,

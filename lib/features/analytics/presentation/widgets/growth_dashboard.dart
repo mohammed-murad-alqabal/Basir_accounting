@@ -4,7 +4,7 @@ import 'package:basir_accounting_system/features/analytics/domain/entities/analy
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// لوحة تحكم النمو والتحليلات
+/// تعرض مقاييس النمو المستخرجة من أحداث التحليلات، مثل الفواتير والعملاء والجلسات ونشاط اليوم، مع مساحة مؤقتة للمخططات.
 class GrowthDashboard extends ConsumerWidget {
   /// إنشاء لوحة تحكم النمو
   const GrowthDashboard({super.key});

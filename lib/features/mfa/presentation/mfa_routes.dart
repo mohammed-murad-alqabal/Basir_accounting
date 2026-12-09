@@ -5,7 +5,7 @@ import 'package:basir_accounting_system/features/mfa/presentation/screens/phone_
 import 'package:basir_accounting_system/features/mfa/presentation/screens/phone_verification_screen.dart';
 import 'package:flutter/material.dart';
 
-/// MFA Routes Configuration
+/// Defines MFA route names and provides helpers for constructing and adding their screen routes.
 class MfaRoutes {
   static const String mfaGate = '/mfa-gate';
   static const String mfaSecurityCenter = '/mfa-security';

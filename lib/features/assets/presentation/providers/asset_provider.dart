@@ -39,7 +39,7 @@ final filteredAssetsProvider = Provider<AsyncValue<List<FixedAsset>>>((ref) {
   });
 });
 
-/// Notifier for asset-related actions
+/// Coordinates asset and category mutations through the repository and exposes their asynchronous action state.
 class AssetActionNotifier extends StateNotifier<AsyncValue<void>> {
   /// إنشاء نوتيفاير إجراءات الأصول
   AssetActionNotifier(this.repository, this.ref)
@@ -51,7 +51,7 @@ class AssetActionNotifier extends StateNotifier<AsyncValue<void>> {
   /// مرجع الموفر (Riverpod)
   final Ref ref;
 
-  /// إضافة أصل جديد
+  /// يضيف الأصل عبر المستودع، ويحدّث حالة الإجراء، ثم يعيد نتيجة تدل على نجاح الإضافة.
   Future<bool> addAsset(FixedAsset asset) async {
     state = const AsyncValue.loading();
     try {
@@ -65,7 +65,7 @@ class AssetActionNotifier extends StateNotifier<AsyncValue<void>> {
     }
   }
 
-  /// تحديث أصل موجود
+  /// يحدّث بيانات الأصل عبر المستودع، ويحدّث حالة الإجراء، ثم يعيد نتيجة نجاح التحديث.
   Future<bool> updateAsset(FixedAsset asset) async {
     state = const AsyncValue.loading();
     try {
@@ -79,7 +79,7 @@ class AssetActionNotifier extends StateNotifier<AsyncValue<void>> {
     }
   }
 
-  /// حذف أصل
+  /// يحذف الأصل عبر المستودع، ويحدّث حالة الإجراء، ثم يعيد نتيجة تدل على نجاح الحذف.
   Future<bool> deleteAsset(String id) async {
     state = const AsyncValue.loading();
     try {
@@ -93,7 +93,7 @@ class AssetActionNotifier extends StateNotifier<AsyncValue<void>> {
     }
   }
 
-  /// إضافة فئة أصول جديدة
+  /// يضيف فئة الأصل عبر المستودع، ويحدّث حالة الإجراء، ثم يعيد نتيجة نجاح الإضافة.
   Future<bool> addCategory(AssetCategory category) async {
     state = const AsyncValue.loading();
     try {

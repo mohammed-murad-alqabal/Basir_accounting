@@ -74,7 +74,8 @@ class InvoiceItemModel {
   );
 }
 
-/// [InvoiceModel]
+/// Stores invoice data in an Isar collection and maps the persisted fields
+/// to and from the corresponding invoice domain entity.
 @collection
 class InvoiceModel {
   /// Standard constructor for Isar.

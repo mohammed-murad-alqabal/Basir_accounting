@@ -178,7 +178,7 @@ class DashboardController extends AsyncNotifier<DashboardData> {
     return trend;
   }
 
-  /// تحديث البيانات يدوياً
+  /// يعيد جلب الفواتير والعملاء، ويعيد حساب إحصائيات لوحة التحكم ثم يحدّث حالة العرض.
   Future<void> refresh() async {
     state = const AsyncValue.loading();
     state = await AsyncValue.guard(_fetchData);

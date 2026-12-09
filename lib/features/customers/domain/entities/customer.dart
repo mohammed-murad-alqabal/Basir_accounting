@@ -111,6 +111,7 @@ class Customer with _$Customer {
 
   const Customer._();
 
-  /// الحصول على الاسم المناسب حسب اللغة
+  /// تختار الاسم العربي عند تفعيل الخيار اللغوي isArabic، وتختار
+  /// الاسم الإنجليزي عند تعطيله، وفق القيم المحفوظة في الكيان.
   String name({required bool isArabic}) => isArabic ? nameAr : nameEn;
 }

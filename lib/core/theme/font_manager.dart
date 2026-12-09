@@ -1,6 +1,7 @@
 import 'dart:developer' as developer;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 /// مدير الخطوط مع دعم fallback آمن.
 ///
@@ -23,6 +24,8 @@ class FontManager {
 
   /// حالة تحميل الخط الأساسي
   static bool _isPrimaryFontLoaded = false;
+  static bool _isPrimaryFontRegistered = false;
+  static Future<bool>? _primaryFontLoadFuture;
 
   /// رسائل الأخطاء
   static final List<String> _errors = [];
@@ -42,8 +45,17 @@ class FontManager {
     try {
       developer.log('Initializing FontManager...', name: 'FontManager');
 
-      // محاولة تحميل خط Cairo
-      _isPrimaryFontLoaded = await _loadFont(primaryFont);
+      if (_isPrimaryFontRegistered) {
+        _isPrimaryFontLoaded = true;
+        return true;
+      }
+
+      _primaryFontLoadFuture ??= _loadFont(primaryFont);
+      _isPrimaryFontLoaded = await _primaryFontLoadFuture!;
+      if (_isPrimaryFontLoaded) {
+        _isPrimaryFontRegistered = true;
+      }
+      _primaryFontLoadFuture = null;
 
       if (_isPrimaryFontLoaded) {
         developer.log(
@@ -61,7 +73,7 @@ class FontManager {
       }
 
       return _isPrimaryFontLoaded;
-    } on Exception catch (e, stackTrace) {
+    } catch (e, stackTrace) {
       final error = 'Exception initializing FontManager: $e';
       _errors.add(error);
       developer.log(
@@ -82,15 +94,16 @@ class FontManager {
   /// Returns true إذا تم التحميل بنجاح.
   static Future<bool> _loadFont(String fontFamily) async {
     try {
-      // محاولة تحميل الخط من assets
-      // ملاحظة: في Flutter، الخطوط يتم تحميلها تلقائياً من pubspec.yaml
-      // هذه الدالة تتحقق فقط من توفر الخط
+      if (fontFamily != primaryFont) return false;
 
-      // يمكن إضافة منطق إضافي هنا للتحقق من توفر الخط
-      // مثل محاولة رسم نص بالخط والتحقق من النتيجة
-
-      return true; // افتراضياً نعتبر الخط متوفر
-    } on Exception catch (e) {
+      final loader = FontLoader(fontFamily)
+        ..addFont(rootBundle.load('assets/fonts/Cairo-Regular.ttf'))
+        ..addFont(rootBundle.load('assets/fonts/Cairo-Medium.ttf'))
+        ..addFont(rootBundle.load('assets/fonts/Cairo-SemiBold.ttf'))
+        ..addFont(rootBundle.load('assets/fonts/Cairo-Bold.ttf'));
+      await loader.load();
+      return true;
+    } catch (e) {
       developer.log(
         'Exception loading font $fontFamily: $e',
         name: 'FontManager',

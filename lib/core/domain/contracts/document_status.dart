@@ -51,7 +51,8 @@ enum DocumentStatus {
     }
   }
 
-  /// مسمّى الحالة وفق لغة سياق العرض الحالي.
+  /// يعيد اسم الحالة باستخدام موارد الترجمة المطابقة
+  /// للغة واجهة السياق الممرر.
   String localizedLabelOf(BuildContext context) {
     switch (this) {
       case DocumentStatus.draft:

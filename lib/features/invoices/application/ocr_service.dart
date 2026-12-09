@@ -15,7 +15,8 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'ocr_service.g.dart';
 
-/// [OcrService]
+/// Processes receipt images with ML Kit and returns recognized text, plus
+/// any total and date the service can extract from that text.
 @riverpod
 class OcrService extends _$OcrService {
   @override

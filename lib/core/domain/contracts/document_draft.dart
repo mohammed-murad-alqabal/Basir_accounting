@@ -7,7 +7,8 @@ library;
 import 'package:basir_accounting_system/core/domain/contracts/document_status.dart';
 import 'package:flutter/foundation.dart';
 
-/// بند واحد داخل مسودة الوثيقة.
+/// يمثل بنداً في مسودة الوثيقة ويحفظ وصفه وكميته وسعر وحدته
+/// ومعدل الضريبة والخصم لحساب مبالغه.
 @immutable
 class DraftLineItem {
   /// يبني بندًا بإلزامية المعرّف والوصف والكمية وسعر الوحدة.

@@ -10,7 +10,7 @@ import 'package:basir_accounting_system/shared/widgets/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// شاشة الخصوصية والتحليلات
+/// تعرض إعدادات خصوصية التحليلات، وتتيح إيقاف التتبع أو إعادة تفعيله ومسح البيانات المحلية المخزنة.
 class PrivacyAnalyticsScreen extends ConsumerStatefulWidget {
   /// إنشاء الشاشة
   const PrivacyAnalyticsScreen({super.key});

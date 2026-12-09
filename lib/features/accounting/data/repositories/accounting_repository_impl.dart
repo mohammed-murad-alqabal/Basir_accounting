@@ -148,11 +148,26 @@ class IsarAccountingRepository implements AccountingRepository {
         warehouseId: entry.warehouseId ?? warehouseId,
       ),
     );
+    model.userId = userId;
+    model.warehouseId = entry.warehouseId ?? warehouseId;
     if (existing != null) {
       model.isarId = existing.isarId;
     }
 
     await isar.writeTxn(() async {
+      final authoritativeEntryId = entry.authoritativeEntryId;
+      if (authoritativeEntryId != null && authoritativeEntryId.isNotEmpty) {
+        final authoritativeMatch = await isar.journalEntryModels
+            .filter()
+            .authoritativeEntryIdEqualTo(authoritativeEntryId)
+            .findFirst();
+        if (authoritativeMatch != null && authoritativeMatch.id != entry.id) {
+          throw StateError(
+            'An authoritative entry ID cannot belong to multiple journal entries.',
+          );
+        }
+      }
+
       // 1. حفظ القيد
       await isar.journalEntryModels.put(model);
 

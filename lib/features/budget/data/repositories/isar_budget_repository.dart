@@ -3,7 +3,7 @@ import 'package:basir_accounting_system/features/budget/domain/entities/budget.d
 import 'package:basir_accounting_system/features/budget/domain/repositories/budget_repository.dart';
 import 'package:isar/isar.dart';
 
-/// تطبيق Isar لمستودع الميزانية (PRD BUD-001)
+/// يوفر عمليات مستودع الميزانية عبر Isar، ويصفّي جلب جميع الميزانيات بمعرّف المستخدم عند توفره.
 class IsarBudgetRepository implements BudgetRepository {
   /// إنشاء مستودع ميزانية Isar مع دعم اختيار مستخدم معين
   IsarBudgetRepository(this._isar, {String? userId}) : _userId = userId;

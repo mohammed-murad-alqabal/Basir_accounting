@@ -4,7 +4,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'business_settings.freezed.dart';
 part 'business_settings.g.dart';
 
-/// إعدادات العمل (المنشأة)
+/// يمثل إعدادات المنشأة وحقول الشركة والضرائب والعنوان والشعار والعملة، إلى جانب معرّف المستخدم وبيانات المزامنة والحذف.
 @freezed
 class BusinessSettings with _$BusinessSettings {
   /// المنشئ

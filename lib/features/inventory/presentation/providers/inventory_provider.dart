@@ -88,7 +88,7 @@ class InventoryNotifier extends StateNotifier<AsyncValue<void>> {
         'system';
   }
 
-  /// حذف صنف مخزون
+  /// يحذف الصنف المحدد عبر مستودع المخزون، ويبطل قائمة الأصناف بعد النجاح؛ وعند الإخفاق يحفظ الخطأ في الحالة.
   Future<void> deleteItem(String id) async {
     state = const AsyncValue.loading();
     try {

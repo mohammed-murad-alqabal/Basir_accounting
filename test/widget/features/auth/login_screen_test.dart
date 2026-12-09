@@ -29,37 +29,34 @@ void main() {
     Widget createTestWidget({
       required List<Override> overrides,
       NavigatorObserver? observer,
-    }) =>
-        ProviderScope(
-          overrides: [
-            appIconsProvider.overrideWithValue(const MaterialAppIcons()),
-            currentUserProfileProvider.overrideWith(
-              (ref) => const BasirUser(
-                id: 'test-user',
-                email: 'test@example.com',
-                displayName: 'Test User',
-                role: UserRole.accountant,
-                permissions: Permission.viewFinancials,
-              ),
-            ),
-            ...overrides,
-          ],
-          child: MaterialApp(
-            localizationsDelegates: const [
-              AppLocalizations.delegate,
-              GlobalMaterialLocalizations.delegate,
-              GlobalWidgetsLocalizations.delegate,
-              GlobalCupertinoLocalizations.delegate,
-            ],
-            supportedLocales: AppLocalizations.supportedLocales,
-            locale: const Locale('ar'),
-            home: const LoginScreen(),
-            routes: {
-              '/dashboard': (_) => const Scaffold(body: Text('Dashboard')),
-            },
-            navigatorObservers: observer != null ? [observer] : [],
+    }) => ProviderScope(
+      overrides: [
+        appIconsProvider.overrideWithValue(const MaterialAppIcons()),
+        currentUserProfileProvider.overrideWith(
+          (ref) => const BasirUser(
+            id: 'test-user',
+            email: 'test@example.com',
+            displayName: 'Test User',
+            role: UserRole.accountant,
+            permissions: Permission.viewFinancials,
           ),
-        );
+        ),
+        ...overrides,
+      ],
+      child: MaterialApp(
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('ar'),
+        home: const LoginScreen(),
+        routes: {'/dashboard': (_) => const Scaffold(body: Text('Dashboard'))},
+        navigatorObservers: observer != null ? [observer] : [],
+      ),
+    );
 
     late AppLocalizations l10n;
     late MockAuthService mockAuthService;
@@ -129,8 +126,7 @@ void main() {
         );
       });
 
-      testWidgets(
-          'should navigate to dashboard '
+      testWidgets('should navigate to dashboard '
           'after guest login', (tester) async {
         await setUpWidgets(tester);
 
@@ -162,6 +158,7 @@ void main() {
           }
         }
         expect(navigated, isTrue);
+        verify(() => mockAuthService.loginAsGuest()).called(1);
       });
     });
 
@@ -172,7 +169,7 @@ void main() {
         ).thenAnswer((_) async => false);
         await setUpWidgets(tester);
 
-        await tester.enterText(find.byType(AppTextField).first, 'user');
+        await tester.enterText(find.byType(AppTextField).first, '123456');
         await tester.enterText(find.byType(AppTextField).last, 'pass');
         await tester.pump();
 
@@ -289,7 +286,8 @@ void main() {
         await tester.ensureVisible(loginButton);
         await tester.tap(loginButton);
         await tester.pump();
-        expect(find.text(l10n.errEmptyField), findsNWidgets(2));
+        expect(find.text('الرجاء إدخال رقم الموبايل'), findsOneWidget);
+        expect(find.text(l10n.errEmptyField), findsOneWidget);
       });
 
       testWidgets('should have Remember Me Checkbox with Text beside it', (
@@ -317,9 +315,34 @@ void main() {
         );
       });
 
-      testWidgets('should have TextButton for Forgot Password', (
+      testWidgets('should save the selected Remember Me preference', (
         tester,
       ) async {
+        await setUpWidgets(tester);
+
+        final checkboxFinder = find.byType(Checkbox);
+        await tester.ensureVisible(checkboxFinder);
+        await tester.tap(checkboxFinder);
+        await tester.pump();
+        await tester.enterText(find.byType(AppTextField).first, '123456');
+        await tester.enterText(find.byType(AppTextField).last, 'password123');
+
+        final loginButton = find.byWidgetPredicate(
+          (widget) =>
+              widget is AppEnhancedButton &&
+              widget.type == AppEnhancedButtonType.primary,
+        );
+        await tester.ensureVisible(loginButton);
+        await tester.tap(loginButton);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 100));
+
+        verify(
+          () => mockAuthService.setKeepLoggedIn(keepLoggedIn: false),
+        ).called(1);
+      });
+
+      testWidgets('should have TextButton for Forgot Password', (tester) async {
         await setUpWidgets(tester);
         final forgotPasswordTextFinder = find.text(l10n.forgotPassword);
         expect(forgotPasswordTextFinder, findsOneWidget);
@@ -350,45 +373,52 @@ void main() {
         );
       });
 
-      testWidgets('should show error messages via AppSnackbar on login failure',
-          (
-        tester,
-      ) async {
-        when(
-          () => mockAuthService.login(any(), any()),
-        ).thenAnswer((_) async => false);
-        await setUpWidgets(tester);
+      testWidgets(
+        'should show error messages via AppSnackbar on login failure',
+        (tester) async {
+          when(
+            () => mockAuthService.login(any(), any()),
+          ).thenAnswer((_) async => false);
+          await setUpWidgets(tester);
 
-        await tester.enterText(find.byType(AppTextField).first, 'wronguser');
-        await tester.enterText(find.byType(AppTextField).last, 'wrongpass');
-        await tester.pump();
+          await tester.enterText(find.byType(AppTextField).first, 'wronguser');
+          await tester.enterText(find.byType(AppTextField).last, 'wrongpass');
+          await tester.pump();
 
-        final loginButton = find.byWidgetPredicate(
-          (widget) =>
-              widget is AppEnhancedButton &&
-              widget.type == AppEnhancedButtonType.primary,
-        );
-        await tester.ensureVisible(loginButton);
-        await tester.tap(loginButton);
+          final loginButton = find.byWidgetPredicate(
+            (widget) =>
+                widget is AppEnhancedButton &&
+                widget.type == AppEnhancedButtonType.primary,
+          );
+          await tester.ensureVisible(loginButton);
+          await tester.tap(loginButton);
 
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 100));
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 100));
 
-        var foundSnackbar = false;
-        var foundErrorText = false;
-        for (var i = 0; i < 40; i++) {
-          await tester.pump(const Duration(milliseconds: 50));
-          if (find.byType(SnackBar).evaluate().isNotEmpty) {
-            foundSnackbar = true;
+          var foundSnackbar = false;
+          var foundErrorText = false;
+          for (var i = 0; i < 40; i++) {
+            await tester.pump(const Duration(milliseconds: 50));
+            if (find.byType(SnackBar).evaluate().isNotEmpty) {
+              foundSnackbar = true;
+            }
+            if (find
+                .textContaining(l10n.errLoginFailed)
+                .evaluate()
+                .isNotEmpty) {
+              foundErrorText = true;
+            }
+            if (foundSnackbar && foundErrorText) break;
           }
-          if (find.textContaining(l10n.errLoginFailed).evaluate().isNotEmpty) {
-            foundErrorText = true;
-          }
-          if (foundSnackbar && foundErrorText) break;
-        }
-        expect(foundSnackbar, isTrue, reason: 'SnackBar should appear');
-        expect(foundErrorText, isTrue, reason: 'Error message should be shown');
-      });
+          expect(foundSnackbar, isTrue, reason: 'SnackBar should appear');
+          expect(
+            foundErrorText,
+            isTrue,
+            reason: 'Error message should be shown',
+          );
+        },
+      );
     });
   });
 }

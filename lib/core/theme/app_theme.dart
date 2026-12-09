@@ -13,7 +13,6 @@ import 'package:basir_accounting_system/core/theme/glass_theme.dart';
 import 'package:basir_accounting_system/core/theme/tokens/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 /// نظام الثيمات الموحد
 ///
@@ -63,7 +62,7 @@ abstract final class AppTheme {
     }
 
     // 2. تحديد TextTheme وتطبيق الخط والحجم
-    final baseTextTheme = GoogleFonts.cairoTextTheme(_textTheme);
+    final baseTextTheme = _textTheme.apply(fontFamily: 'Cairo');
     final scaledGenericTextTheme = baseTextTheme.apply(
       fontSizeFactor: textScaleFactor,
       displayColor: colorScheme.onSurface,
@@ -129,9 +128,8 @@ abstract final class AppTheme {
       colorScheme: colorScheme,
       textTheme: textTheme,
       primaryTextTheme: textTheme,
-      // GoogleFonts handles the font family via textTheme, but we set strictly
-      // to avoid fallback issues.
-      fontFamily: GoogleFonts.cairo().fontFamily,
+      // Cairo is bundled with the app, so the theme remains available offline.
+      fontFamily: 'Cairo',
       scaffoldBackgroundColor: colorScheme.brightness == Brightness.dark
           ? AppPalette
                 .darkBackground // Professional Deep Navy
@@ -149,7 +147,7 @@ abstract final class AppTheme {
           color: colorScheme.brightness == Brightness.dark
               ? colorScheme.onSurface
               : colorScheme.onPrimary,
-          fontFamily: GoogleFonts.cairo().fontFamily,
+          fontFamily: 'Cairo',
         ),
         iconTheme: IconThemeData(
           color: colorScheme.brightness == Brightness.dark
