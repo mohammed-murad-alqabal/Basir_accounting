@@ -24,9 +24,9 @@ dependencies:
   flex_color_picker: 3.8.0
   flutter:
     sdk: flutter
-  flutter_contacts: ^2.6.0
+  flutter_contacts: ^2.6.4
   flutter_dotenv: ^6.0.2
-  flutter_local_notifications: ^23.0.3
+  flutter_local_notifications: ^23.0.4
   flutter_localizations:
     sdk: flutter
   flutter_riverpod: ^2.6.1
